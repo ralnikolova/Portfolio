@@ -620,8 +620,8 @@
   #case-flor .flor-hero-copy { grid-area: 1 / 2; }
   #case-flor .flor-hero-meta {
     grid-column: 1 / -1;
-    grid-template-columns: 1fr 1fr 2fr;
-    gap: .85rem 1rem;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
   }
   #case-flor .flor-hero-meta .flor-flow-card > :last-child { font-size: .875rem; }
   #case-flor .flor-hero-meta br { display: none; }
