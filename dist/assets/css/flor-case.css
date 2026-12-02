@@ -980,6 +980,8 @@
   }
 
   @media (width <= 960px) {
+    #case-flor .flor-value { padding-inline: 8px; }
+
     #case-flor :is(.flor-pattern-cards, .flor-pattern-form) {
       display: grid;
       grid-column: 1 / -1;
