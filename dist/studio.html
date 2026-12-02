@@ -66,7 +66,7 @@ body{--spine:clamp(56px,6.7vw,102px);--shelf-offset:0px}.library{--spine:inherit
 .control{justify-content:flex-start}
 
 /* A real, viewport-height snap track drives the fixed folding-book stage. */
-html{height:auto;overflow-x:hidden;overflow-y:auto;scroll-snap-type:y mandatory;scroll-behavior:auto}
+html{height:auto;overflow-x:hidden;overflow-y:auto;scroll-snap-type:y mandatory;scroll-behavior:auto;overscroll-behavior-y:none}
 body{height:auto;overflow:visible;overscroll-behavior:none}
 .snap-track{position:relative;pointer-events:none}
 .snap-point{height:100svh;scroll-snap-align:start;scroll-snap-stop:always}
@@ -178,22 +178,22 @@ main{touch-action:none}
 .spine-publisher::before,.spine-publisher::after{display:none}
 @media(max-width:650px){.shelf-spine{padding:6px 22px}.shelf-spine .spine-identity{gap:10px}.shelf-spine strong,.shelf-book:nth-child(1) .shelf-spine strong,.shelf-book:nth-child(2) .shelf-spine strong,.shelf-book:nth-child(3) .shelf-spine strong{font-size:clamp(21px,6vw,29px)}.shelf-spine small{font-size:8px;letter-spacing:.05em;max-width:75px}.spine-publisher{right:10px;width:10px;height:10px}}
 /* Figma hero, 1040px content grid on a 1440px canvas. */
-body{--hero-width:min(1040px,calc(100vw - 64px),calc((100svh - 145px)*1.58))}
+body{--hero-width:min(1040px,calc(100vw - 64px),calc((100svh - 145px)*1.58));--hero-photo-height-ratio:.4371482176}
 .scene.intro{background:#F3F0EA;color:#111;display:flex;align-items:center;justify-content:center;padding:78px 0 32px}
-.hero-new{width:var(--hero-width);display:grid;gap:clamp(18px,3vh,34px);text-align:left}
+.hero-new{--hero-photo-height:calc(var(--hero-width) * var(--hero-photo-height-ratio));width:var(--hero-width);display:grid;gap:clamp(18px,3vh,34px);text-align:left}
 .hero-greeting,.hero-person h1{font-family:Arial,Helvetica,sans-serif;font-size:clamp(40px,min(7.2vw,10.2vh),100px);font-weight:700;letter-spacing:-.032em;line-height:1.02;margin:0}
 .hero-greeting{word-spacing:.12em}
 .hero-person{display:grid;gap:clamp(8px,1.7vh,16px)}
 .hero-person p{font-size:clamp(23px,min(3.1vw,4.8vh),43px);font-weight:700;letter-spacing:-.025em;line-height:1.1;margin:0}
-.hero-photo{position:relative;display:block;width:100%;aspect-ratio:1066/466;background:#253B50;border-radius:4.3% / 9.84%;overflow:hidden;text-align:left;padding:0;isolation:isolate;--mask-x:50%;--mask-y:50%;--mask-size:0px}
-.hero-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.hero-photo{position:relative;display:block;width:100%;height:var(--hero-photo-height);background:#253B50;border-radius:4.3% / 9.84%;overflow:hidden;text-align:left;padding:0;isolation:isolate;--mask-x:50%;--mask-y:50%;--mask-size:0px}
+.hero-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
 @font-face{font-family:'Reveal Condensed';src:url('assets/fonts/open-sans-condensed-bold.woff') format('woff');font-weight:700;font-style:normal;font-display:swap}
 /* Match the Figma photo-reveal layer: narrow uppercase lettering on deep burgundy. */
 .hero-reveal{position:absolute;inset:0;background:#253B50 url('assets/images/hero-navy-mask.png') center/cover no-repeat;color:#F8F6F1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-family:'Reveal Condensed','Arial Narrow',Impact,sans-serif;font-size:clamp(14px,calc(var(--hero-width) * .055),58px);font-weight:700;text-transform:uppercase;line-height:1.30;letter-spacing:0;padding:18px;clip-path:circle(var(--mask-size) at var(--mask-x) var(--mask-y));transition:clip-path .17s cubic-bezier(.2,.65,.3,1);pointer-events:none}
 .hero-reveal>span{display:block;white-space:nowrap;flex-shrink:0;transform:scaleX(.76)}
-.hero-photo.revealing{--mask-size:clamp(145px,calc(var(--hero-width) * .345),360px)}
-.hero-photo.fully-revealed,.hero-photo:focus-visible{--mask-x:50%;--mask-y:50%;--mask-size:150%}
-.hero-photo.fully-revealed .hero-reveal,.hero-photo:focus-visible .hero-reveal{clip-path:circle(150% at 50% 50%)}
+.hero-photo:is(.revealing,.touch-revealing){--mask-size:clamp(145px,calc(var(--hero-width) * .345),360px)}
+.hero-photo:is(.fully-revealed,:focus-visible):not(.touch-revealing) .hero-reveal{clip-path:circle(150% at 50% 50%)}
+.hero-photo.touch-revealing .hero-reveal{transition:none}
 .hero-photo:focus-visible{outline:2px solid #39151F;outline-offset:5px}
 /* Intro header — Figma LANDING PAGE (1440 × 1024): 120px horizontal / 24px vertical inset. */
 @font-face{font-family:Satoshi;src:url('assets/fonts/satoshi-medium.woff2') format('woff2');font-style:normal;font-weight:500;font-display:swap}
@@ -208,18 +208,17 @@ body.intro-view .quick{right:var(--intro-header-inset);top:91px}
 body.intro-view .nav-about{display:inline}
 body.intro-view .nav .contact-link{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
 body.intro-view .contact-arrow{display:block;width:16px;height:16px;flex:none}
-body.intro-view .control{visibility:hidden;pointer-events:none}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;clip-path:inset(50%);border:0}
-@media(max-width:650px){body{--hero-width:calc(100vw - 40px)}.scene.intro{padding:68px 0 26px}.hero-new{gap:22px}.hero-greeting,.hero-person h1{font-size:clamp(32px,8.7vw,54px);letter-spacing:-.045em}.hero-person p{font-size:clamp(21px,5vw,26px)}.hero-person{gap:9px}.hero-photo{border-radius:18px;aspect-ratio:1066/466}.hero-reveal{padding:8px}.hero-photo.revealing{--mask-size:145px}body.intro-view{--intro-header-inset:20px}body.intro-view .top{padding:18px var(--intro-header-inset)}body.intro-view .logo{font-size:27px;line-height:36px}body.intro-view .nav{gap:17px;font-size:13px;line-height:20px}body.intro-view .nav .contact-link{gap:5px}body.intro-view .contact-arrow{width:13px;height:13px}body.intro-view .quick{top:72px}}
+@media(max-width:650px){body{--hero-width:calc(100vw - 40px)}.hero-greeting,.hero-person h1{letter-spacing:-.045em}.hero-photo{border-radius:18px}.hero-reveal{padding:8px}.hero-photo:is(.revealing,.touch-revealing){--mask-size:145px}body.intro-view{--intro-header-inset:20px}body.intro-view .top{padding:18px var(--intro-header-inset)}body.intro-view .logo{font-size:27px;line-height:36px}body.intro-view .nav{gap:17px;font-size:13px;line-height:20px}body.intro-view .nav .contact-link{gap:5px}body.intro-view .contact-arrow{width:13px;height:13px}body.intro-view .quick{top:72px}}
 @media(max-height:520px) and (min-width:651px){body{--hero-width:min(1040px,calc(100vw - 64px),calc((100svh - 125px)*1.55))}.scene.intro{padding:59px 0 18px}.hero-new{gap:12px}.hero-greeting,.hero-person h1{font-size:clamp(29px,7.7vh,44px)}.hero-person p{font-size:21px}.hero-person{gap:6px}body.intro-view .top{padding:18px var(--intro-header-inset)}}
 /* Opening sequence: masked lines rise one after another, then the photo opens from its centre. */
 .hero-line{overflow:hidden;padding-block:.12em;margin-block:-.12em!important}
 .hero-rise{display:block}
-.hero-photo-slot{width:100%;height:calc(var(--hero-width) * .4371482176);display:flex;align-items:center;overflow:hidden}
+.hero-photo-slot{width:100%;height:var(--hero-photo-height);display:flex;align-items:center;overflow:hidden}
 .hero-photo-slot .hero-photo{flex:none}
 .hero-photo:focus-visible{outline-offset:-5px}
 @keyframes hero-line-rise{from{transform:translateY(120%)}to{transform:translateY(0)}}
-@keyframes hero-image-open{from{height:0;opacity:0}12%{opacity:1}to{height:calc(var(--hero-width) * .4371482176);opacity:1}}
+@keyframes hero-image-open{from{height:0;opacity:0}12%{opacity:1}to{height:var(--hero-photo-height);opacity:1}}
 @media(prefers-reduced-motion:no-preference){
   .hero-greeting .hero-rise{animation:hero-line-rise .60s .08s cubic-bezier(.2,.82,.2,1) both}
   .hero-person h1 .hero-rise{animation:hero-line-rise .60s .23s cubic-bezier(.2,.82,.2,1) both}
@@ -269,8 +268,6 @@ body{--folio-serif:Georgia,'Times New Roman',serif;--scene-paper:#f5f3ef}
 .book-stage:has(.device:hover,.device:focus-visible) .detail-alt,.book-stage.detail-active .detail-alt{opacity:1;transform:translateY(0)}
 .book-foot{padding-top:clamp(11px,1.4vh,18px);border-top-color:color-mix(in srgb,var(--folio-accent) 25%,transparent)}
 .book-foot span{font:italic clamp(15px,1.55vw,21px)/1.25 var(--folio-serif);color:var(--folio-accent)}
-.book-foot .open{padding:7px 0;border:0;border-bottom:1px solid currentColor;border-radius:0;font-size:13px;font-weight:500;letter-spacing:.03em;color:var(--folio-accent);background:none}
-.book-foot .open:hover{background:none;color:#161916;border-bottom-width:2px;padding-bottom:6px}
 .shelf-heading p{font-family:var(--folio-serif);font-size:17px;font-style:italic;line-height:1.15}
 .shelf-footer{font-size:13px}
 .shelf-footer a{border-bottom:0;padding-bottom:0}
@@ -296,7 +293,7 @@ body{--folio-serif:Georgia,'Times New Roman',serif;--scene-paper:#f5f3ef}
 body.personal-view .top{mix-blend-mode:normal;color:#f7f0e9}
 body.personal-view .control{mix-blend-mode:normal;color:#f7f0e9}
 @media(max-width:950px){.book-stage{grid-template-columns:minmax(0,1fr) 110px;gap:18px}.detail-visual{height:100px}.dog .detail-visual{height:150px}.detail-caption{font-size:13px}.personal-wrap{width:calc(100% - 64px);column-gap:32px}.personal-notes div{grid-template-columns:92px 1fr;gap:10px}.personal-notes dt{font-size:18px}}
-@media(max-width:650px){.book-face{padding:78px 5vw 58px;gap:14px;background:radial-gradient(ellipse at 50% 45%,#f5f3ef 52%,var(--wash) 130%)}.book-head{align-items:flex-start;gap:11px;padding-bottom:13px}.chapter-index{font-size:9px;gap:6px;letter-spacing:.09em}.chapter-index::before{width:14px}.project-title{gap:10px}.book-head h2{font-size:clamp(31px,8vw,54px)}.book-head p{font-size:16px;text-align:left;line-height:1.33}.book-head p span{font-size:9px;letter-spacing:.075em}.book-stage{display:flex;align-items:center;justify-content:center;padding:0}.project-detail{display:none}.book-stage .device{width:100%;min-width:0}.dog .book-stage .iphone{height:min(40vh,310px);max-height:100%;width:auto}.book-foot{gap:10px;padding-top:10px}.book-foot span{font-size:16px}.book-foot .open{font-size:12px;padding:4px 0}.personal-wrap{width:calc(100% - 40px);padding:72px 0 51px;grid-template-columns:1fr;gap:13px;align-content:center}.personal-intro{padding-bottom:7px;font-size:10px}.personal-image{grid-column:1;aspect-ratio:2.75/1;max-height:16vh;align-self:auto}.personal-image img{object-position:15% 43%}.personal-copy{gap:11px}.personal-copy h2{font-size:clamp(35px,9vw,49px)}.personal-notes div{grid-template-columns:77px 1fr;padding:8px 0;gap:9px}.personal-notes dt{font-size:16px}.personal-notes dd{font-size:13px;line-height:1.35}.personal-footer{padding-top:8px;font-size:11px}.personal-footer .personal-credit{display:none}.shelf-heading p{font-size:16px}}
+@media(max-width:650px){.book-face{padding:78px 5vw 58px;gap:14px;background:radial-gradient(ellipse at 50% 45%,#f5f3ef 52%,var(--wash) 130%)}.book-head{align-items:flex-start;gap:11px;padding-bottom:13px}.chapter-index{font-size:9px;gap:6px;letter-spacing:.09em}.chapter-index::before{width:14px}.project-title{gap:10px}.book-head h2{font-size:clamp(31px,8vw,54px)}.book-head p{font-size:16px;text-align:left;line-height:1.33}.book-head p span{font-size:9px;letter-spacing:.075em}.book-stage{display:flex;align-items:center;justify-content:center;padding:0}.project-detail{display:none}.book-stage .device{width:100%;min-width:0}.dog .book-stage .iphone{height:min(40vh,310px);max-height:100%;width:auto}.book-foot{gap:10px;padding-top:10px}.book-foot span{font-size:16px}.personal-wrap{width:calc(100% - 40px);padding:72px 0 51px;grid-template-columns:1fr;gap:13px;align-content:center}.personal-intro{padding-bottom:7px;font-size:10px}.personal-image{grid-column:1;aspect-ratio:2.75/1;max-height:16vh;align-self:auto}.personal-image img{object-position:15% 43%}.personal-copy{gap:11px}.personal-copy h2{font-size:clamp(35px,9vw,49px)}.personal-notes div{grid-template-columns:77px 1fr;padding:8px 0;gap:9px}.personal-notes dt{font-size:16px}.personal-notes dd{font-size:13px;line-height:1.35}.personal-footer{padding-top:8px;font-size:11px}.personal-footer .personal-credit{display:none}.shelf-heading p{font-size:16px}}
 @media(max-height:600px) and (min-width:651px){.book-face{padding-top:66px;padding-bottom:56px;gap:10px}.book-head{padding-bottom:10px}.book-head h2{font-size:clamp(37px,8vh,66px)}.project-title{gap:9px}.book-head p{font-size:16px}.detail-visual{height:80px}.dog .detail-visual{height:115px}.personal-wrap{padding:63px 0 52px;gap:10px 32px}.personal-image{max-height:45vh;aspect-ratio:1/1}.personal-copy{gap:12px}.personal-copy h2{font-size:clamp(34px,8vh,54px)}.personal-notes div{padding:7px 0}.personal-notes dt{font-size:15px}.personal-notes dd{font-size:13px}}
 @media(max-height:690px) and (max-width:650px){.personal-image{display:none}.personal-wrap{gap:15px}.personal-copy h2{font-size:38px}.personal-copy{gap:16px}.personal-notes div{padding:13px 0}}
 @media(prefers-reduced-motion:reduce){.library,.book,.personal,.book-stage .device,.detail-visual img,.detail-caption span{transition:none!important}.book-stage .device,.book-stage .device:hover{transform:none!important}}
@@ -334,7 +331,6 @@ body.personal-view .control{mix-blend-mode:normal;color:#f7f0e9}
 .book-head h2{color:var(--headline)}
 body:has(.library.active) .top,body:has(.library.active) .control{mix-blend-mode:normal;color:#fff7ea}
 .book-head,.book-foot{border-color:color-mix(in srgb,var(--folio-accent) 29%,transparent)}
-.book-foot .open:hover{color:var(--ink)}
 .book-stage .device,.book-stage .device:hover{transform:none;transition:none}
 .ux .book-stage .device,.flor .book-stage .device{filter:drop-shadow(0 22px 21px #0005) drop-shadow(0 7px 6px #0005)}
 .ux .book-stage .device img,.flor .book-stage .device img{width:auto;height:auto;max-width:100%;max-height:100%;object-fit:contain;filter:none;flex:0 1 auto}
@@ -348,7 +344,6 @@ body:has(.library.active) .top,body:has(.library.active) .control{mix-blend-mode
 body{--footer-height:clamp(340px,43svh,430px)}
 .site-footer{position:absolute;inset:auto 0 0;z-index:6;display:grid;place-items:center;height:var(--footer-height);overflow:hidden;opacity:0;visibility:hidden;pointer-events:none;transform:translate3d(0,100%,0);transition:transform .72s var(--ease),opacity .5s var(--ease),visibility 0s .72s}
 .site-footer.active{opacity:1;visibility:visible;pointer-events:auto;transform:translate3d(0,0,0);transition:transform .72s var(--ease),opacity .4s var(--ease),visibility 0s}
-body.footer-view .control{visibility:hidden;pointer-events:none}
 body.footer-view .top{mix-blend-mode:normal;color:#333}
 body.footer-view .nav-about{display:inline}
 .shelf-content{transition:transform .72s var(--ease);transform-origin:center center}
@@ -419,7 +414,7 @@ body.footer-view .shelf-content{transform:translate3d(0,calc(var(--footer-height
     --fit-heading:clamp(34px,min(7.2vw,9vh),88px);
     --fit-role:clamp(21px,min(3.1vw,4.4vh),39px);
     --fit-gap:clamp(14px,2.4vh,30px); --fit-person-gap:clamp(8px,1.4vh,14px);
-    --fit-photo-width:calc((100svh - var(--fit-header) - var(--fit-clear) - var(--fit-bottom) - 2.04 * var(--fit-heading) - 1.1 * var(--fit-role) - 2 * var(--fit-gap) - var(--fit-person-gap)) / .4371482176);
+    --fit-photo-width:calc((100svh - var(--fit-header) - var(--fit-clear) - var(--fit-bottom) - 2.04 * var(--fit-heading) - 1.1 * var(--fit-role) - 2 * var(--fit-gap) - var(--fit-person-gap)) / var(--hero-photo-height-ratio));
     --hero-width:min(1040px,calc(100vw - 64px),var(--fit-photo-width));
   }
   body.intro-view .scene.intro{padding:calc(var(--fit-header) + var(--fit-clear)) 0 var(--fit-bottom)}
@@ -439,19 +434,36 @@ body.footer-view .shelf-content{transform:translate3d(0,calc(var(--footer-height
   }
 }
 @media (max-width:650px){
-  body.intro-view .scene.intro{padding-top:104px;padding-bottom:24px}
+  body{
+    --fit-top:104px; --fit-bottom:24px;
+    --fit-heading:clamp(32px,8.7vw,54px); --fit-role:clamp(21px,5vw,26px);
+    --fit-gap:22px; --fit-person-gap:9px;
+    --fit-photo-space:calc(100svh - var(--fit-top) - var(--fit-bottom) - 2.04 * var(--fit-heading) - 1.1 * var(--fit-role) - 2 * var(--fit-gap) - var(--fit-person-gap));
+  }
+  .scene.intro{padding:var(--fit-top) 0 var(--fit-bottom)}
+  .hero-new{gap:var(--fit-gap)}
+  .hero-greeting,.hero-person h1{font-size:var(--fit-heading)}
+  .hero-person{gap:var(--fit-person-gap)}
+  .hero-person p{font-size:var(--fit-role)}
 }
 @media (max-width:650px) and (max-height:520px){
-  body.intro-view{
+  body{
+    --fit-top:92px; --fit-bottom:16px;
     --fit-heading:clamp(24px,6.6vh,32px);--fit-role:clamp(17px,4.1vh,21px);
     --fit-gap:10px;--fit-person-gap:5px;
-    --hero-width:min(calc(100vw - 32px),calc((100svh - 92px - 16px - 2.04 * var(--fit-heading) - 1.1 * var(--fit-role) - 2 * var(--fit-gap) - var(--fit-person-gap)) / .4371482176));
+    --hero-width:min(calc(100vw - 32px),calc(var(--fit-photo-space) / var(--hero-photo-height-ratio)));
   }
-  body.intro-view .scene.intro{padding:92px 0 16px}
-  body.intro-view .hero-new{gap:var(--fit-gap)}
-  body.intro-view .hero-greeting,body.intro-view .hero-person h1{font-size:var(--fit-heading)}
-  body.intro-view .hero-person{gap:var(--fit-person-gap)}
-  body.intro-view .hero-person p{font-size:var(--fit-role)}
+}
+@media (max-width:650px) and (orientation:portrait){
+  body{--hero-photo-height-ratio:1.25}
+  .hero-new{--hero-photo-height:min(calc(var(--hero-width) * var(--hero-photo-height-ratio)),var(--fit-photo-space))}
+}
+@media (max-width:650px) and (max-height:640px) and (orientation:portrait){
+  body{--hero-photo-height-ratio:1}
+}
+@media (min-width:651px) and (max-width:1100px) and (orientation:portrait),
+       (min-width:651px) and (max-width:1376px) and (orientation:portrait) and (any-pointer:coarse){
+  body{--hero-photo-height-ratio:.6666666667}
 }
 /* A chapter's available width decreases as the preceding covers fold into spines. */
 .book-face{container-type:inline-size}
@@ -477,7 +489,6 @@ body.footer-view .shelf-content{transform:translate3d(0,calc(var(--footer-height
   .book-head p{font-size:clamp(13px,4.9cqi,17px)}
   .book-foot{flex-direction:column;align-items:flex-start}
   .book-foot span{font-size:clamp(14px,5.6cqi,18px)}
-  .book-foot .open{min-height:44px;display:inline-flex;align-items:center;font-size:13px}
   .spine-mark{top:clamp(72px,12vh,94px);width:13px;height:13px}
   .spine-title{font-size:clamp(18px,5.4vw,23px)}
   .spine-type{font-size:8px}
@@ -500,7 +511,6 @@ body.footer-view .shelf-content{transform:translate3d(0,calc(var(--footer-height
   .project-title{gap:6px}
   .chapter-index{font-size:9px}
   .book-foot{padding-top:6px;gap:8px}
-  .book-foot .open{font-size:12px;padding-block:4px}
   .spine-mark{top:70px;width:13px;height:13px}
   .spine-title{font-size:clamp(17px,4.6vh,28px)}
   .spine-type{font-size:8px}
@@ -511,7 +521,6 @@ body.footer-view .shelf-content{transform:translate3d(0,calc(var(--footer-height
   .book-head{gap:7px;padding-bottom:8px}
   .project-title{gap:7px}
   .book-foot{padding-top:6px;gap:3px}
-  .book-foot .open{min-height:38px}
 }
 /* Shelf and footer remain usable without clipping on compact and landscape screens. */
 @media(max-width:560px){
@@ -564,7 +573,6 @@ body.footer-view .shelf-content{transform:translate3d(0,calc(var(--footer-height
 }
 @media(max-width:650px) and (max-height:650px){
   .book-face{padding-top:92px;padding-bottom:58px}
-  .book-foot .open{min-height:44px}
 }
 @media(min-width:651px) and (max-height:520px){
   .book-face{padding-top:84px;padding-bottom:56px}
@@ -656,11 +664,6 @@ body:has(.library.active .ux.opened) .quick{right:var(--ux-inset);top:76px}
 .ux .book-foot span{
   font:400 var(--ux-footer-size)/1.12 'DM Mono',ui-monospace,monospace;letter-spacing:0;color:#D0F68A
 }
-.ux .book-foot .open{
-  font:500 clamp(13px,1.111111vw,16px)/.91 Satoshi,Arial,sans-serif;
-  letter-spacing:.39px;color:#D0F68A;padding:0;border:0;text-decoration:none;
-}
-.ux .book-foot .open:hover{text-decoration:underline;text-underline-offset:5px}
 @media(min-width:1181px) and (min-height:901px){
   .ux .book-face{padding-top:111px;padding-bottom:84px}
 }
@@ -690,7 +693,6 @@ body:has(.library.active .ux.opened) .quick{right:var(--ux-inset);top:76px}
   .ux .chapter-index{font-size:10px;letter-spacing:1.4px}
   .ux .book-stage{padding:12px 0}
   .ux .book-foot{flex-direction:column;align-items:flex-start;gap:4px;padding-top:10px}
-  .ux .book-foot .open{min-height:44px;display:inline-flex;align-items:center}
 }
 @media(max-width:374px){body{--ux-inset:16px}}
 @media(min-width:651px) and (max-height:520px){
@@ -782,11 +784,6 @@ body:has(.library.active .dog.opened) .quick{right:var(--dog-right);top:76px}
 .dog .book-foot span{
   font:400 var(--dog-footer-size)/1.142857 'Fredoka One',sans-serif;letter-spacing:0;color:#FFF2DC;
 }
-.dog .book-foot .open{
-  font:500 clamp(13px,1.111111vw,16px)/.91 Satoshi,Arial,sans-serif;
-  letter-spacing:.39px;color:#FFF2DC;border:0;text-decoration:none;padding:0;
-}
-.dog .book-foot .open:hover{text-decoration:underline;text-underline-offset:5px}
 .ux .book-spine{color:#C8F65D}
 .ux .spine-title{font-family:Satoshi,Arial,sans-serif;font-weight:400;letter-spacing:0}
 .ux .spine-type{font-family:Satoshi,Arial,sans-serif;font-weight:400;letter-spacing:1px;opacity:.666667}
@@ -820,7 +817,6 @@ body:has(.library.active .dog.opened) .quick{right:var(--dog-right);top:76px}
   .dog .chapter-index{font-size:10px;letter-spacing:1.4px}
   .dog .book-stage .device{width:min(886.43px,100cqw,calc(max(0px,100cqh - 16px) * 1.5579965))}
   .dog .book-foot{flex-direction:column;align-items:flex-start;gap:4px;padding-top:10px}
-  .dog .book-foot .open{min-height:44px;display:inline-flex;align-items:center}
 }
 @media(max-width:374px){body{--dog-left:16px;--dog-right:16px}}
 @media(min-width:651px) and (max-height:520px){
@@ -891,11 +887,6 @@ body:has(.library.active .flor.opened) .quick{right:var(--dog-right);top:76px}
 .flor .book-foot span{
   font:400 var(--flor-footer-size)/1.090909 'Abril Fatface',Georgia,serif;letter-spacing:1px;color:#FBD5E1
 }
-.flor .book-foot .open{
-  font:500 clamp(13px,1.111111vw,16px)/.91 Satoshi,Arial,sans-serif;
-  letter-spacing:.39px;color:#FBD5E1;border:0;text-decoration:none;padding:0;
-}
-.flor .book-foot .open:hover{text-decoration:underline;text-underline-offset:5px}
 .dog .book-spine{color:#FFF7EA}
 .dog .spine-title{font-family:Satoshi,Arial,sans-serif;font-weight:400;letter-spacing:-.0625em}
 .dog .spine-type{font-family:Satoshi,Arial,sans-serif;font-weight:400;letter-spacing:1px;opacity:.666667}
@@ -928,7 +919,6 @@ body:has(.library.active .flor.opened) .quick{right:var(--dog-right);top:76px}
   .flor .chapter-index{font-size:10px;letter-spacing:1.4px}
   .flor .book-stage .device img{width:min(927px,100cqw,calc(max(0px,100cqh - 16px) * 1.6465364))}
   .flor .book-foot{flex-direction:column;align-items:flex-start;gap:4px;padding-top:10px}
-  .flor .book-foot .open{min-height:44px;display:inline-flex;align-items:center}
 }
 @media(min-width:651px) and (max-height:520px){
   body:has(.library.active .flor.opened) .top{padding:12px var(--dog-right) 0 var(--dog-left)}
@@ -965,7 +955,6 @@ body:has(.shelf.active) .quick{right:var(--paper-inset);top:76px}
 body:has(.shelf.active) .control{mix-blend-mode:normal;color:#333333}
 body:has(.shelf.active) .steps .step::before{background:#595959;opacity:.4}
 body:has(.shelf.active) .steps .step.active::before{background:#3e3e3e;opacity:1}
-body.footer-view .control{visibility:visible;pointer-events:auto;color:#333333;mix-blend-mode:normal}
 .shelf{background:#F5F3EF;color:#333333}
 .shelf-content{
   width:min(790px,calc(100vw - 48px));padding:0;gap:clamp(20px,3.4179688vh,35px);
@@ -1010,6 +999,21 @@ body.footer-view .control{visibility:visible;pointer-events:auto;color:#333333;m
 }
 .shelf-book .shelf-spine::before,.shelf-book .shelf-spine::after{display:none}
 .shelf-book .shelf-cover,.shelf-book .shelf-pages,.shelf-book .spine-identity,.shelf-book .spine-publisher{display:none}
+@media(min-width:651px){
+  .shelf-book:nth-child(3){container-type:inline-size}
+  /* Sample the blank part of the same spine so the project type can be rendered as text. */
+  .shelf-book:nth-child(3) .shelf-spine::before{
+    display:block;inset:0;border:0;border-radius:0;opacity:1;z-index:auto;mix-blend-mode:normal;
+    background:var(--sprite) var(--sprite-position) / var(--sprite-size) no-repeat;
+    clip-path:inset(39% 76% 38% 2%);transform:translateX(23%);
+  }
+  .shelf-book:nth-child(3) .spine-identity{display:contents}
+  .shelf-book:nth-child(3) .spine-identity strong{display:none}
+  .shelf-book:nth-child(3) .shelf-type{
+    position:absolute;right:54%;top:50%;translate:0 -50%;white-space:nowrap;text-transform:uppercase;
+    font:500 clamp(8px,1.53cqi,11px)/1 Satoshi,Arial,sans-serif;letter-spacing:.13em;color:var(--label);
+  }
+}
 .shelf.active:not(.stack-settled) .shelf-book:nth-child(2) .shelf-spine,
 .shelf.active:not(.stack-settled) .shelf-book:nth-child(3) .shelf-spine{clip-path:inset(1px 0 0)}
 .shelf.active.stack-settled .shelf-book:hover,.shelf.active.stack-settled .shelf-book:nth-child(2):hover,.shelf.active.stack-settled .shelf-book:nth-child(3):hover{transform:translateX(4px);filter:brightness(1.025)}
@@ -1082,6 +1086,29 @@ body.footer-view .shelf-book:nth-child(3){--sprite-size:100% 313.178295%;--sprit
 @media(prefers-reduced-motion:reduce){.shelf-content{transition:none!important}}
 
 
+.book .book-head .book-summary{display:grid;justify-items:end;gap:12px;min-width:0}
+.book .book-head .book-summary .project-meta{width:auto;max-width:none;top:auto}
+.book-summary .open{
+  display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 16px;
+  border:1px solid transparent;border-radius:8px;background:var(--headline);color:var(--page);
+  font:700 clamp(14px,1.15vw,16px)/1.2 Satoshi,Arial,sans-serif;white-space:nowrap;
+}
+.book-summary .open:hover{background:color-mix(in srgb,var(--headline),white 24%)}
+.book-summary .open:focus-visible{outline-color:var(--headline)}
+@media(max-width:900px) and (min-height:521px), (max-width:650px){
+  .book .book-head .book-summary{justify-items:start;gap:8px}
+}
+@media(min-width:651px) and (max-height:520px){
+  .book .book-head .book-summary{gap:8px}
+}
+@media(max-width:650px) and (max-height:520px) and (orientation:landscape){
+  .book .book-face{padding-block:80px 48px}
+  .book .book-head{flex-direction:row;align-items:center;gap:16px}
+  .book .book-head h2{font-size:clamp(22px,7cqi,40px)}
+  .book .book-head .book-summary{justify-items:end}
+  .book .book-head .book-summary .project-meta{text-align:right}
+}
+
 /* Accessible navigation — independent of the approved project compositions. */
 #workMenu{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
 .work-chevron{width:12px;height:12px;flex:none;transition:transform .2s}
@@ -1141,7 +1168,7 @@ body .quick,body.intro-view .quick,body:has(.library.active) .quick,body:has(.sh
   <span class="sr-only" id="hero-facts">Drawn to psychology. Creative by nature. Guided by empathy.</span>
 </div>
 </section>
-<div class="library" aria-label="Selected projects"><article class="book ux" id="ux" aria-label="UXReport"><div class="book-face"><div class="book-head"><div class="project-title"><span class="chapter-index">Chapter 01 / 03</span><h2>UX Report.</h2></div><p class="project-meta"><span class="project-description">Analytics dashboard redesign</span><span class="project-category">UX audit · UI design</span></p></div><div class="book-stage"><span class="folio-running" aria-hidden="true">Design study</span><a class="device case" data-project="1" href="index.html?from=studio#case-ux" aria-label="Open UXReport case study"><img src="assets/projects/uxreport/images/uxreport-space-gray.png" width="1854" height="1123" alt="UXReport website audit dashboard shown on a space gray MacBook"></a></div><div class="book-foot"><span>Making complex data clear.</span><a class="open case" data-project="1" href="index.html?from=studio#case-ux">View case study</a></div></div><button class="book-spine" data-go="1" aria-label="Reopen UXReport"><span class="spine-mark"></span><span class="spine-title">UXReport</span><span class="spine-type">Dashboard redesign</span></button></article><article class="book dog" id="dog" aria-label="Dogify"><div class="book-face"><div class="book-head"><div class="project-title"><span class="chapter-index">Chapter 02 / 03</span><h2>Dogify.</h2></div><p class="project-meta"><span class="project-description">Dog-walking app</span><span class="project-category">UX research · Product design</span></p></div><div class="book-stage"><span class="folio-running" aria-hidden="true">Design study</span><a class="device case" data-project="2" href="index.html?from=studio#case-dog" aria-label="Open Dogify case study"><img src="assets/projects/dogify/images/dogify-hero-mockup.png" width="1514" height="1136" alt="Two silver iPhones showing Mylo’s care profile and nearby dog walkers"></a></div><div class="book-foot"><span>Connecting dogs with trusted walkers.</span><a class="open case" data-project="2" href="index.html?from=studio#case-dog">View case study</a></div></div><button class="book-spine" data-go="2" aria-label="Reopen Dogify"><span class="spine-mark"></span><span class="spine-title">Dogify</span><span class="spine-type">Mobile app</span></button></article><article class="book flor" id="flor" aria-label="Florissea"><div class="book-face"><div class="book-head"><div class="project-title"><span class="chapter-index">Chapter 03 / 03</span><h2>Florissea.</h2></div><p class="project-meta"><span class="project-description">Luxury e-commerce website</span><span class="project-category">UI design</span></p></div><div class="book-stage"><span class="folio-running" aria-hidden="true">Design study</span><a class="device case" data-project="3" href="index.html?from=studio#case-flor" aria-label="Open Florissea case study"><img src="assets/projects/florissea/images/florissea-macbook.png" width="1854" height="1126" alt="Florissea luxury e-commerce home screen shown on a gold MacBook"></a></div><div class="book-foot"><span>A softer way to give flowers.</span><a class="open case" data-project="3" href="index.html?from=studio#case-flor">View case study</a></div></div><button class="book-spine" data-go="3" aria-label="Reopen Florissea"><span class="spine-mark"></span><span class="spine-title">Florissea</span><span class="spine-type">E-commerce redesign</span></button></article></div><section class="shelf" aria-label="All projects" inert><div class="shelf-content"><div class="shelf-heading"><h2>Selected work.</h2><p>Three case studies</p></div><div class="shelf-stack"><a class="shelf-book case" data-project="1" href="index.html?from=studio#case-ux" aria-label="Open UXReport case study"><span class="shelf-cover" aria-hidden="true"><span class="cover-imprint">UXReport</span></span><span class="shelf-pages" aria-hidden="true"></span><span class="shelf-spine"><span class="spine-identity"><strong>UXReport</strong><small>Dashboard redesign</small></span><span class="spine-publisher" aria-hidden="true">RG</span></span></a><a class="shelf-book case" data-project="2" href="index.html?from=studio#case-dog" aria-label="Open Dogify case study"><span class="shelf-cover" aria-hidden="true"><span class="cover-imprint">Dogify</span></span><span class="shelf-pages" aria-hidden="true"></span><span class="shelf-spine"><span class="spine-identity"><strong>Dogify</strong><small>Mobile app</small></span><span class="spine-publisher" aria-hidden="true">RG</span></span></a><a class="shelf-book case" data-project="3" href="index.html?from=studio#case-flor" aria-label="Open Florissea case study"><span class="shelf-cover" aria-hidden="true"><span class="cover-imprint">Florissea</span></span><span class="shelf-pages" aria-hidden="true"></span><span class="shelf-spine"><span class="spine-identity"><strong>Florissea</strong><small>E-commerce redesign</small></span><span class="spine-publisher" aria-hidden="true">RG</span></span></a></div></div></section><footer class="site-footer portfolio-footer" id="contact" aria-label="Contact and site navigation" inert>
+<div class="library" aria-label="Selected projects"><article class="book ux" id="ux" aria-label="UXReport"><div class="book-face"><div class="book-head"><div class="project-title"><span class="chapter-index">Chapter 01 / 03</span><h2>UX Report.</h2></div><div class="book-summary"><p class="project-meta"><span class="project-description">Analytics dashboard redesign</span><span class="project-category">UX audit · UI design</span></p><a class="open case" data-project="1" href="index.html?from=studio#case-ux">View case study <span aria-hidden="true">↗</span></a></div></div><div class="book-stage"><span class="folio-running" aria-hidden="true">Design study</span><a class="device case" data-project="1" href="index.html?from=studio#case-ux" aria-label="Open UXReport case study"><img src="assets/projects/uxreport/images/uxreport-space-gray.png" width="1854" height="1123" alt="UXReport website audit dashboard shown on a space gray MacBook"></a></div><div class="book-foot"><span>Making complex data clear.</span></div></div><button class="book-spine" data-go="1" aria-label="Reopen UXReport"><span class="spine-mark"></span><span class="spine-title">UXReport</span><span class="spine-type">Dashboard redesign</span></button></article><article class="book dog" id="dog" aria-label="Dogify"><div class="book-face"><div class="book-head"><div class="project-title"><span class="chapter-index">Chapter 02 / 03</span><h2>Dogify.</h2></div><div class="book-summary"><p class="project-meta"><span class="project-description">Dog-walking app</span><span class="project-category">UX research · Product design</span></p><a class="open case" data-project="2" href="index.html?from=studio#case-dog">View case study <span aria-hidden="true">↗</span></a></div></div><div class="book-stage"><span class="folio-running" aria-hidden="true">Design study</span><a class="device case" data-project="2" href="index.html?from=studio#case-dog" aria-label="Open Dogify case study"><img src="assets/projects/dogify/images/dogify-hero-mockup.png" width="1514" height="1136" alt="Two silver iPhones showing Mylo’s care profile and nearby dog walkers"></a></div><div class="book-foot"><span>Connecting dogs with trusted walkers.</span></div></div><button class="book-spine" data-go="2" aria-label="Reopen Dogify"><span class="spine-mark"></span><span class="spine-title">Dogify</span><span class="spine-type">Mobile app</span></button></article><article class="book flor" id="flor" aria-label="Florissea"><div class="book-face"><div class="book-head"><div class="project-title"><span class="chapter-index">Chapter 03 / 03</span><h2>Florissea.</h2></div><div class="book-summary"><p class="project-meta"><span class="project-description">Luxury e-commerce website</span><span class="project-category">Course project · UI design</span></p><a class="open case" data-project="3" href="index.html?from=studio#case-flor">View case study <span aria-hidden="true">↗</span></a></div></div><div class="book-stage"><span class="folio-running" aria-hidden="true">Design study</span><a class="device case" data-project="3" href="index.html?from=studio#case-flor" aria-label="Open Florissea case study"><img src="assets/projects/florissea/images/florissea-macbook.png" width="1854" height="1126" alt="Florissea luxury e-commerce home screen shown on a gold MacBook"></a></div><div class="book-foot"><span>A softer way to give flowers.</span></div></div><button class="book-spine" data-go="3" aria-label="Reopen Florissea"><span class="spine-mark"></span><span class="spine-title">Florissea</span><span class="spine-type">E-commerce website</span></button></article></div><section class="shelf" aria-label="All projects" inert><div class="shelf-content"><div class="shelf-heading"><h2>Selected work.</h2><p>Three case studies</p></div><div class="shelf-stack"><a class="shelf-book case" data-project="1" href="index.html?from=studio#case-ux" aria-label="Open UXReport case study"><span class="shelf-cover" aria-hidden="true"><span class="cover-imprint">UXReport</span></span><span class="shelf-pages" aria-hidden="true"></span><span class="shelf-spine"><span class="spine-identity"><strong>UXReport</strong><small>Dashboard redesign</small></span><span class="spine-publisher" aria-hidden="true">RG</span></span></a><a class="shelf-book case" data-project="2" href="index.html?from=studio#case-dog" aria-label="Open Dogify case study"><span class="shelf-cover" aria-hidden="true"><span class="cover-imprint">Dogify</span></span><span class="shelf-pages" aria-hidden="true"></span><span class="shelf-spine"><span class="spine-identity"><strong>Dogify</strong><small>Mobile app</small></span><span class="spine-publisher" aria-hidden="true">RG</span></span></a><a class="shelf-book case" data-project="3" href="index.html?from=studio#case-flor" aria-label="Open Florissea case study"><span class="shelf-cover" aria-hidden="true"><span class="cover-imprint">Florissea</span></span><span class="shelf-pages" aria-hidden="true"></span><span class="shelf-spine"><span class="spine-identity"><strong>Florissea</strong><small class="shelf-type">E-commerce website</small></span><span class="spine-publisher" aria-hidden="true">RG</span></span></a></div></div></section><footer class="site-footer portfolio-footer" id="contact" aria-label="Contact and site navigation" inert>
 <div class="footer-inner">
 <h2 class="footer-name"><span>RALITSA</span> <span>GEROEVA</span></h2>
 <div class="footer-columns">
@@ -1152,13 +1179,13 @@ body .quick,body.intro-view .quick,body:has(.library.active) .quick,body:has(.sh
 <div class="footer-bottom"><span>© 2026</span><button type="button" data-go="0">Back to top <span aria-hidden="true">↑</span></button></div>
 </div>
 </footer></main>
-<div class="control"><div class="steps"><button class="step active" data-go="0" aria-label="Intro"><span class="step-tooltip" aria-hidden="true">Home</span></button><button class="step" data-go="1" aria-label="UXReport"><span class="step-tooltip" aria-hidden="true">UXReport</span></button><button class="step" data-go="2" aria-label="Dogify"><span class="step-tooltip" aria-hidden="true">Dogify</span></button><button class="step" data-go="3" aria-label="Florissea"><span class="step-tooltip" aria-hidden="true">Florissea</span></button><button class="step" data-go="4" aria-label="Selected work"><span class="step-tooltip" aria-hidden="true">Selected work</span></button><button class="step" data-go="5" aria-label="Contact"><span class="step-tooltip" aria-hidden="true">Contact</span></button></div></div><div class="cover" id="cover"></div>
+<nav class="control" aria-label="Portfolio pages"><div class="steps"><button class="step active" data-go="0" aria-label="Intro"><span class="step-tooltip" aria-hidden="true">Home</span></button><button class="step" data-go="1" aria-label="UXReport"><span class="step-tooltip" aria-hidden="true">UXReport</span></button><button class="step" data-go="2" aria-label="Dogify"><span class="step-tooltip" aria-hidden="true">Dogify</span></button><button class="step" data-go="3" aria-label="Florissea"><span class="step-tooltip" aria-hidden="true">Florissea</span></button><button class="step" data-go="4" aria-label="Selected work"><span class="step-tooltip" aria-hidden="true">Selected work</span></button><button class="step" data-go="5" aria-label="Contact"><span class="step-tooltip" aria-hidden="true">Contact</span></button></div></nav><div class="cover" id="cover"></div>
 <script>
 history.scrollRestoration='manual';
 const intro=document.querySelector('.intro'),library=document.querySelector('.library'),books=[...document.querySelectorAll('.book')],steps=[...document.querySelectorAll('.step')],reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const shelf=document.querySelector('.shelf'),siteFooter=document.querySelector('.site-footer'),points=[...document.querySelectorAll('.snap-point')];
-let active=0,moving=false,moveTimer=0,stackTimer=0;
-function sync(i,instant=false){const old=active;active=i;document.body.classList.toggle("intro-view",i===0);intro.classList.toggle('active',i===0);intro.inert=i!==0;library.classList.toggle('active',i>0&&i<4);library.inert=i===0||i>=4;shelf.classList.toggle('active',i>=4);shelf.inert=i<4;siteFooter.classList.toggle('active',i===5);siteFooter.inert=i!==5;document.body.classList.toggle('footer-view',i===5);document.body.style.setProperty('--scene-paper',['#F3F0EA','#19252b','#0b6b53','#430a27','#f5f3ef','#f5f3ef'][i]);
+let active=0,stackTimer=0;
+function sync(i){const old=active;active=i;document.body.classList.toggle("intro-view",i===0);intro.classList.toggle('active',i===0);intro.inert=i!==0;library.classList.toggle('active',i>0&&i<4);library.inert=i===0||i>=4;shelf.classList.toggle('active',i>=4);shelf.inert=i<4;siteFooter.classList.toggle('active',i===5);siteFooter.inert=i!==5;document.body.classList.toggle('footer-view',i===5);document.body.style.setProperty('--scene-paper',['#F3F0EA','#19252b','#0b6b53','#430a27','#f5f3ef','#f5f3ef'][i]);
 if(i!==old){clearTimeout(stackTimer);if(i===5||i===4&&old===5){shelf.classList.add('stack-settled')}else{ shelf.classList.remove('stack-settled');if(i===4){if(reduced)shelf.classList.add('stack-settled');else stackTimer=setTimeout(()=>{if(active===4)shelf.classList.add('stack-settled')},2520)}}}
 const current=Math.min(4,Math.max(1,i));document.body.style.setProperty("--shelf-offset",i>=4?"0px":"calc("+(current-1)+" * var(--spine))");
 books.forEach((book,j)=>{const n=j+1,open=n===current,shelf=n<current;
@@ -1167,9 +1194,9 @@ if(open)book.style.setProperty('--face-width','calc(100vw - '+(current-1)+' * va
 book.querySelector('.book-face').inert=!open||i===0||i>=4;book.querySelector('.book-spine').inert=!shelf||i===0||i>=4;book.setAttribute('aria-hidden',n>current||i===0||i>=4?'true':'false');
 });
 const indicator=i;steps.forEach((b,j)=>{b.classList.toggle('active',j===indicator);b.setAttribute('aria-current',j===indicator?'true':'false')});}
-function go(i,instant=false){i=Math.max(0,Math.min(points.length-1,i));if(i!==active){moving=true;clearTimeout(moveTimer);sync(i,instant);window.scrollTo({top:points[i].offsetTop,behavior:'instant'});moveTimer=setTimeout(()=>moving=false,instant||reduced?0:1320)}document.querySelector('#quick').classList.remove('opened');document.querySelector('#workMenu').setAttribute('aria-expanded','false')}
-sync(0,true);window.scrollTo({top:0,behavior:'instant'});
-let snapFrame=0;window.addEventListener('scroll',()=>{cancelAnimationFrame(snapFrame);snapFrame=requestAnimationFrame(()=>{const position=window.scrollY;const target=points.reduce((best,p,j)=>Math.abs(p.offsetTop-position)<Math.abs(points[best].offsetTop-position)?j:best,0);if(target!==active)sync(target,true)})},{passive:true});
+function go(i){i=Math.max(0,Math.min(points.length-1,i));if(i!==active){sync(i);window.scrollTo({top:points[i].offsetTop,behavior:'instant'})}document.querySelector('#quick').classList.remove('opened');document.querySelector('#workMenu').setAttribute('aria-expanded','false')}
+sync(0);window.scrollTo({top:0,behavior:'instant'});
+let snapFrame=0;window.addEventListener('scroll',()=>{cancelAnimationFrame(snapFrame);snapFrame=requestAnimationFrame(()=>{const position=window.scrollY;const target=points.reduce((best,p,j)=>Math.abs(p.offsetTop-position)<Math.abs(points[best].offsetTop-position)?j:best,0);if(target!==active)sync(target)})},{passive:true});
 window.addEventListener('resize',()=>window.scrollTo({top:points[active].offsetTop,behavior:'instant'}));
 document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();go(Number(b.dataset.go))}));
 const workMenu=document.querySelector('#workMenu'),quick=document.querySelector('#quick');
@@ -1179,7 +1206,7 @@ document.addEventListener('pointerdown',e=>{if(!quick.contains(e.target)&&!workM
 document.addEventListener('focusin',e=>{if(!quick.contains(e.target)&&!workMenu.contains(e.target))closeWork()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&quick.classList.contains('opened')){e.preventDefault();e.stopImmediatePropagation();closeWork(true)}},true);
 quick.addEventListener('click',e=>{if(e.target.closest('.work-choice'))closeWork()});
-/* One snap per deliberate wheel gesture; never discard a fresh gesture during an animation. */
+/* One page per wheel gesture. Reversing direction starts a new gesture immediately. */
 let wheelTotal=0,wheelLast=-Infinity,wheelUsed=false,wheelDir=0,wheelMagnitude=0,wheelTriggered=-Infinity;
 window.addEventListener('wheel',e=>{
  if(e.ctrlKey||e.target.closest('#quick'))return;
@@ -1187,26 +1214,76 @@ window.addEventListener('wheel',e=>{
  const dy=e.deltaY*multiplier,dx=e.deltaX*multiplier;
  if(Math.abs(dy)<=Math.abs(dx)||dy===0)return;
  e.preventDefault();
- const now=performance.now(),dir=Math.sign(dy),mag=Math.abs(dy);
- const fresh=now-wheelLast>125||dir!==wheelDir||(wheelUsed&&now-wheelTriggered>200&&wheelMagnitude<12&&mag>=Math.max(22,wheelMagnitude*2.5));
+ const now=performance.now(),dir=Math.sign(dy),magnitude=Math.abs(dy);
+ const fresh=now-wheelLast>125||dir!==wheelDir||(wheelUsed&&now-wheelTriggered>200&&wheelMagnitude<12&&magnitude>=Math.max(22,wheelMagnitude*2.5));
  if(fresh){wheelTotal=0;wheelUsed=false;wheelDir=dir}
- wheelLast=now;wheelMagnitude=mag;
+ wheelLast=now;wheelMagnitude=magnitude;
+ const destination=active+dir;
+ if(destination<0||destination>=points.length)return;
  if(wheelUsed)return;
  wheelTotal+=dy;
- if(Math.abs(wheelTotal)>=12){wheelUsed=true;wheelTriggered=now;go(active+dir);wheelTotal=0}
+ if(Math.abs(wheelTotal)>=12){wheelUsed=true;wheelTriggered=now;go(destination);wheelTotal=0}
 },{passive:false});
-let touchY=null,touchX=null;window.addEventListener('touchstart',e=>{if(e.touches.length!==1||e.target.closest('#quick'))return;touchY=e.touches[0].clientY;touchX=e.touches[0].clientX},{passive:true});window.addEventListener('touchend',e=>{if(touchY===null)return;const t=e.changedTouches[0],dy=touchY-t.clientY,dx=touchX-t.clientX;touchY=null;if(Math.abs(dy)>30&&Math.abs(dy)>Math.abs(dx))go(active+Math.sign(dy))},{passive:true});window.addEventListener('touchcancel',()=>touchY=null,{passive:true});
+let pageTouch=null;
+window.addEventListener('touchstart',e=>{
+ pageTouch=e.touches.length===1&&!e.target.closest('#quick,.hero-photo')?e.touches[0]:null;
+},{passive:true});
+window.addEventListener('touchmove',e=>{
+ if(pageTouch&&e.cancelable)e.preventDefault();
+},{passive:false});
+window.addEventListener('touchend',e=>{
+ if(!pageTouch)return;
+ const touch=e.changedTouches[0],dy=pageTouch.clientY-touch.clientY,dx=pageTouch.clientX-touch.clientX;
+ pageTouch=null;
+ if(Math.abs(dy)>30&&Math.abs(dy)>Math.abs(dx)){
+  if(e.cancelable)e.preventDefault();
+  go(active+Math.sign(dy));
+ }
+},{passive:false});
+window.addEventListener('touchcancel',()=>pageTouch=null,{passive:true});
 document.querySelectorAll('.case').forEach(a=>{a.addEventListener('click',e=>{e.preventDefault();try{sessionStorage.setItem('rg-project',active>=4?String(active):a.dataset.project)}catch{}if(reduced){location.href=a.href;return}document.querySelector('#cover').classList.add('on');setTimeout(()=>location.href=a.href,520)})});
 window.addEventListener('keydown',e=>{if(quick.classList.contains('opened')&&quick.contains(e.target))return;if(e.target.matches('button,a')&&['Enter',' '].includes(e.key))return;if(['ArrowDown','PageDown',' '].includes(e.key)){e.preventDefault();go(active+1)}if(['ArrowUp','PageUp'].includes(e.key)){e.preventDefault();go(active-1)}if(e.key==='Home'){e.preventDefault();go(0)}if(e.key==='End'){e.preventDefault();go(points.length-1)}});
-// Hover reveals the second image layer through a circular pointer mask. Tap/keyboard toggle the full text on touch screens.
+// The circular reveal follows the mouse or a finger. A tap or keyboard press shows the full text.
 const heroPhoto=document.querySelector('.hero-photo');
+let heroTouch=null;
+let heroTouchDragged=false;
 function updateHeroMask(e){const r=heroPhoto.getBoundingClientRect();heroPhoto.style.setProperty('--mask-x',((e.clientX-r.left)/r.width*100)+'%');heroPhoto.style.setProperty('--mask-y',((e.clientY-r.top)/r.height*100)+'%')}
 heroPhoto.addEventListener('pointerenter',e=>{if(e.pointerType!=='touch'){updateHeroMask(e);heroPhoto.classList.add('revealing')}});
-heroPhoto.addEventListener('pointermove',e=>{if(e.pointerType!=='touch'){updateHeroMask(e);heroPhoto.classList.add('revealing')}});
-heroPhoto.addEventListener('pointerleave',()=>heroPhoto.classList.remove('revealing'));
-heroPhoto.addEventListener('click',()=>{const expanded=heroPhoto.classList.toggle('fully-revealed');heroPhoto.setAttribute('aria-pressed',String(expanded))});
+heroPhoto.addEventListener('pointerdown',e=>{
+ if(!e.isPrimary)return;
+ heroTouchDragged=false;
+ if(e.pointerType!=='touch')return;
+ heroTouch={id:e.pointerId,x:e.clientX,y:e.clientY};
+ heroPhoto.setPointerCapture(e.pointerId);
+ updateHeroMask(e);
+ heroPhoto.classList.remove('revealing');
+ heroPhoto.classList.add('touch-revealing');
+});
+heroPhoto.addEventListener('pointermove',e=>{
+ if(e.pointerType!=='touch'){
+  updateHeroMask(e);
+  heroPhoto.classList.add('revealing');
+ }else if(heroTouch?.id===e.pointerId){
+  updateHeroMask(e);
+  heroTouchDragged ||= Math.hypot(e.clientX-heroTouch.x,e.clientY-heroTouch.y)>8;
+ }
+});
+function endHeroTouch(e){
+ if(heroTouch?.id!==e.pointerId)return;
+ heroTouch=null;
+ heroPhoto.classList.remove('touch-revealing');
+}
+heroPhoto.addEventListener('pointerup',endHeroTouch);
+heroPhoto.addEventListener('pointercancel',endHeroTouch);
+heroPhoto.addEventListener('lostpointercapture',endHeroTouch);
+heroPhoto.addEventListener('pointerleave',e=>{if(e.pointerType!=='touch')heroPhoto.classList.remove('revealing')});
+heroPhoto.addEventListener('click',e=>{
+ if(heroTouchDragged&&e.detail>0)return;
+ const expanded=heroPhoto.classList.toggle('fully-revealed');
+ heroPhoto.setAttribute('aria-pressed',String(expanded));
+});
 heroPhoto.addEventListener('keydown',e=>{if(e.key==='Escape'){heroPhoto.classList.remove('fully-revealed','revealing');heroPhoto.setAttribute('aria-pressed','false');heroPhoto.blur()}});
 
 const cursor=document.querySelector('.cursor');window.addEventListener('pointermove',e=>{if(e.pointerType!=='touch'){cursor.style.left=e.clientX+'px';cursor.style.top=e.clientY+'px';cursor.classList.add('on')}});document.addEventListener('pointerleave',()=>cursor.classList.remove('on'));window.addEventListener('blur',()=>cursor.classList.remove('on'));
-if(location.hash==='#contact'){requestAnimationFrame(()=>go(5,true))}else if(location.hash==='#all-work'){requestAnimationFrame(()=>go(4,true))}else if(location.hash==='#workspace'){let i=1;try{i=Number(sessionStorage.getItem('rg-project'))||1}catch{}requestAnimationFrame(()=>go(i,true))}else if(location.hash&&location.hash!=='#top'){const i=books.findIndex(s=>'#'+s.id===location.hash);if(i>=0)requestAnimationFrame(()=>go(i+1,true))}
+if(location.hash==='#contact'){requestAnimationFrame(()=>go(5))}else if(location.hash==='#all-work'){requestAnimationFrame(()=>go(4))}else if(location.hash==='#workspace'){let i=1;try{i=Number(sessionStorage.getItem('rg-project'))||1}catch{}requestAnimationFrame(()=>go(i))}else if(location.hash&&location.hash!=='#top'){const i=books.findIndex(s=>'#'+s.id===location.hash);if(i>=0)requestAnimationFrame(()=>go(i+1))}
 </script><script src="assets/js/solid-cursor.js?v=56"></script></body></html>
