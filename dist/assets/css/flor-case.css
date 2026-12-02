@@ -1,0 +1,716 @@
+#case-flor .flor-mood-photo > img {
+  object-fit: cover;
+}
+
+#case-flor .flor-mood-stack-1 { z-index: 1; }
+#case-flor .flor-mood-stack-2 { z-index: 2; }
+#case-flor .flor-mood-stack-3 { z-index: 3; }
+#case-flor .flor-mood-stack-4 { z-index: 4; }
+#case-flor .flor-mood-stack-5 { z-index: 5; }
+#case-flor .flor-mood-stack-6 { z-index: 6; }
+
+.flor-petal-palette,
+.flor-laptop {
+  container-type: inline-size;
+}
+
+#case-flor .flor-petal-palette > img {
+  position: absolute;
+  top: 10.21%;
+  height: 89.79%;
+}
+
+.flor-palette-caption {
+  position: absolute;
+  inset: 0;
+  text-align: center;
+}
+
+.flor-palette-title {
+  display: block;
+  color: #640e3c;
+  font: 400 5.84cqw/1.575 "Abril Fatface", Georgia, serif;
+}
+
+.flor-palette-colors {
+  position: absolute;
+  top: 92.15%;
+  left: 12.85%;
+  width: 68.47%;
+  display: flex;
+  justify-content: space-between;
+  color: #000;
+  font: 2.19cqw/1.2 Satoshi, Arial, sans-serif;
+}
+
+.flor-laptop {
+  --screen-inset-inline: 10.1%;
+  overflow-anchor: none;
+}
+
+.flor-laptop-caption {
+  position: absolute;
+  top: 0;
+  inset-inline: var(--screen-inset-inline);
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: .5rem;
+  color: #8f1456;
+  font: 500 1.81cqw/1.78 Satoshi, Arial, sans-serif;
+  letter-spacing: .03em;
+}
+
+.flor-laptop-caption > :last-child { text-align: right; }
+
+.flor-laptop-device {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 93.7%;
+}
+
+.flor-laptop-display {
+  position: absolute;
+  inset: 2.82% var(--screen-inset-inline) 11.6%;
+  overflow: hidden;
+  background: #430a27;
+  border-radius: 1.4% 1.4% 0 0;
+  clip-path: polygon(0 0, 43.9% 0, 43.9% 2.5%, 44% 3.1%, 44.5% 3.45%,
+    55.5% 3.45%, 56% 3.1%, 56.1% 2.5%, 56.1% 0, 100% 0, 100% 100%, 0 100%);
+}
+
+#case-flor .flor-laptop-screen img {
+  width: 100%;
+  height: auto;
+}
+
+.flor-laptop-device:focus-within {
+  outline: 2px solid #8f1456;
+  outline-offset: 3px;
+}
+
+#case-flor .flor-gifting > .flor-gifting-original {
+  position: absolute;
+  left: 23.524%;
+  top: 43.291%;
+  width: 71.499%;
+  height: 56.526%;
+  object-fit: cover;
+}
+@font-face {
+  font-family: "Abril Fatface";
+  src: url("../fonts/abril-fatface.woff2") format("woff2");
+  font-display: swap;
+}
+
+#case-flor .motion-section {
+  container-type: inline-size;
+  background: #f9f4f2;
+}
+
+#case-flor #flor-y9440 { background: #f5e0e2; }
+#case-flor #flor-y9960 { background: #e8dfd3; }
+
+#case-flor .flor-text {
+  position: absolute;
+  z-index: 1;
+  margin: 0;
+  padding: 0;
+  color: var(--text-color);
+  font: var(--text-weight, 400) var(--text-size)/var(--text-line) Satoshi, Arial, sans-serif;
+}
+
+#case-flor .flor-text-display { font-family: "Abril Fatface", Georgia, serif; }
+#case-flor .flor-text-didot { font-family: Didot, "Playfair Display", Georgia, serif; }
+#case-flor .flor-text-italic { font-family: "Playfair Display", Georgia, serif; font-style: italic; }
+
+#case-flor #flor-y0 .flor-text-didot {
+  font-size: 2.85cqw;
+  line-height: 1.28;
+  white-space: nowrap;
+}
+
+#case-flor #flor-y4490 h2.flor-text {
+  font-size: 3.9cqw;
+  white-space: nowrap;
+}
+
+#case-flor .flor-text-link {
+  text-decoration: none;
+}
+
+#case-flor .flor-text-link:hover,
+#case-flor .flor-text-link:focus-visible {
+  text-decoration: underline;
+}
+
+#case-flor #flor-y0 .flor-text-link {
+  transform-origin: left center;
+}
+
+#case-flor #flor-y0 .flor-text-link:is(:hover, :focus-visible) {
+  color: #8f1456;
+  font-weight: 500;
+  text-decoration: none;
+  transform: scale(1.07);
+}
+
+.flor-surface,
+.flor-rule {
+  position: absolute;
+  pointer-events: none;
+}
+
+.flor-surface-nav { background: #f5e0e2; border-radius: 999px; }
+.flor-surface-blush { background: #f5e0e2; }
+.flor-surface-white { background: #fff; }
+.flor-rule { border-top: 1px solid #8f145626; }
+
+
+.flor-component-cards,
+.flor-message {
+  position: absolute;
+  top: 56.48%;
+  z-index: 2;
+  color: #080808;
+  font: 400 0.73cqw/1.35 Satoshi, Arial, sans-serif;
+}
+
+.flor-component-cards {
+  left: 8.33%;
+  width: 41.5%;
+  display: grid;
+  gap: 1.5cqw;
+}
+
+.flor-benefits,
+.flor-values {
+  display: grid;
+  gap: 0.85cqw;
+}
+
+.flor-benefits { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.flor-values { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+.flor-benefit,
+.flor-value,
+.flor-message {
+  box-sizing: border-box;
+  background: #fff;
+  border-radius: 0.95cqw;
+}
+
+.flor-benefit,
+.flor-value {
+  box-shadow: 0 0.45cqw 0.75cqw #63302b24;
+}
+
+.flor-benefit {
+  display: flex;
+  align-items: center;
+  gap: 0.85cqw;
+  min-height: 5.85cqw;
+  padding: 1cqw 1.2cqw;
+}
+
+.flor-benefit svg {
+  flex: 0 0 1.7cqw;
+  width: 1.7cqw;
+  color: #ff76a0;
+}
+
+#case-flor :is(.flor-component-cards, .flor-message) :is(h4, p) {
+  margin: 0;
+  color: inherit;
+}
+
+#case-flor .flor-component-cards h4 {
+  font: 400 1.09cqw/1.16 "Abril Fatface", Georgia, serif;
+  margin-bottom: 0.35cqw;
+}
+
+.flor-value {
+  min-height: 14.5cqw;
+  padding: 1.55cqw 1.22cqw 1.6cqw;
+}
+
+.flor-value svg {
+  box-sizing: border-box;
+  display: block;
+  width: 3.8cqw;
+  height: 3.8cqw;
+  margin: 0 auto 0.95cqw;
+  padding: 0.9cqw;
+  border-radius: 50%;
+  background: #8f1456;
+  color: white;
+}
+
+#case-flor .flor-value h4 {
+  min-height: 2.45em;
+  font-size: 0.92cqw;
+  text-align: center;
+}
+
+.flor-message {
+  left: 55.35%;
+  width: 28.61%;
+  aspect-ratio: 824 / 889;
+  padding: 2.25cqw 3.75cqw;
+  font-size: 0.96cqw;
+}
+
+#case-flor .flor-message h4 {
+  margin-bottom: 1.7cqw;
+  text-align: center;
+  font: 400 1.54cqw/1.2 "Abril Fatface", Georgia, serif;
+}
+
+#case-flor .flor-message p + p { margin-top: 1.05cqw; }
+
+.flor-message p > span {
+  box-sizing: border-box;
+  display: block;
+  height: 2.73cqw;
+  margin-top: 0.2cqw;
+  border: max(1px, 0.05cqw) solid #8f1456;
+  border-radius: 0.52cqw;
+}
+
+#case-flor .flor-message .flor-message-cta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.95cqw;
+  margin-top: 1.55cqw;
+  height: 3.3cqw;
+  border-radius: 0.52cqw;
+  background: #8f1456;
+  color: white;
+  font-weight: 700;
+}
+
+.flor-message-cta svg { width: 1.45cqw; }
+.flor-component-icons { position: absolute; }
+
+.flor-component-copy,
+.flor-component-nav-demo,
+.flor-component-button-demo {
+  position: absolute;
+  z-index: 1;
+  color: #080808;
+  font: 400 1.25cqw/1.35 Satoshi, Arial, sans-serif;
+}
+
+#case-flor .flor-component-copy h3,
+#case-flor .flor-component-copy p {
+  margin: 0;
+  color: inherit;
+}
+
+#case-flor .flor-component-copy h3 {
+  margin-bottom: 1.55cqw;
+  color: #640e3c;
+  font: 400 2.22cqw/1.2 "Abril Fatface", Georgia, serif;
+}
+
+.flor-component-nav-copy { left: 8.26%; top: 20.17%; width: 17.36%; }
+.flor-component-buttons-copy { left: 8.26%; top: 27.1%; width: 17.36%; }
+.flor-component-content-copy { left: 8.33%; top: 45.7%; width: 39.24%; }
+.flor-component-form-copy { left: 54.96%; top: 45.7%; width: 34.62%; }
+
+.flor-component-nav-demo {
+  left: 34.52%;
+  top: 15.84%;
+  width: 57.15%;
+  height: 5.9%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-sizing: border-box;
+  padding-inline: 8.2%;
+  background: #430a27;
+  color: #fff;
+  font-size: 0.72cqw;
+}
+
+@font-face {
+  font-family: "Fleur De Leah";
+  src: url("../fonts/fleur-de-leah-regular.ttf") format("truetype");
+  font-display: swap;
+}
+
+.flor-component-brand {
+  font: 400 1.42cqw/1 "Fleur De Leah", cursive;
+}
+
+.flor-component-nav-items,
+.flor-component-nav-icons {
+  display: flex;
+  align-items: center;
+  gap: 1.15cqw;
+}
+
+.flor-component-nav-active {
+  padding: 0.35cqw 0.65cqw;
+  border-radius: 999px;
+  background: #ba2d76;
+  font-weight: 700;
+}
+
+.flor-component-nav-icons { gap: 0.55cqw; }
+.flor-component-nav-icons svg { width: 1.02cqw; height: 1.02cqw; }
+
+.flor-component-button-demo {
+  left: 34.52%;
+  right: 8.33%;
+  top: 28.64%;
+  display: flex;
+  justify-content: space-between;
+  gap: 1cqw;
+  font-size: 1.11cqw;
+}
+
+.flor-component-button-demo > span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75cqw;
+  padding: 0 1.6cqw;
+  min-height: 3.65cqw;
+  border-radius: 0.95cqw;
+  white-space: nowrap;
+  background: #8f1456;
+  color: white;
+}
+
+.flor-component-button-demo > span:nth-child(2) {
+  background: #fbb3cb;
+  color: #080808;
+  font-weight: 700;
+}
+
+.flor-component-button-demo > span:last-child {
+  border: 1px solid #fbb3cb;
+  background: #fff;
+  color: #080808;
+}
+
+.flor-gifting {
+  background: #fcf2ef;
+  color: #080808;
+  font: 400 0.67cqw/1.35 Satoshi, Arial, sans-serif;
+}
+
+.flor-gifting-intro {
+  position: absolute;
+  inset: 12.1% auto auto 2.7%;
+  width: 20.6%;
+}
+
+#case-flor .flor-gifting :is(h3, h4, p) {
+  margin: 0;
+  color: inherit;
+}
+
+#case-flor .flor-gifting h3 {
+  font: 400 1.48cqw/1.14 "Abril Fatface", Georgia, serif;
+}
+
+.flor-gifting-intro em {
+  display: block;
+  font: italic 1.75cqw/1.2 "Playfair Display", Georgia, serif;
+}
+
+#case-flor .flor-gifting-intro > p { margin-top: 2.45cqw; }
+
+.flor-gifting-cta {
+  display: block;
+  margin-top: 1.05cqw;
+  padding: 0.54cqw;
+  border-radius: 0.38cqw;
+  background: #8f1456;
+  color: #fff;
+  text-align: center;
+  font-size: 0.59cqw;
+}
+
+.flor-gifting-steps {
+  position: absolute;
+  top: 9.5%;
+  left: 28%;
+  right: 8.7%;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2.55cqw;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  text-align: center;
+}
+
+.flor-gifting-number {
+  display: inline-grid;
+  place-items: center;
+  width: 1.15cqw;
+  aspect-ratio: 1;
+  margin-bottom: 1.2cqw;
+  border-radius: 50%;
+  background: #8f1456;
+  color: #fff;
+  font-weight: 700;
+}
+
+#case-flor .flor-gifting-steps h4 {
+  margin-bottom: 0.5cqw;
+  font: 400 0.74cqw/1.2 "Abril Fatface", Georgia, serif;
+}
+
+.flor-laptop-screen {
+  position: absolute;
+  inset: 0;
+  overflow: hidden auto;
+  overscroll-behavior-y: contain;
+  touch-action: pan-y;
+  pointer-events: auto;
+  scrollbar-width: none;
+}
+
+@media (max-width: 1100px), (max-width: 1366px) and (hover: none) and (pointer: coarse) {
+  #case-flor .motion-section {
+    --section-gutter: clamp(1.25rem, 5vw, 3.5rem);
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    align-items: start;
+    gap: clamp(.75rem, 2vw, 1.25rem);
+    aspect-ratio: auto !important;
+    padding: clamp(2.5rem, 6vw, 4.5rem) var(--section-gutter);
+  }
+
+  #case-flor .motion-section > * { grid-column: 1 / -1; min-width: 0; }
+
+  #case-flor .motion-section > :is(.flor-text, .motion-layer, .flor-component-copy, .flor-component-nav-demo,
+    .flor-component-button-demo, .flor-component-cards, .flor-message) {
+    position: relative;
+    inset: auto !important;
+    width: 100% !important;
+    height: auto !important;
+  }
+
+  #case-flor .motion-section > :is(.flor-surface, .flor-rule, .pdf-overlay, .flor-component-icons) {
+    display: none;
+  }
+
+  #case-flor .motion-section > .flor-text {
+    font-size: 1rem;
+    line-height: 1.5;
+    text-align: left !important;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  #case-flor .motion-section > h1.flor-text {
+    font-size: clamp(3rem, 9vw, 5.5rem);
+    line-height: 1;
+  }
+
+  #case-flor .motion-section > h2.flor-text {
+    font-size: clamp(2rem, 4.5vw, 3.4rem);
+    line-height: 1.1;
+  }
+
+  #case-flor .motion-section > :is(h3, h4).flor-text {
+    font-size: clamp(1.45rem, 3.4vw, 2.45rem);
+    line-height: 1.2;
+  }
+
+  #case-flor .motion-section > p.flor-text-display { font-size: 1.2rem; }
+  #case-flor .motion-section > p.flor-text-italic { color: #8f1456; }
+
+  #case-flor #flor-y0 .flor-text-link {
+    grid-column: span 2;
+    width: fit-content !important;
+    align-self: stretch;
+    padding: .55rem .7rem;
+    border-radius: .5rem;
+    background: #f5e0e2;
+  }
+
+  #case-flor #flor-y0 > figure { order: -1; }
+  #case-flor #flor-y0 > p:nth-child(2 of p.flor-text) { order: 1; }
+  #case-flor #flor-y0 > p:nth-child(5 of p.flor-text) { order: 2; }
+  #case-flor #flor-y0 > p:nth-child(3 of p.flor-text) { order: 3; }
+  #case-flor #flor-y0 > p:nth-child(6 of p.flor-text) { order: 4; }
+  #case-flor #flor-y0 > p:nth-child(4 of p.flor-text) { order: 5; }
+  #case-flor #flor-y0 > p:nth-child(7 of p.flor-text) { order: 6; }
+  #case-flor #flor-y0 > .flor-text-link { order: 7; }
+
+  #case-flor #flor-y790 > p.flor-text-italic,
+  #case-flor #flor-y1510 > p.flor-text-italic { display: none; }
+
+  #case-flor #flor-y790 > p:nth-last-child(-n + 3 of p.flor-text) {
+    grid-column: span 2;
+    padding: .65rem;
+    border-radius: .45rem;
+    background: #f5e0e2;
+  }
+
+  #case-flor #flor-y1510 > .flor-mood-photo {
+    grid-column: span 2;
+    order: 1;
+    aspect-ratio: 1;
+  }
+
+  #case-flor #flor-y1510 > p:nth-last-child(-n + 6 of p.flor-text) {
+    grid-column: span 2;
+    order: 2;
+  }
+
+  #case-flor .flor-petal-palette {
+    order: 1;
+    aspect-ratio: 685 / 382;
+  }
+
+  #case-flor #flor-y2830 > p:nth-last-child(-n + 10 of p.flor-text) { order: 2; }
+  #case-flor #flor-y2830 > p:nth-last-child(-n + 9 of p.flor-text) { grid-column: span 2; }
+
+  #case-flor #flor-y2830 > :nth-child(7 of .flor-text),
+  #case-flor #flor-y2830 > :nth-child(9 of .flor-text) {
+    grid-column: span 3;
+    font-size: clamp(3rem, 10vw, 6rem);
+    line-height: 1;
+  }
+
+  #case-flor #flor-y2830 > :nth-child(8 of .flor-text),
+  #case-flor #flor-y2830 > :nth-child(10 of .flor-text) { grid-column: span 3; }
+
+  #case-flor .flor-component-copy h3 { font-size: 1.5rem; }
+  #case-flor .flor-component-copy p { font-size: 1rem; }
+  #case-flor .flor-component-nav-copy { order: 1; }
+  #case-flor .flor-component-nav-demo { order: 2; }
+  #case-flor .flor-component-buttons-copy { order: 3; }
+  #case-flor .flor-component-button-demo { order: 4; }
+  #case-flor .flor-component-content-copy { order: 5; }
+  #case-flor .flor-component-cards { order: 6; }
+  #case-flor .flor-component-form-copy { order: 7; }
+  #case-flor .flor-message { order: 8; }
+
+  #case-flor .flor-component-nav-demo {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: .75rem 1.25rem;
+    min-height: 3.25rem;
+    padding: .75rem;
+    font-size: .9rem;
+  }
+
+  #case-flor .flor-component-brand { font-size: 1.6rem; }
+  #case-flor .flor-component-nav-items { gap: .7rem; flex-wrap: wrap; }
+  #case-flor .flor-component-nav-icons svg { width: .9rem; height: .9rem; }
+  #case-flor .flor-component-button-demo { flex-wrap: wrap; justify-content: start; font-size: .9rem; }
+  #case-flor .flor-component-button-demo > span { min-height: 2.6rem; padding: 0 .85rem; border-radius: .5rem; white-space: normal; }
+  #case-flor .flor-component-cards { gap: 1rem; font-size: .92rem; }
+  #case-flor :is(.flor-benefits, .flor-values) { gap: .75rem; }
+  #case-flor :is(.flor-benefit, .flor-value) { border-radius: .65rem; padding: .9rem; }
+  #case-flor .flor-benefit svg { width: 1.65rem; flex-basis: 1.65rem; }
+  #case-flor .flor-value svg { width: 3rem; height: 3rem; padding: .65rem; margin-bottom: .65rem; }
+  #case-flor .flor-component-cards h4 { font-size: 1rem; margin-bottom: .45rem; }
+  #case-flor .flor-message { max-width: 32rem; aspect-ratio: auto; padding: 1.5rem; font-size: 1rem; border-radius: .75rem; }
+  #case-flor .flor-message h4 { font-size: 1.5rem; margin-bottom: 1.2rem; }
+  #case-flor .flor-message p + p { margin-top: .75rem; }
+  #case-flor .flor-message p > span { height: 2.3rem; border-radius: .35rem; }
+  #case-flor .flor-message .flor-message-cta { min-height: 2.75rem; border-radius: .4rem; }
+  #case-flor .flor-message-cta svg { width: 1rem; }
+
+  #case-flor .flor-laptop {
+    display: grid;
+    gap: .5rem;
+    order: 1;
+    transform: none !important;
+    animation: none !important;
+    clip-path: none !important;
+    opacity: 1 !important;
+  }
+
+  #case-flor :is(#flor-y6100, #flor-y7000, #flor-y7940) > :nth-last-child(-n + 6 of .flor-text) {
+    order: 2;
+  }
+
+  #case-flor #flor-y7000 > :nth-last-child(-n + 6 of .flor-text) {
+    grid-column: span 2;
+  }
+
+  #case-flor .flor-laptop-caption {
+    position: static;
+    justify-self: start;
+    width: calc(100% - 2 * var(--screen-inset-inline));
+    margin-inline: var(--screen-inset-inline);
+    font-size: clamp(.75rem, 1.45vw, 1rem);
+    line-height: 1.3;
+  }
+
+  #case-flor .flor-laptop-device {
+    position: relative;
+    inset: auto;
+    height: auto;
+    aspect-ratio: 1546 / 939;
+  }
+
+  #case-flor .flor-gifting {
+    display: grid;
+    gap: 1rem;
+    padding: 1rem;
+    font-size: .92rem;
+    border-radius: .75rem;
+  }
+
+  #case-flor :is(.flor-gifting-intro, .flor-gifting-steps, .flor-gifting > .flor-gifting-original) {
+    position: static;
+    width: 100%;
+    height: auto;
+  }
+
+  #case-flor .flor-gifting h3 { font-size: 1.4rem; }
+  .flor-gifting-intro em { font-size: 1.35rem; }
+  #case-flor .flor-gifting-intro > p { margin-top: .5rem; }
+  .flor-gifting-cta { width: fit-content; padding: .4rem .6rem; font-size: .85rem; border-radius: .35rem; }
+  .flor-gifting-steps { gap: .6rem; }
+  .flor-gifting-number { width: 1.4rem; margin-bottom: .45rem; }
+  #case-flor .flor-gifting-steps h4 { font-size: 1rem; margin-bottom: .35rem; }
+
+  #case-flor #flor-y9960 > p:nth-child(-n + 2 of .flor-text) {
+    font-size: clamp(2.5rem, 9vw, 5rem);
+    line-height: .95;
+  }
+}
+
+@media (max-width: 560px) {
+  #case-flor #flor-y0 > .flor-text-link,
+  #case-flor #flor-y1510 > .flor-mood-photo { grid-column: span 3; }
+  #case-flor #flor-y790 > p:nth-last-child(-n + 3 of p.flor-text),
+  #case-flor #flor-y1510 > p:nth-last-child(-n + 6 of p.flor-text),
+  #case-flor #flor-y2830 > p:nth-last-child(-n + 9 of p.flor-text),
+  #case-flor #flor-y7000 > :nth-last-child(-n + 6 of .flor-text) { grid-column: 1 / -1; }
+
+  #case-flor :is(#flor-y1510, #flor-y7000) > p:nth-last-child(6 of p.flor-text) { order: 2; }
+  #case-flor :is(#flor-y1510, #flor-y7000) > p:nth-last-child(3 of p.flor-text) { order: 3; }
+  #case-flor :is(#flor-y1510, #flor-y7000) > p:nth-last-child(5 of p.flor-text) { order: 4; }
+  #case-flor :is(#flor-y1510, #flor-y7000) > p:nth-last-child(2 of p.flor-text) { order: 5; }
+  #case-flor :is(#flor-y1510, #flor-y7000) > p:nth-last-child(4 of p.flor-text) { order: 6; }
+  #case-flor :is(#flor-y1510, #flor-y7000) > p:nth-last-child(1 of p.flor-text) { order: 7; }
+
+  #case-flor #flor-y2830 > p:nth-last-child(9 of p.flor-text) { order: 3; }
+  #case-flor #flor-y2830 > p:nth-last-child(6 of p.flor-text) { order: 4; }
+  #case-flor #flor-y2830 > p:nth-last-child(3 of p.flor-text) { order: 5; }
+  #case-flor #flor-y2830 > p:nth-last-child(8 of p.flor-text) { order: 6; }
+  #case-flor #flor-y2830 > p:nth-last-child(5 of p.flor-text) { order: 7; }
+  #case-flor #flor-y2830 > p:nth-last-child(2 of p.flor-text) { order: 8; }
+  #case-flor #flor-y2830 > p:nth-last-child(7 of p.flor-text) { order: 9; }
+  #case-flor #flor-y2830 > p:nth-last-child(4 of p.flor-text) { order: 10; }
+  #case-flor #flor-y2830 > p:nth-last-child(1 of p.flor-text) { order: 11; }
+
+  #case-flor :is(.flor-benefits, .flor-values) { grid-template-columns: 1fr; }
+  #case-flor .flor-value h4 { min-height: 0; }
+}

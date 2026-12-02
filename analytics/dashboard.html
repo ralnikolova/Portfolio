@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="bg">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <!-- PORTFOLIO_URL -->
+  <title>Посещения на портфолиото</title>
+  <style>
+    :root { color-scheme: light; color: #24211e; background: #f7f5f0; font: 1rem/1.5 system-ui, sans-serif }
+    body { margin: 0 }
+    main { max-width: 62rem; margin: auto; padding: 2rem 1rem 4rem }
+    h1 { font: 2.6rem/1.04 Georgia, serif; margin: .25rem 0 1.25rem }
+    h2 { font: 1.6rem/1.15 Georgia, serif }
+    button, input { font: inherit; padding: .5rem .75rem; border: 1px solid #a79888; border-radius: .4rem }
+    button { background: white; color: inherit; cursor: pointer }
+    input { max-width: 100%; box-sizing: border-box }
+    a { color: #713e43 }
+    form, .controls { display: flex; flex-wrap: wrap; align-items: end; gap: .75rem }
+    form label { display: grid; gap: .3rem }
+    .summary { display: grid; gap: .75rem; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); margin: 1.5rem 0 }
+    .stat { background: white; padding: 1rem; border-radius: .6rem; border: 1px solid #e4ded5 }
+    .stat strong { display: block; font-size: 1.55rem }
+    [hidden] { display: none !important }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Посещения на портфолиото</h1>
+  <form id="login">
+    <label>Ключ за достъп <input id="key" type="password" autocomplete="current-password" required></label>
+    <button>Отвори историята</button>
+  </form>
+  <p id="status" role="status"></p>
+  <div id="report" hidden>
+    <div class="controls">
+      <button id="refresh" type="button">Опресни</button>
+      <button id="logout" type="button">Изход</button>
+      <a id="exclude" target="_blank" rel="noopener">Изключи моите посещения на това устройство</a>
+    </div>
+    <div class="summary">
+      <div class="stat"><strong id="total">0</strong><span>Отваряния за последните 90 дни</span></div>
+    </div>
+    <h2>Отваряния по час</h2>
+    <div id="visits"></div>
+  </div>
+</main>
+<script>
+  const byId = id => document.getElementById(id);
+  const portfolio = new URL(document.querySelector('meta[name="portfolio-url"]').content);
+  const ownerLink = new URL(portfolio);
+  ownerLink.searchParams.set('analytics', 'exclude');
+  byId('exclude').href = ownerLink.href;
+  const clock = new Intl.DateTimeFormat('bg-BG', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'Europe/Berlin' });
+  let key = '';
+  let busy = false;
+
+  async function load() {
+    if (busy) return;
+    busy = true;
+    byId('status').textContent = 'Зареждане…';
+    try {
+      const response = await fetch('/history', { headers: { Authorization: 'Bearer ' + key } });
+      if (response.status === 401) throw new Error('Ключът за достъп е невалиден.');
+      if (!response.ok) throw new Error('Историята не може да се зареди.');
+      const { total, buckets } = await response.json();
+      byId('login').hidden = true;
+      byId('report').hidden = false;
+      byId('key').value = '';
+      byId('status').textContent = '';
+      byId('total').textContent = total;
+      const list = byId('visits');
+      list.replaceChildren();
+      if (!buckets.length) list.textContent = 'Все още няма записани отваряния.';
+      for (const { hour, total } of buckets) {
+        const row = document.createElement('p');
+        row.textContent = clock.format(hour) + ' · ' + total + (total === 1 ? ' отваряне' : ' отваряния');
+        list.append(row);
+      }
+    } catch (error) {
+      byId('status').textContent = error.message;
+    } finally {
+      busy = false;
+    }
+  }
+
+  byId('login').addEventListener('submit', event => { event.preventDefault(); key = byId('key').value; load(); });
+  byId('refresh').addEventListener('click', load);
+  byId('logout').addEventListener('click', () => location.reload());
+</script>
+</body>
+</html>
