@@ -980,7 +980,36 @@
   }
 
   @media (width <= 960px) {
-    #case-flor .flor-value { padding-inline: 8px; }
+    #case-flor .flor-values {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: none;
+      grid-auto-rows: 1fr;
+    }
+
+    #case-flor .flor-value {
+      grid-row: auto;
+      grid-template-columns: 61px minmax(0, 1fr);
+      grid-template-rows: auto auto;
+      align-content: center;
+      gap: 8px 24px;
+      min-height: 0;
+      padding: 24px;
+    }
+
+    #case-flor .flor-value svg {
+      grid-row: span 2;
+      align-self: center;
+    }
+
+    #case-flor .flor-value h4 {
+      font-size: 1rem;
+      text-align: left;
+    }
+
+    #case-flor .flor-value p {
+      font-size: .875rem;
+      text-wrap: wrap;
+    }
 
     #case-flor :is(.flor-pattern-cards, .flor-pattern-form) {
       display: grid;
