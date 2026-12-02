@@ -186,7 +186,7 @@ html.studio-case .pdf-section,.pdf-section{scroll-margin-top:calc(var(--portfoli
 .work-link-icon{font-size:17px;color:#242424}
 .quick :focus-visible{outline:2px solid #253B50;outline-offset:-2px}
 </style><link rel="stylesheet" href="assets/css/portfolio-header.css"><link rel="stylesheet" href="assets/css/ux-case.css?v=61"><link rel="stylesheet" href="assets/css/flor-case.css?v=53">
-<link rel="stylesheet" href="assets/css/dogify-case.css">
+<link rel="stylesheet" href="assets/css/dogify-case.css?v=2">
 <link rel="stylesheet" href="assets/css/case-footer.css"></head><body><div class="progress" id="progress"></div><header id="portfolioHeader"><a href="studio.html#top" class="logo">RG.</a><div class="nav"><button id="workMenu" type="button" aria-expanded="false" aria-controls="quick">Work <svg class="work-chevron" aria-hidden="true" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m3 4.5 3 3 3-3"/></svg></button><a class="nav-about" href="index.html?from=studio#about">About</a><a class="contact-link" href="mailto:ralitsa.geroeva@gmail.com" aria-label="Contact by email">Contact<svg class="contact-arrow" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.333" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12 12 4M4 4h8v8"/></svg></a></div></header><nav class="quick" id="quick" aria-label="Project navigation"><a class="work-choice" href="index.html?from=studio#case-ux"><span class="work-number">01</span><span class="work-description"><strong>UXReport</strong><small>Dashboard redesign</small></span><span class="work-link-icon" aria-hidden="true">↗</span></a><a class="work-choice" href="index.html?from=studio#case-dog"><span class="work-number">02</span><span class="work-description"><strong>Dogify</strong><small>Mobile app</small></span><span class="work-link-icon" aria-hidden="true">↗</span></a><a class="work-choice" href="index.html?from=studio#case-flor"><span class="work-number">03</span><span class="work-description"><strong>Florissea</strong><small>E-commerce design</small></span><span class="work-link-icon" aria-hidden="true">↗</span></a></nav><div class="transition" id="curtain"></div>
 <main id="home"><section class="hero newhero" id="intro"><div class="hero-layout"><div class="hero-type"><h1><span class="word"><span>Ralitsa</span></span><span class="word"><span>Geroeva.</span></span></h1><p class="hero-role">UX/UI Designer</p></div><div class="portrait-stage" tabindex="0" aria-label="Portrait with interactive image reveal"><img class="portrait-base" src="assets/images/portrait.webp" alt="Portrait"><img class="portrait-reveal" src="assets/images/portrait.webp" alt="" aria-hidden="true"></div></div></section><div class="work" id="work">
 <section class="panel dog" id="dogify"><div class="panel-inner"><div class="copy"><div class="eyebrow">Selected work / 01</div><h2>Dogify.</h2><p>Because every paw deserves the best care.</p><div class="meta">Mobile app concept · UX/UI design</div><p><a class="cta" href="#case-dog">Explore case study</a></p></div><a class="visual project-visual" href="#case-dog" aria-label="Open Dogify case study"><div class="phones"><img class="phone" src="assets/projects/dogify/images/dog-home.webp" alt="Dog walker discovery"><img class="phone" src="assets/projects/dogify/images/dog-profile.webp" alt="Walker profile"><img class="phone" src="assets/projects/dogify/images/dog-book.webp" alt="Booking details"></div></a></div></section>
@@ -224,7 +224,7 @@ html.studio-case .pdf-section,.pdf-section{scroll-margin-top:calc(var(--portfoli
     <div class="dog-section-intro"><p class="dog-kicker">01 / OVERVIEW</p></div>
     <div class="dog-overview-cards">
       <div class="dog-overview-card">
-        <button type="button" class="dog-overview-toggle" id="dog-problem-button" aria-controls="dog-problem-panel" aria-expanded="true"><span>Problem</span><span class="dog-overview-footer-label" aria-hidden="true">Problem</span></button>
+        <button type="button" class="dog-overview-toggle" id="dog-problem-button" aria-controls="dog-problem-panel" aria-expanded="true"><span>Problem</span><span class="dog-overview-footer-label" aria-hidden="true" hidden>Problem</span></button>
         <div class="dog-overview-panel" id="dog-problem-panel" role="region" aria-labelledby="dog-problem-button">
           <div class="dog-overview-panel-body">
             <div class="dog-overview-copy">
@@ -235,8 +235,8 @@ html.studio-case .pdf-section,.pdf-section{scroll-margin-top:calc(var(--portfoli
         </div>
       </div>
       <div class="dog-overview-card">
-        <button type="button" class="dog-overview-toggle" id="dog-task-button" aria-controls="dog-task-panel" aria-expanded="false"><span>Task</span><span class="dog-overview-footer-label" aria-hidden="true">Task</span></button>
-        <div class="dog-overview-panel" id="dog-task-panel" role="region" aria-labelledby="dog-task-button" inert>
+        <button type="button" class="dog-overview-toggle" id="dog-task-button" aria-controls="dog-task-panel" aria-expanded="false"><span>Task</span><span class="dog-overview-footer-label" aria-hidden="true" hidden>Task</span></button>
+        <div class="dog-overview-panel" id="dog-task-panel" role="region" aria-labelledby="dog-task-button" inert hidden>
           <div class="dog-overview-panel-body">
             <div class="dog-overview-copy">
               <h2>Make the dog's needs part of the decision.</h2>
@@ -246,8 +246,8 @@ html.studio-case .pdf-section,.pdf-section{scroll-margin-top:calc(var(--portfoli
         </div>
       </div>
       <div class="dog-overview-card">
-        <button type="button" class="dog-overview-toggle" id="dog-solution-button" aria-controls="dog-solution-panel" aria-expanded="false"><span>Solution</span><span class="dog-overview-footer-label" aria-hidden="true">Solution</span></button>
-        <div class="dog-overview-panel" id="dog-solution-panel" role="region" aria-labelledby="dog-solution-button" inert>
+        <button type="button" class="dog-overview-toggle" id="dog-solution-button" aria-controls="dog-solution-panel" aria-expanded="false"><span>Solution</span><span class="dog-overview-footer-label" aria-hidden="true" hidden>Solution</span></button>
+        <div class="dog-overview-panel" id="dog-solution-panel" role="region" aria-labelledby="dog-solution-button" inert hidden>
           <div class="dog-overview-panel-body">
             <div class="dog-overview-copy">
               <h2>More than a walker. The right companion.</h2>
@@ -610,7 +610,7 @@ html.studio-case .pdf-section,.pdf-section{scroll-margin-top:calc(var(--portfoli
   <section class="dog-ui" id="dog-ui-design">
     <div class="dog-container dog-ui-intro">
       <h2 class="dog-kicker">07 / UI DESIGN</h2>
-      <div class="dog-screen-lineup" role="group" aria-label="Dogify screen previews">
+      <div class="dog-screen-lineup" id="dog-screen-lineup" role="group" aria-label="Dogify screen previews">
         <div class="dog-lineup-rail">
           <div class="dog-lineup-track">
             <img src="assets/projects/dogify/images/dogify-screen-lineup.png" width="2881" height="759" alt="" loading="lazy" decoding="async">
@@ -626,7 +626,7 @@ html.studio-case .pdf-section,.pdf-section{scroll-margin-top:calc(var(--portfoli
           </div>
         </div>
       </div>
-      <button class="dog-lineup-toggle" type="button">Pause carousel</button>
+      <button class="dog-lineup-toggle" type="button" aria-controls="dog-screen-lineup" hidden>Play carousel</button>
     </div>
     <div class="dog-ui-band">
       <div class="dog-container dog-ui-row dog-phone-right">
@@ -1248,6 +1248,7 @@ document.querySelector('.dog-prototype-button').addEventListener('click', () => 
 const dogLineup = document.querySelector('.dog-screen-lineup');
 const dogLineupRepeat = dogLineup.querySelector('.dog-lineup-track').cloneNode(true);
 dogLineupRepeat.classList.add('dog-lineup-repeat');
+dogLineupRepeat.hidden = true;
 dogLineupRepeat.setAttribute('aria-hidden', 'true');
 dogLineupRepeat.querySelectorAll('button').forEach(button => {
   const preview = document.createElement('span');
@@ -1260,9 +1261,18 @@ dogLineup.addEventListener('click', event => {
   if (preview) openDogPrototype(Number(preview.dataset.dogScreen));
 });
 const dogLineupToggle = document.querySelector('.dog-lineup-toggle');
+const dogLineupMotionPreference = matchMedia('(prefers-reduced-motion: reduce)');
+function setDogLineupPlayback(playback) {
+  dogLineup.dataset.playback = playback;
+  dogLineupToggle.textContent = playback === 'playing' ? 'Pause carousel' : 'Play carousel';
+}
+function setDogLineupDefaultPlayback() {
+  setDogLineupPlayback(dogLineupMotionPreference.matches ? 'stopped' : 'playing');
+}
+setDogLineupDefaultPlayback();
+dogLineupMotionPreference.addEventListener('change', setDogLineupDefaultPlayback);
 dogLineupToggle.addEventListener('click', () => {
-  const paused = dogLineup.toggleAttribute('data-paused');
-  dogLineupToggle.textContent = paused ? 'Play carousel' : 'Pause carousel';
+  setDogLineupPlayback(dogLineup.dataset.playback === 'playing' ? 'paused' : 'playing');
 });
 document.querySelector('#compare-slider').addEventListener('input',e=>document.querySelector('.live-compare').style.setProperty('--split',e.target.value+'%'));
 document.querySelectorAll('.pdf-detail').forEach(b=>{b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.setProperty('--dx',((e.clientX-r.left)/r.width*100)+'%');b.style.setProperty('--dy',((e.clientY-r.top)/r.height*100)+'%')});b.addEventListener('click',()=>{if(b.classList.contains('comparison-detail')||b.getAttribute('aria-label').startsWith('Compare')){modalMode('compare','UXReport · Before / after');return}detailImage.src=b.dataset.full;detailImage.alt=b.getAttribute('aria-label');modalMode('detail',b.getAttribute('aria-label'))})});
@@ -1288,7 +1298,9 @@ dogOverviewButtons.forEach(button => button.addEventListener('click', () => {
   dogOverviewButtons.forEach(toggle => {
     const expanded = toggle === button;
     toggle.setAttribute('aria-expanded', String(expanded));
-    document.getElementById(toggle.getAttribute('aria-controls')).inert = !expanded;
+    const panel = document.getElementById(toggle.getAttribute('aria-controls'));
+    panel.hidden = !expanded;
+    panel.inert = !expanded;
   });
 }));
 let scrollPrevious=scrollY,scrollDriftTimer;

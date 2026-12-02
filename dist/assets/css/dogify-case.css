@@ -266,10 +266,6 @@
   outline-offset: -6px !important;
 }
 
-.dog-overview-toggle .dog-overview-footer-label {
-  display: none;
-}
-
 .dog-overview-toggle[aria-expanded="false"] span:first-child {
   display: inline-block;
   writing-mode: vertical-rl;
@@ -287,6 +283,11 @@
   transition:
     grid-template-rows var(--dog-overview-duration) var(--dog-overview-easing),
     opacity .25s ease;
+}
+
+/* Keep the closed panel in the transition when the enhanced styles are available. */
+.dog-overview-panel[hidden] {
+  display: grid !important;
 }
 
 .dog-overview-panel:not([inert]) {
@@ -776,11 +777,6 @@
   position: relative;
 }
 
-.dog-lineup-repeat,
-.dog-lineup-toggle {
-  display: none;
-}
-
 .dog-lineup-controls {
   position: absolute;
   inset: 0;
@@ -1081,7 +1077,8 @@
   }
 }
 
-@media (651px <= width <= 1024px), (1024px < width <= 1366px) and (hover: none) and (pointer: coarse) {
+@media (min-width: 651px) and (max-width: 1024px),
+       (min-width: 651px) and (max-width: 1376px) and (any-pointer: coarse) {
   #case-dog {
     --dog-gutter: 48px;
   }
@@ -1153,7 +1150,7 @@
   }
 
   .dog-overview-toggle .dog-overview-footer-label {
-    display: grid;
+    display: grid !important;
     inset: auto 0 0;
     height: var(--dog-overview-footer-height);
     background: var(--dog-green);
@@ -1226,6 +1223,7 @@
     --dog-lineup-width: max(100cqw, 880px);
     container-type: inline-size;
     overflow-x: auto;
+    margin-bottom: 8px;
   }
 
   .dog-lineup-rail {
@@ -1294,34 +1292,33 @@
     justify-self: start;
   }
 
-  @media (prefers-reduced-motion: no-preference) {
-    #case-dog .dog-screen-lineup {
-      margin-bottom: 8px;
-    }
+  #case-dog .dog-screen-lineup:is([data-playback="playing"], [data-playback="paused"]):not(:focus-within) {
+    overflow: clip;
+  }
 
-    #case-dog .dog-screen-lineup:not([data-paused], :focus-within) {
-      overflow: clip;
-    }
+  .dog-screen-lineup:is([data-playback="playing"], [data-playback="paused"]):not(:focus-within) .dog-lineup-rail {
+    /* With reduced motion enabled, playback starts only through the user's Play button. */
+    animation: dog-lineup-right 26s linear infinite var(--dog-lineup-play-state, running) !important;
+  }
 
-    .dog-screen-lineup:not([data-paused], :focus-within) .dog-lineup-rail {
-      animation: dog-lineup-right 26s linear infinite;
-    }
+  .dog-screen-lineup[data-playback="paused"] {
+    --dog-lineup-play-state: paused;
+  }
 
-    .dog-screen-lineup:not([data-paused], :focus-within) .dog-lineup-repeat {
-      display: block;
-    }
+  .dog-screen-lineup:is([data-playback="playing"], [data-playback="paused"]):not(:focus-within) .dog-lineup-repeat {
+    display: block !important;
+  }
 
-    .dog-lineup-toggle {
-      display: inline-flex;
-      align-items: center;
-      min-height: 44px;
-      padding: 8px 16px;
-      border: 1px solid currentColor;
-      border-radius: 24px;
-      color: var(--dog-green);
-      background: transparent;
-      font: 700 14px/1.3 Satoshi, Arial, sans-serif;
-    }
+  .dog-lineup-toggle {
+    display: inline-flex !important;
+    align-items: center;
+    min-height: 44px;
+    padding: 8px 16px;
+    border: 1px solid currentColor;
+    border-radius: 24px;
+    color: var(--dog-green);
+    background: transparent;
+    font: 700 14px/1.3 Satoshi, Arial, sans-serif;
   }
 }
 
