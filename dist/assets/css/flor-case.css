@@ -532,7 +532,11 @@
   #case-flor .flor-flow-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--flor-gap); }
   #case-flor .flor-flow-card { align-content: start; gap: .3rem; }
 
-  #case-flor #flor-y0 { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); align-items: center; }
+  #case-flor #flor-y0 {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    align-items: center;
+    padding-block-start: clamp(1.25rem, 3vw, 2.25rem);
+  }
   #case-flor #flor-y0 > figure { grid-area: 1 / 1; }
   #case-flor .flor-hero-copy { grid-area: 1 / 2; }
   #case-flor .flor-hero-copy .flor-flow-cards { gap: .8rem; }
