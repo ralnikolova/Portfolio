@@ -760,6 +760,54 @@
   #case-flor .flor-footer-end { grid-template-columns: 1fr auto; }
 }
 
+@media (640px < width <= 1100px), (640px < width <= 1366px) and (hover: none) and (pointer: coarse) {
+  #case-flor .flor-type-panel {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    gap: 24px;
+    padding: 24px;
+  }
+
+  #case-flor .flor-type-copy {
+    gap: 16px;
+    justify-items: start;
+  }
+
+  #case-flor .flor-type-copy .flor-text-display {
+    font-size: clamp(1.75rem, 3.9cqw, 3rem);
+    line-height: 1.1;
+  }
+
+  #case-flor .flor-type-samples {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-template-rows: repeat(2, 1fr);
+    align-self: stretch;
+    gap: 0;
+  }
+
+  #case-flor .flor-type-sample {
+    grid-area: 1 / 1 / 2 / 4;
+    gap: 0;
+  }
+
+  #case-flor .flor-type-sample:last-child { grid-area: 2 / 3 / 3 / 6; }
+
+  #case-flor .flor-type-sample > :first-child {
+    grid-area: 1 / 1;
+    font-size: clamp(4.5rem, 16cqw, 12.5rem);
+    line-height: .9;
+  }
+
+  #case-flor .flor-type-sample > :last-child {
+    grid-area: 1 / 1;
+    align-self: start;
+    justify-self: end;
+    margin-top: 8px;
+    font-size: .75rem;
+    text-align: right !important;
+  }
+
+}
+
 @media (max-width: 640px) {
   #case-flor {
     --phone-gutter: 16px;
