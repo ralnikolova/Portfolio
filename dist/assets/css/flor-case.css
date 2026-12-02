@@ -164,6 +164,7 @@
 }
 
 .flor-section-nav { display: contents; }
+.flor-nav-phone-break { display: none; }
 .flor-surface-blush { background: #f5e0e2; }
 .flor-surface-white { background: #fff; }
 .flor-rule { border-top: 1px solid #8f145626; }
@@ -579,14 +580,31 @@
 @media (max-width: 1100px), (max-width: 1366px) and (hover: none) and (pointer: coarse) {
   #case-flor .motion-section {
     --flor-gap: clamp(.85rem, 2.4vw, 1.65rem);
+    --flor-section-gutter: 8.33%;
+    --flor-section-half-gap: 75px;
     display: grid;
     gap: var(--flor-gap);
     align-items: start;
     aspect-ratio: auto !important;
-    padding: clamp(2.2rem, 6vw, 4.25rem) 8.33%;
+    padding: clamp(2.2rem, 6vw, 4.25rem) var(--flor-section-gutter);
   }
 
-  #case-flor .motion-section > :is(.flor-surface, .flor-rule, .pdf-overlay, .flor-component-icons) { display: none; }
+  #case-flor .motion-section > :is(.flor-surface, .flor-rule:not(.flor-section-rule), .pdf-overlay, .flor-component-icons) {
+    display: none;
+  }
+
+  #case-flor .motion-section:has(> .flor-section-rule) {
+    padding-block-end: var(--flor-section-half-gap);
+  }
+
+  #case-flor .motion-section:has(> .flor-section-rule) + .motion-section {
+    padding-block-start: var(--flor-section-half-gap);
+  }
+
+  #case-flor .motion-section > .flor-section-rule {
+    inset: auto var(--flor-section-gutter) 0 !important;
+    width: auto !important;
+  }
 
   #case-flor .flor-text,
   #case-flor .motion-section :is(.flor-laptop, .flor-petal-palette, .flor-gifting, .flor-component-copy,
@@ -747,7 +765,8 @@
     --phone-gutter: 16px;
   }
 
-  #case-flor :is(.motion-section, .case-end-nav) { padding-inline: var(--phone-gutter); }
+  #case-flor .motion-section { --flor-section-gutter: var(--phone-gutter); }
+  #case-flor .case-end-nav { padding-inline: var(--phone-gutter); }
   #case-flor .flor-text { font-size: max(1rem, var(--text-size)); }
   #case-flor .flor-hero-meta .flor-flow-card > :last-child { font-size: 1rem; }
 
@@ -769,6 +788,8 @@
     font-size: .875rem;
     text-wrap: balance;
   }
+
+  .flor-nav-phone-break { display: inline; }
 
   #case-flor #flor-y0 .flor-section-nav a:nth-child(3n + 1) {
     justify-items: start;
