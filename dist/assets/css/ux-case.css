@@ -136,9 +136,7 @@
  .ux-case-native .ux-hero-mobile img{max-height:430px;object-fit:contain}
  .ux-case-native .ux-meta{grid-template-columns:1fr 1fr;margin-top:22px}
  .ux-case-native .ux-intro h2{margin-bottom:var(--ux-title-copy-gap);font-size:clamp(35px,8.8vw,50px)}
- .ux-case-native .ux-overview .ux-intro { container-type: inline-size; }
  .ux-case-native .ux-overview .ux-intro h2 {
-   font-size: clamp(1rem, 7.25cqi, 2.375rem);
    line-height: 1.12;
    -webkit-text-size-adjust: 100%;
    text-size-adjust: 100%;
@@ -173,6 +171,28 @@
  .ux-case-native .ux-final-grid p:not(.ux-kicker){font-size:16px}
 }
 @media(prefers-reduced-motion:reduce){.ux-case-native *{scroll-behavior:auto!important}}
+
+#case-ux .ux-section-nav {
+  --case-nav-text: var(--ux-muted);
+  --case-nav-hover: var(--ux-ink);
+}
+
+@media (width < 651px) {
+  #case-ux .ux-section-nav { display: none; }
+}
+
+@media (max-width: 650px) {
+  #case-ux :is(.ux-overview, .ux-evolution) .ux-intro {
+    container-type: inline-size;
+  }
+
+  #case-ux :is(.ux-overview, .ux-evolution) .ux-intro h2 {
+    font-size: min(var(--case-title-size), 7.25cqi);
+    line-height: 1.12;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+}
 
 /* UXReport hero — independent text and visual regions. The screen uses the original
    high-resolution Figma artwork, mapped to the perspective of the existing photograph. */
@@ -243,6 +263,27 @@
   #case-ux .ux-hero-art {
     grid-area: auto;
     width: min(100%, calc(100cqh * var(--ux-hero-art-ratio)));
+  }
+
+  #case-ux .ux-section-nav {
+    width: min(1200px, calc(100% - 2 * var(--ux-inset)));
+    margin: 48px auto;
+  }
+
+  #case-ux .ux-section-nav ul {
+    column-gap: clamp(4px, 4vw - 40px, 16px);
+  }
+
+  #case-ux .ux-section-nav a {
+    padding-inline: clamp(4px, 2vw - 18px, 8px);
+  }
+
+  #case-ux .ux-overview {
+    margin-block-start: 0;
+  }
+
+  #case-ux :is(.ux-section, .ux-priorities) {
+    scroll-margin-top: calc(var(--portfolio-header-height) + 24px);
   }
 }
 

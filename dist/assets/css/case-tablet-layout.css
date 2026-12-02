@@ -71,9 +71,6 @@
   }
 
   #case-ux .ux-section-nav {
-    --case-nav-text: var(--ux-muted);
-    --case-nav-hover: var(--ux-ink);
-    display: block !important;
     margin: calc(var(--case-tablet-section-half-gap) / 2) var(--case-tablet-inset) var(--case-tablet-section-half-gap);
   }
 
@@ -103,6 +100,20 @@
 
   #case-ux :is(.ux-section, .ux-priorities) .ux-intro h2 {
     margin-bottom: var(--case-tablet-intro-gap);
+  }
+
+  #case-ux :is(.ux-direction, .ux-priorities, .ux-final) .ux-intro {
+    container-type: inline-size;
+  }
+
+  #case-ux :is(.ux-direction, .ux-priorities, .ux-final) .ux-intro h2 {
+    font-size: min(var(--case-title-size), 5.3cqi);
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  #case-ux :is(.ux-direction, .ux-priorities) .ux-intro h2 br {
+    display: none;
   }
 
   #case-ux .ux-intro .ux-lead,
