@@ -137,6 +137,13 @@
   font-display: swap;
 }
 
+@font-face {
+  font-family: "Manrope CTA";
+  src: url("../fonts/manrope-cta.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+
 #case-flor .motion-section {
   container-type: inline-size;
   background: #f9f4f2;
@@ -820,20 +827,151 @@
 }
 
 @media (640px < width <= 1100px), (640px < width <= 1366px) and (hover: none) and (pointer: coarse) {
-  #case-flor .flor-component-button-demo {
+  #case-flor .flor-pattern-buttons {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 8px;
-    font-size: .875rem;
+    grid-area: 4 / 1 / 5 / -1;
+    gap: 16px;
+  }
+
+  #case-flor .flor-pattern-buttons > * { grid-area: auto; }
+  #case-flor .flor-component-buttons-copy h3 { margin-bottom: 8px; }
+
+  #case-flor .flor-component-button-demo {
+    gap: 16px;
+    font: 400 1rem/1.375 "Manrope CTA", Manrope, sans-serif;
   }
 
   #case-flor .flor-component-button-demo > span {
-    display: block;
-    align-content: center;
+    box-sizing: border-box;
+    flex: none;
     min-height: 56px;
-    padding: 8px;
-    text-align: center;
+    padding: 0 24px;
+    border-radius: 14px;
+    white-space: nowrap;
+  }
+
+  #case-flor .flor-component-button-demo > span:first-child {
+    width: 271px;
+    min-height: 52px;
+    margin-block: 2px;
+    gap: 8px;
+    font-weight: 500;
+  }
+
+  #case-flor .flor-component-button-demo > span:first-child > span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 24px;
+    height: 24px;
+    font-size: 0;
+  }
+
+  #case-flor .flor-component-button-demo > span:first-child > span::before {
+    content: "";
+    width: 12px;
+    height: 10px;
+    background: currentColor;
+    clip-path: polygon(0 40%, 50% 40%, 50% 0, 100% 50%, 50% 100%, 50% 60%, 0 60%);
+  }
+
+  #case-flor .flor-component-button-demo > span:nth-child(2) { width: 200px; color: #000; }
+  #case-flor .flor-component-button-demo > span:last-child {
+    width: 222px;
+    border: 0;
+    box-shadow: inset 0 0 0 1px #fbb3cb;
+    color: #000;
+  }
+
+  #case-flor :is(.flor-component-cards, .flor-message) {
+    color: #000;
+    font: 400 .8125rem/1.45 Manrope, sans-serif;
+  }
+
+  #case-flor .flor-component-cards { max-width: 597px; gap: 24px; }
+  #case-flor .flor-benefits { gap: 24px 16px; }
+  #case-flor .flor-values { gap: 16px; }
+
+  #case-flor .flor-benefit {
+    min-height: 81px;
+    padding: 16px;
+    gap: 16px;
+    border-radius: 10.45px;
+    box-shadow: 0 2px 2px #dccdc940, 0 4px 6px #dccdc940;
+  }
+
+  #case-flor .flor-benefit svg {
+    flex: 0 0 24px;
+    width: 24px;
+    color: #fd81a6;
+  }
+
+  #case-flor .flor-benefit > div { align-self: stretch; }
+
+  #case-flor .flor-benefit h4 {
+    margin-bottom: 8px;
+    font-size: 1rem;
+    line-height: 1.2;
+    overflow-wrap: normal;
+  }
+
+  #case-flor .flor-value {
+    display: grid;
+    align-content: start;
+    gap: 16px;
+    min-height: 218px;
+    padding: 24px 16px;
+    border-radius: 12.87px;
+    box-shadow: inset 0 -2.45px 2.45px #dccdc940,
+      0 2.45px 2.45px #dccdc940, 0 5.51px 7.29px 1.84px #dccdc940;
+  }
+
+  #case-flor .flor-value svg {
+    width: 61px;
+    height: 61px;
+    margin-bottom: 0;
+    padding: 16px;
+  }
+
+  #case-flor .flor-value h4 {
+    align-content: center;
+    min-height: 2lh;
+    margin-bottom: 0;
+    font-size: .875rem;
+    line-height: 1.2;
+    overflow-wrap: normal;
     text-wrap: balance;
+  }
+
+  #case-flor .flor-message {
+    max-width: 412px;
+    min-height: 444px;
+    padding: 24px clamp(24px, 13.25%, 56px) 64px;
+    border-radius: 14.71px;
+  }
+
+  #case-flor .flor-message h4 { margin-bottom: 24px; font-size: 1.375rem; }
+  #case-flor .flor-message p + p { margin-top: 16px; }
+  #case-flor .flor-message p > span { height: 40px; margin-top: 8px; border-radius: 7px; }
+  #case-flor .flor-message .flor-message-cta {
+    height: 48px;
+    gap: 8px;
+    margin-top: 24px;
+    border-radius: 7px;
+    font: 700 .875rem/1.35 "Manrope CTA", Manrope, sans-serif;
+  }
+  #case-flor .flor-message-cta svg { width: 20px; }
+
+  @media (width <= 960px) {
+    #case-flor :is(.flor-pattern-cards, .flor-pattern-form) {
+      display: grid;
+      grid-column: 1 / -1;
+      gap: 16px;
+    }
+
+    #case-flor .flor-pattern-cards { grid-row: 5; }
+    #case-flor .flor-pattern-form { grid-row: 6; }
+    #case-flor :is(.flor-pattern-cards, .flor-pattern-form) > * { grid-area: auto; }
   }
 
   #case-flor .flor-type-panel {
