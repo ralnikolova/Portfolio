@@ -1184,7 +1184,13 @@
   #case-flor :is(.flor-benefit, .flor-value) { border-radius: 8px; padding: 16px; }
   #case-flor .flor-benefits { grid-template-columns: minmax(0, 1fr); }
   #case-flor .flor-benefit { gap: 16px; }
-  #case-flor .flor-benefit svg { width: 24px; flex-basis: 24px; }
+  #case-flor .flor-benefit svg {
+    width: 24px;
+    height: 24px;
+    flex-basis: 24px;
+    background: url("../projects/florissea/images/benefit-flower.svg") center / contain no-repeat;
+  }
+  #case-flor .flor-benefit svg use { display: none; }
   #case-flor .flor-component-cards h4 { font-size: 1rem; margin-bottom: 8px; }
 
   #case-flor .flor-values { grid-template-columns: minmax(0, 1fr); }
