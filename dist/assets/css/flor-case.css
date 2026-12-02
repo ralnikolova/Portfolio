@@ -623,6 +623,8 @@
 }
 
 @media (max-width: 1100px), (max-width: 1366px) and (hover: none) and (pointer: coarse) {
+  #case-flor { --flor-final-preview-half-gap: 24px; }
+
   #case-flor .motion-section {
     --flor-gap: clamp(.85rem, 2.4vw, 1.65rem);
     --flor-section-gutter: 8.33%;
@@ -645,6 +647,9 @@
   #case-flor .motion-section:has(> .flor-section-rule) + .motion-section {
     padding-block-start: var(--flor-section-half-gap);
   }
+
+  #case-flor #flor-y5740 { padding-block-end: var(--flor-final-preview-half-gap); }
+  #case-flor #flor-y6100 { padding-block-start: var(--flor-final-preview-half-gap); }
 
   #case-flor .motion-section > .flor-section-rule {
     inset: auto var(--flor-section-gutter) 0 !important;
@@ -855,7 +860,7 @@
 
   #case-flor .flor-gifting {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr);
+    grid-template-columns: minmax(min-content, 1fr) minmax(0, 2.4fr);
     grid-template-areas: "intro steps" "intro image";
     gap: 24px;
     padding: 24px;
@@ -881,6 +886,7 @@
     padding: 8px 16px;
     border-radius: 8px;
     font-size: .875rem;
+    white-space: nowrap;
   }
 
   #case-flor .flor-gifting-steps {
@@ -1126,6 +1132,7 @@
 @media (max-width: 640px) {
   #case-flor {
     --phone-gutter: 16px;
+    --flor-final-preview-half-gap: 16px;
   }
 
   #case-flor .motion-section {
@@ -1185,7 +1192,22 @@
     grid-area: auto !important;
   }
 
-  #case-flor .flor-preview-heading { --preview-category-size: .75rem; }
+  #case-flor :is(#flor-y5740, .flor-preview-heading) {
+    --preview-category-size: .75rem;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  #case-flor #flor-y5740 > p:first-child,
+  #case-flor .flor-preview-heading > p.flor-text {
+    font-size: var(--preview-category-size);
+    font-weight: 400;
+    line-height: 1.35;
+  }
+
+  #case-flor #flor-y5740 > h2.flor-text {
+    font-size: calc(3 * var(--preview-category-size));
+  }
 
   #case-flor :is(.flor-flow-cards, .flor-type-panel) { grid-template-columns: minmax(0, 1fr); }
   #case-flor .flor-type-copy .flor-text-display {
@@ -1320,8 +1342,14 @@
   }
   #case-flor .flor-gifting h3 { font-size: 1.3rem; }
   #case-flor .flor-gifting-intro em { font-size: 1.15rem; }
-  #case-flor .flor-gifting-intro > p { margin-top: .4rem; }
-  #case-flor .flor-gifting-cta { width: fit-content; padding: .35rem .6rem; font-size: .78rem; border-radius: .3rem; }
+  #case-flor .flor-gifting-intro > p { margin-top: 16px; }
+  #case-flor .flor-gifting-cta {
+    width: fit-content;
+    margin-top: 16px;
+    padding: .35rem .6rem;
+    font-size: .78rem;
+    border-radius: .3rem;
+  }
   #case-flor .flor-gifting-steps { gap: .5rem; }
   #case-flor .flor-gifting-number { width: 1.2rem; margin-bottom: .35rem; }
   #case-flor .flor-gifting-steps h4 { font-size: .9rem; }
