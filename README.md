@@ -17,15 +17,33 @@
 
 Отвори http://localhost:8000/
 
-## Структура
+## Карта на проекта
 
-- dist/index.html — case studies, About и общо маршрутизиране.
-- dist/studio.html — homepage, project showcases и анимации.
-- dist/assets/ — mockups, изображения, локални шрифтове, CSS, JS, PDF и други ресурси.
-- dist/assets/ux-case.css и ux-case.js — оформлението и поведението на UXReport case study.
-- dist/assets/portfolio-header.css — общ header.
-- dist/assets/solid-cursor.js — custom cursor.
+| Какво търсиш | Къде да отвориш |
+| --- | --- |
+| Начална страница, витрини на проектите и анимации | [studio.html](dist/studio.html). CSS е в блока `<style>` в началото, а JavaScript е в блока `<script>` в края. |
+| UXReport, Dogify, Florissea и About | [index.html](dist/index.html). Във VS Code потърси съответно `id="case-ux"`, `id="case-dog"`, `id="case-flor"` или `id="about"`. |
+| Стилове и интеракции на UXReport | [ux-case.css](dist/assets/css/ux-case.css) и [ux-case.js](dist/assets/js/ux-case.js). |
+| Общи стилове на горната навигация | [portfolio-header.css](dist/assets/css/portfolio-header.css). |
+| Персонализиран курсор | [solid-cursor.js](dist/assets/js/solid-cursor.js). |
 
-Част от CSS и JavaScript е директно в HTML файловете.
+### Изображения, шрифтове и документи
+
+- [images/](dist/assets/images/) съдържа общите снимки и изображения за портфолиото.
+- Ресурсите на всеки проект са в отделна папка за [UXReport](dist/assets/projects/uxreport/), [Dogify](dist/assets/projects/dogify/) и [Florissea](dist/assets/projects/florissea/). Във всяка папка `images/` съдържа изображения и mockups, `cases/` съдържа изображения и PDF файлове от case study, а `layers/` съдържа отделните слоеве. UXReport има и `details/` за изображения и икони към подробно представените секции.
+- [fonts/](dist/assets/fonts/) съдържа локалните шрифтове и техните лицензи, а [resume/](dist/assets/resume/) съдържа файловете за CV.
+
+### Локални адреси
+
+При стартиран сървър на порт 8000 можеш да отвориш всяка секция директно.
+
+- [Начална страница](http://localhost:8000/)
+- [UXReport](http://localhost:8000/index.html?from=studio#case-ux)
+- [Dogify](http://localhost:8000/index.html?from=studio#case-dog)
+- [Florissea](http://localhost:8000/index.html?from=studio#case-flor)
+- [About](http://localhost:8000/index.html?from=studio#about)
+
+## Хостинг
+
 За хостинг публикувай съдържанието на dist/ като корен на сайта.
 Папката съдържа всички файлове на публикуваната версия, без Git метаданни и конфигурацията на стария доставчик на хостинг.

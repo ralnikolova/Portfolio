@@ -1,8 +1,8 @@
-@font-face{font-family:"Playfair Display";src:url("fonts/playfair-regular.ttf") format("truetype");font-style:normal;font-weight:400;font-display:swap}
-@font-face{font-family:"Playfair Display";src:url("fonts/playfair-italic.ttf") format("truetype");font-style:italic;font-weight:500;font-display:swap}
-@font-face{font-family:"DM Mono";src:url("fonts/dm-mono-regular.woff2") format("woff2");font-weight:400;font-display:swap}
-@font-face{font-family:"DM Mono";src:url("fonts/dm-mono-medium.woff2") format("woff2");font-weight:500;font-display:swap}
-@font-face{font-family:Satoshi;src:url("fonts/satoshi-black.woff2") format("woff2");font-weight:900;font-display:swap}
+@font-face{font-family:"Playfair Display";src:url("../fonts/playfair-regular.ttf") format("truetype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"Playfair Display";src:url("../fonts/playfair-italic.ttf") format("truetype");font-style:italic;font-weight:500;font-display:swap}
+@font-face{font-family:"DM Mono";src:url("../fonts/dm-mono-regular.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"DM Mono";src:url("../fonts/dm-mono-medium.woff2") format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:Satoshi;src:url("../fonts/satoshi-black.woff2") format("woff2");font-weight:900;font-display:swap}
 #case-ux.ux-case-native{--ux-paper:#f3f0e8;--ux-ink:#171916;--ux-body:#54574f;--ux-muted:#66685e;--ux-line:#d8d5ca;--ux-section-rule:#8e8e8e;--ux-section-gap:150px;--ux-title-copy-gap:24px;--ux-kicker-gap:16px;--ux-inset:clamp(20px,8.33333vw,120px);--ux-green:#9dfd08;background:var(--ux-paper);color:var(--ux-ink);font:400 18px/1.65 Satoshi,Arial,sans-serif}
 .ux-case-native *, .ux-case-native *::before,.ux-case-native *::after{box-sizing:border-box}
 .ux-case-native h1,.ux-case-native h2,.ux-case-native h3,.ux-case-native p,.ux-case-native figure,.ux-case-native blockquote,.ux-case-native dl,.ux-case-native dd{margin:0}
@@ -13,7 +13,7 @@
 .ux-case-native h3{line-height:1.2;font-weight:700;letter-spacing:-.02em}
 .ux-case-native .ux-kicker{font:500 14px/1.5 "DM Mono",monospace;text-transform:uppercase;letter-spacing:.0825em;color:var(--ux-muted)}
 .ux-case-native .ux-wrap{max-width:1440px;margin:0 auto;padding-inline:var(--ux-inset)}
-.ux-case-native .ux-hero{position:relative;background:#060d10 url("ux-case/hero.jpg") center center/cover no-repeat;min-height: min(810px,56.1875vw);color:#fff}
+.ux-case-native .ux-hero{position:relative;background:#060d10 url("../projects/uxreport/details/hero.jpg") center center/cover no-repeat;min-height: min(810px,56.1875vw);color:#fff}
 .ux-case-native .ux-hero-content{max-width:1440px;margin:auto;padding:clamp(50px,6.6vw,95px) var(--ux-inset) clamp(36px,5vw,72px);position:relative}
 .ux-case-native .ux-hero .ux-kicker{color:#c1c7c2;font-size:clamp(9px,.8vw,12px);margin-bottom:clamp(22px,3.8vw,55px)}
 .ux-case-native .ux-hero h1{font-size:clamp(48px,6.1111vw,88px);letter-spacing:-.028em;line-height:1.02;max-width:100%;margin-bottom:clamp(20px,2.4vw,36px)}
