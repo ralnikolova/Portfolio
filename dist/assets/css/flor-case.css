@@ -754,10 +754,12 @@
   #case-flor .flor-section-nav {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-auto-rows: 1fr;
     align-items: stretch;
     gap: 0 8px;
     padding: 8px;
     border-radius: 16px;
+    background: linear-gradient(#8f145629, #8f145629) center / calc(100% - 16px) 1px no-repeat #f5e0e2;
   }
   #case-flor #flor-y0 .flor-section-nav a {
     display: grid;
@@ -766,6 +768,16 @@
     padding: 8px 0;
     font-size: .875rem;
     text-wrap: balance;
+  }
+
+  #case-flor #flor-y0 .flor-section-nav a:nth-child(3n + 1) {
+    justify-items: start;
+    text-align: left !important;
+  }
+
+  #case-flor #flor-y0 .flor-section-nav a:nth-child(3n) {
+    justify-items: end;
+    text-align: right !important;
   }
 
   #case-flor #flor-y0 > figure { order: 1; }
