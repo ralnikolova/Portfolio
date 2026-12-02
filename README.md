@@ -10,7 +10,7 @@
 2. В VS Code избери File → Open Folder и отвори папката Ralitsa-Geroeva-Portfolio.
 3. Инсталирай разширението Live Server (Ritwick Dey), ако още го нямаш.
 4. Отвори dist/index.html и натисни десен бутон → Open with Live Server.
-5. Началната страница автоматично зарежда studio.html. Можеш да отвориш и dist/studio.html директно с Live Server.
+5. Началната страница автоматично зарежда `/projects/`. Можеш да отвориш и `dist/projects/index.html` директно с Live Server.
 
 Алтернативно, ако имаш Python 3, стартирай в терминала на VS Code:
     python3 -m http.server 8000 --directory dist
@@ -21,7 +21,7 @@
 
 | Какво търсиш | Къде да отвориш |
 | --- | --- |
-| Начална страница, витрини на проектите и анимации | [studio.html](dist/studio.html). CSS е в блока `<style>` в началото, а JavaScript е в блока `<script>` в края. |
+| Начална страница, витрини на проектите и анимации | [projects/index.html](dist/projects/index.html). CSS е в блока `<style>` в началото, а JavaScript е в блока `<script>` в края. |
 | UXReport, Dogify, Florissea и About | [index.html](dist/index.html). Във VS Code потърси съответно `id="case-ux"`, `id="case-dog"`, `id="case-flor"` или `id="about"`. |
 | Стилове и интеракции на UXReport | [ux-case.css](dist/assets/css/ux-case.css) и [ux-case.js](dist/assets/js/ux-case.js). |
 | Общи стилове на горната навигация | [portfolio-header.css](dist/assets/css/portfolio-header.css). |
@@ -38,10 +38,10 @@
 При стартиран сървър на порт 8000 можеш да отвориш всяка секция директно.
 
 - [Начална страница](http://localhost:8000/)
-- [UXReport](http://localhost:8000/index.html?from=studio#case-ux)
-- [Dogify](http://localhost:8000/index.html?from=studio#case-dog)
-- [Florissea](http://localhost:8000/index.html?from=studio#case-flor)
-- [About](http://localhost:8000/index.html?from=studio#about)
+- [UXReport](http://localhost:8000/index.html?from=projects#case-ux)
+- [Dogify](http://localhost:8000/index.html?from=projects#case-dog)
+- [Florissea](http://localhost:8000/index.html?from=projects#case-flor)
+- [About](http://localhost:8000/index.html?from=projects#about)
 
 ## Хостинг
 
