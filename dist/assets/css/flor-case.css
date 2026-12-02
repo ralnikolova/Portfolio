@@ -763,8 +763,9 @@
     display: grid;
     place-items: center;
     min-height: 48px;
-    padding: 8px;
+    padding: 8px 0;
     font-size: .875rem;
+    white-space: nowrap;
   }
 
   #case-flor #flor-y0 > figure { order: 1; }
