@@ -188,7 +188,7 @@ html.studio-case .pdf-section,.pdf-section{scroll-margin-top:calc(var(--portfoli
 </style><link rel="stylesheet" href="assets/css/portfolio-header.css"><link rel="stylesheet" href="assets/css/ux-case.css?v=67">
 <link rel="stylesheet" href="assets/css/case-section-nav.css?v=1">
 <link rel="stylesheet" href="assets/css/flor-case.css?v=57">
-<link rel="stylesheet" href="assets/css/dogify-case.css?v=10">
+<link rel="stylesheet" href="assets/css/dogify-case.css?v=12">
 <link rel="stylesheet" href="assets/css/case-footer.css">
 <link rel="stylesheet" href="assets/css/case-tablet-layout.css?v=8">
 <link rel="stylesheet" href="assets/css/case-typography.css?v=2"></head><body><div class="progress" id="progress"></div><header id="portfolioHeader"><a href="studio.html#top" class="logo">RG.</a><div class="nav"><button id="workMenu" type="button" aria-expanded="false" aria-controls="quick">Work <svg class="work-chevron" aria-hidden="true" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m3 4.5 3 3 3-3"/></svg></button><a class="nav-about" href="index.html?from=studio#about">About</a><a class="contact-link" href="mailto:ralitsa.geroeva@gmail.com" aria-label="Contact by email">Contact<svg class="contact-arrow" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.333" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12 12 4M4 4h8v8"/></svg></a></div></header><nav class="quick" id="quick" aria-label="Project navigation"><a class="work-choice" href="index.html?from=studio#case-ux"><span class="work-number">01</span><span class="work-description"><strong>UXReport</strong><small>Dashboard redesign</small></span><span class="work-link-icon" aria-hidden="true">↗</span></a><a class="work-choice" href="index.html?from=studio#case-dog"><span class="work-number">02</span><span class="work-description"><strong>Dogify</strong><small>Mobile app</small></span><span class="work-link-icon" aria-hidden="true">↗</span></a><a class="work-choice" href="index.html?from=studio#case-flor"><span class="work-number">03</span><span class="work-description"><strong>Florissea</strong><small>E-commerce design</small></span><span class="work-link-icon" aria-hidden="true">↗</span></a></nav><div class="transition" id="curtain"></div>
@@ -688,7 +688,7 @@ html.studio-case .pdf-section,.pdf-section{scroll-margin-top:calc(var(--portfoli
       </div>
     </div>
     <div class="dog-ui-band dog-ui-band-warm">
-      <div class="dog-container dog-ui-row dog-phone-left">
+      <div class="dog-container dog-ui-row dog-phone-left dog-ui-create-profile">
         <div class="dog-ui-copy">
           <h3>CREATE A DOG PROFILE</h3>
           <p>A single photo provides an AI-assisted starting point, reducing the effort of creating a profile from scratch.</p>
@@ -1290,7 +1290,6 @@ document.querySelector('.dog-prototype-button').addEventListener('click', () => 
 const dogLineup = document.querySelector('.dog-screen-lineup');
 const dogLineupRepeat = dogLineup.querySelector('.dog-lineup-track').cloneNode(true);
 dogLineupRepeat.classList.add('dog-lineup-repeat');
-dogLineupRepeat.hidden = true;
 dogLineupRepeat.setAttribute('aria-hidden', 'true');
 dogLineupRepeat.querySelectorAll('button').forEach(button => {
   const preview = document.createElement('span');
@@ -1312,6 +1311,7 @@ function setDogLineupDefaultPlayback() {
   setDogLineupPlayback(dogLineupMotionPreference.matches ? 'stopped' : 'playing');
 }
 setDogLineupDefaultPlayback();
+dogLineupToggle.hidden = false;
 dogLineupMotionPreference.addEventListener('change', setDogLineupDefaultPlayback);
 dogLineupToggle.addEventListener('click', () => {
   setDogLineupPlayback(dogLineup.dataset.playback === 'playing' ? 'paused' : 'playing');
