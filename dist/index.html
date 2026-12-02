@@ -61,22 +61,8 @@ header{background:var(--paper);backdrop-filter:none;border-bottom:0}
 .pdf-strip{z-index:6}.pdf-overlay{z-index:8}.motion-section{scroll-margin-top:125px}
 @media(prefers-reduced-motion:reduce){.motion-ready .motion-layer{animation:none!important;opacity:1!important;clip-path:none!important;transform:none!important}}
 
-.dog-accordion-control{z-index:10;container-type:inline-size;pointer-events:none!important}
-.dog-accordion-control button{pointer-events:auto}
-.accordion-trigger{position:absolute;top:0;height:100%;width:8.2%;background:transparent;border:0;border-radius:12px}
-.accordion-trigger.task{left:81.4%}.accordion-trigger.solution{left:91.7%}
-.accordion-trigger:hover{outline:2px solid #064d3e;outline-offset:3px}
-.dog-accordion-live{position:absolute;inset:0;display:flex;gap:2.3%;background:#fff7ea;align-items:stretch}
-.acc-card{display:flex;flex-direction:column;position:relative;flex:0 0 8.2%;min-width:0;border-radius:1.5cqw;overflow:hidden;background:#0b6b53;padding:0;border:0;color:white;transition:flex-basis .65s cubic-bezier(.16,1,.3,1);text-align:left}
-.acc-card.active{flex-basis:79%;border:2px solid #0b6b53;background:white;color:#171717}
-.acc-card .acc-expanded{display:flex;flex-direction:column;justify-content:center;padding:4cqw;height:78%;overflow:hidden;opacity:0;transition:opacity .25s;min-width:65cqw;line-height:1.5}
-.acc-card.active .acc-expanded{opacity:1;transition:opacity .5s .25s}
-.acc-expanded strong{font-size:2.65cqw;line-height:1.2;margin-bottom:2.5cqw}
-.acc-expanded p{font-size:1.85cqw;line-height:1.5;margin:0}
-.acc-tab{position:absolute;inset:0;display:grid;place-items:center;writing-mode:vertical-rl;transform:rotate(180deg);font-size:2.5cqw;font-weight:600;color:#fff}
-.acc-card.active .acc-tab{inset:auto 0 0;height:21%;writing-mode:horizontal-tb;transform:none;background:#0b6b53}
 .motion-layer.float img{transform:translate3d(0,var(--drift,0px),0);transition:transform .4s cubic-bezier(.16,1,.3,1)}
-@media(prefers-reduced-motion:reduce){.acc-card,.acc-card .acc-expanded,.motion-layer.float img{transition:none!important;transform:none!important}}
+@media(prefers-reduced-motion:reduce){.motion-layer.float img{transition:none!important;transform:none!important}}
 
 /* Choreography: scroll is the timeline, not an animation trigger. */
 .motion-ready .motion-layer,.motion-ready .motion-layer.revealed,.motion-ready .motion-layer:not(.revealed){animation:none!important;opacity:1;clip-path:none;transform:none}
@@ -84,16 +70,11 @@ header{background:var(--paper);backdrop-filter:none;border-bottom:0}
 .scene-room{position:relative;isolation:isolate;width:100%;overflow:clip}
 .scene-room .motion-section{position:sticky;top:var(--pin-top,80px);overflow:hidden;perspective:1200px;transform-style:preserve-3d;isolation:isolate}
 .scene-room .motion-layer{transform:var(--pose,none)!important;clip-path:var(--mask,none)!important;opacity:var(--alpha,1)!important;transform-origin:center;will-change:transform,clip-path}
-.scene-room .scene-phone{pointer-events:auto;cursor:none;z-index:4;border-radius:12px}
-.scene-phone:focus-visible{outline:2px solid #08734b;outline-offset:4px}
 .scene-room .motion-layer img{backface-visibility:hidden}
 .scene-room .motion-section{scroll-margin-top:80px}
 .scene-room .motion-section.scene-active .motion-layer.visual{z-index:3}
-.scene-room .scene-phone:hover{z-index:7}
 #ux-y0 .ux-hero-static{visibility:hidden!important}
 #ux-y0 .ux-hero-static[aria-label]{visibility:hidden!important}
-.scene-room .scene-phone img{transition:filter .25s,scale .25s!important}
-.scene-room .scene-phone:hover img{scale:1.07;filter:drop-shadow(0 15px 12px #183c2a35)}
 .scene-room .scene-progress{position:sticky;top:82px;height:2px;display:block;pointer-events:none;z-index:10;margin-bottom:-2px;background:transparent}
 .scene-progress b{display:block;width:100%;height:100%;background:currentColor;transform:scaleX(var(--progress,0));transform-origin:left;opacity:var(--progress-alpha,0)}
 @media(max-width:760px),(prefers-reduced-motion:reduce){.scene-room{height:auto!important;overflow:visible}.scene-room .motion-section{position:relative;top:auto;overflow:visible}.scene-room .motion-layer{transform:none!important;clip-path:none!important;opacity:1!important}.scene-room .scene-progress{display:none}}
@@ -126,10 +107,6 @@ header{background:var(--paper);backdrop-filter:none;border-bottom:0}
 if(!location.hash||/^#(?:top|work|workspace|all-work|ux|dog|flor)$/.test(location.hash)){const dest=new URL("studio.html",location.href);dest.search=location.search;dest.hash=location.hash==="#work"?"#workspace":location.hash;location.replace(dest.href)}else if(new URLSearchParams(location.search).get("from")==="studio")document.documentElement.classList.add("studio-case");</script><style>
 /* Directional entrances, applied to the original PDF layers without changing composition. */
 @media(prefers-reduced-motion:no-preference){
-html.studio-case #case-dog.active #dog-y0 figure.motion-layer:nth-of-type(1) img{animation:dog-assemble-left 1.1s cubic-bezier(.16,1,.3,1) both!important}
-html.studio-case #case-dog.active #dog-y0 figure.motion-layer:nth-of-type(2) img{animation:dog-assemble-right 1.1s .08s cubic-bezier(.16,1,.3,1) both!important}
-@keyframes dog-assemble-left{from{transform:translate3d(-45%,18%,0) rotate(-9deg) scale(.66);clip-path:inset(0 25% 0 0);opacity:0}to{transform:none;clip-path:inset(0);opacity:1}}
-@keyframes dog-assemble-right{from{transform:translate3d(50%,22%,0) rotate(10deg) scale(.64);clip-path:inset(0 0 0 25%);opacity:0}to{transform:none;clip-path:inset(0);opacity:1}}
 html.studio-case #case-ux.active #ux-y0 .motion-background{animation:ux-scan-in 1.2s cubic-bezier(.16,1,.3,1) both!important}
 @keyframes ux-scan-in{from{clip-path:inset(0 100% 0 0);filter:brightness(.3)}to{clip-path:inset(0);filter:none}}
 html.studio-case #case-flor.active #flor-y0 figure.motion-layer img{animation:flor-unfold 1.35s cubic-bezier(.16,1,.3,1) both!important}
@@ -209,6 +186,7 @@ html.studio-case .pdf-section,.pdf-section{scroll-margin-top:calc(var(--portfoli
 .work-link-icon{font-size:17px;color:#242424}
 .quick :focus-visible{outline:2px solid #253B50;outline-offset:-2px}
 </style><link rel="stylesheet" href="assets/css/portfolio-header.css"><link rel="stylesheet" href="assets/css/ux-case.css?v=61"><link rel="stylesheet" href="assets/css/flor-case.css?v=53">
+<link rel="stylesheet" href="assets/css/dogify-case.css">
 <link rel="stylesheet" href="assets/css/case-footer.css"></head><body><div class="progress" id="progress"></div><header id="portfolioHeader"><a href="studio.html#top" class="logo">RG.</a><div class="nav"><button id="workMenu" type="button" aria-expanded="false" aria-controls="quick">Work <svg class="work-chevron" aria-hidden="true" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m3 4.5 3 3 3-3"/></svg></button><a class="nav-about" href="index.html?from=studio#about">About</a><a class="contact-link" href="mailto:ralitsa.geroeva@gmail.com" aria-label="Contact by email">Contact<svg class="contact-arrow" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.333" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12 12 4M4 4h8v8"/></svg></a></div></header><nav class="quick" id="quick" aria-label="Project navigation"><a class="work-choice" href="index.html?from=studio#case-ux"><span class="work-number">01</span><span class="work-description"><strong>UXReport</strong><small>Dashboard redesign</small></span><span class="work-link-icon" aria-hidden="true">↗</span></a><a class="work-choice" href="index.html?from=studio#case-dog"><span class="work-number">02</span><span class="work-description"><strong>Dogify</strong><small>Mobile app</small></span><span class="work-link-icon" aria-hidden="true">↗</span></a><a class="work-choice" href="index.html?from=studio#case-flor"><span class="work-number">03</span><span class="work-description"><strong>Florissea</strong><small>E-commerce design</small></span><span class="work-link-icon" aria-hidden="true">↗</span></a></nav><div class="transition" id="curtain"></div>
 <main id="home"><section class="hero newhero" id="intro"><div class="hero-layout"><div class="hero-type"><h1><span class="word"><span>Ralitsa</span></span><span class="word"><span>Geroeva.</span></span></h1><p class="hero-role">UX/UI Designer</p></div><div class="portrait-stage" tabindex="0" aria-label="Portrait with interactive image reveal"><img class="portrait-base" src="assets/images/portrait.webp" alt="Portrait"><img class="portrait-reveal" src="assets/images/portrait.webp" alt="" aria-hidden="true"></div></div></section><div class="work" id="work">
 <section class="panel dog" id="dogify"><div class="panel-inner"><div class="copy"><div class="eyebrow">Selected work / 01</div><h2>Dogify.</h2><p>Because every paw deserves the best care.</p><div class="meta">Mobile app concept · UX/UI design</div><p><a class="cta" href="#case-dog">Explore case study</a></p></div><a class="visual project-visual" href="#case-dog" aria-label="Open Dogify case study"><div class="phones"><img class="phone" src="assets/projects/dogify/images/dog-home.webp" alt="Dog walker discovery"><img class="phone" src="assets/projects/dogify/images/dog-profile.webp" alt="Walker profile"><img class="phone" src="assets/projects/dogify/images/dog-book.webp" alt="Booking details"></div></a></div></section>
@@ -216,7 +194,526 @@ html.studio-case .pdf-section,.pdf-section{scroll-margin-top:calc(var(--portfoli
 <section class="panel flor" id="florissea"><div class="panel-inner"><div class="copy"><div class="eyebrow">Selected work / 03</div><h2>Florissea.</h2><p>A digital experience for handmade soap flowers.</p><div class="meta">E-commerce concept · UI design</div><p><a class="cta" href="#case-flor">Explore case study</a></p></div><a class="visual project-visual" href="#case-flor" aria-label="Open Florissea case study"><img class="screen" src="assets/projects/florissea/images/florissea.webp" alt="Florissea storefront"></a></div></section></div>
 <aside class="index" id="index" aria-label="Project index"><a href="#dogify">01 Dogify</a><a href="#uxreport">02 UXReport</a><a href="#florissea">03 Florissea</a></aside>
 <section class="horizontal" id="directory" aria-label="Horizontal project index"><div class="horizontal-pin"><div class="horizontal-top"><span>Selected details</span><span>01 — 03</span></div><div class="horizontal-track"><a href="#case-dog" class="horizontal-card dog"><div class="h-image"><img src="assets/projects/dogify/images/dog-home.webp" alt="Dogify app screen"><img class="h-mask" src="assets/projects/dogify/images/dog-profile.webp" alt=""></div><div class="h-caption"><span>Dogify</span><small>01 / Mobile app</small></div></a><a href="#case-ux" class="horizontal-card ux"><div class="h-image"><img src="assets/projects/uxreport/images/ux-after.webp" alt="UXReport redesign"><img class="h-mask" src="assets/projects/uxreport/images/ux-before.webp" alt=""></div><div class="h-caption"><span>UXReport</span><small>02 / Product audit</small></div></a><a href="#case-flor" class="horizontal-card flor"><div class="h-image"><img src="assets/projects/florissea/images/florissea.webp" alt="Florissea homepage"><img class="h-mask" src="assets/projects/florissea/images/flor-home-mock.webp" alt=""></div><div class="h-caption"><span>Florissea</span><small>03 / E-commerce</small></div></a></div><div class="horizontal-bottom"><span>Scroll to explore</span><div class="horizontal-progress"><i></i></div><span>Project index</span></div></div></section><footer class="footer" id="contact"><h2>RALITSA<br>GEROEVA</h2><div class="footnav"><span>UX/UI Designer</span><a href="#about">About</a><a href="#work">Selected work</a><a href="#home">Back to top</a></div><p>Portfolio interaction concept · 2026</p></footer></main>
-<article class="case original-case" id="case-dog"><div class="original-toolbar"><a class="case-back" href="studio.html#dog">Back to work</a><a class="original-zoom" href="assets/projects/dogify/cases/dog.pdf" target="_blank" rel="noopener">Original PDF</a></div><div class="original-layout pdf-layout" style="--page-width:1532;--page-height:17942" aria-label="Dogify original case study"><section id="dog-y0" class="pdf-section motion-section" style="aspect-ratio:1532/1480"><img class="motion-background" src="assets/projects/dogify/layers/dog-0-background.webp" width="1532" height="1480" alt="" loading="eager" decoding="async"><h2 class="motion-layer heading rise from-left" style="left:12.40208877%;top:9.45945946%;width:69.19060052%;height:13.64864865%;--delay:0ms" aria-label="Someone you can trust. Someone they’ll love."><img src="assets/projects/dogify/layers/dog-0-00.webp" alt="" loading="eager" decoding="async"></h2><h2 class="motion-layer heading rise from-right" style="left:18.92950392%;top:23.78378378%;width:56.78851175%;height:4.18918919%;--delay:55ms" aria-label="An AI-assisted dog walking app"><img src="assets/projects/dogify/layers/dog-0-01.webp" alt="" loading="eager" decoding="async"></h2><figure class="motion-layer visual float from-left" style="left:24.93472585%;top:31.68918919%;width:22.06266319%;height:37.77027027%;--delay:90ms" aria-label="Walker discovery phone and orange circle"><img src="assets/projects/dogify/layers/dog-0-split-1.webp" alt="" decoding="async" loading="eager"></figure><figure class="motion-layer visual float from-left" style="left:46.99738903%;top:35.20270270%;width:25.97911227%;height:41.41891892%;--delay:180ms" aria-label="Dog profile phone and green circle"><img src="assets/projects/dogify/layers/dog-0-split-2.webp" alt="" decoding="async" loading="eager"></figure><p class="motion-layer copy rise from-right" style="left:14.49086162%;top:78.71621622%;width:10.24804178%;height:4.72972973%;--delay:165ms" aria-label="My role UX/UI Designer"><img src="assets/projects/dogify/layers/dog-0-03.webp" alt="" loading="eager" decoding="async"></p><p class="motion-layer copy rise from-left" style="left:36.68407311%;top:78.71621622%;width:10.31331593%;height:2.70270270%;--delay:0ms" aria-label="Project type"><img src="assets/projects/dogify/layers/dog-0-04.webp" alt="" loading="eager" decoding="async"></p><p class="motion-layer copy rise from-right" style="left:58.94255875%;top:78.71621622%;width:11.16187990%;height:2.70270270%;--delay:55ms" aria-label="Design scope"><img src="assets/projects/dogify/layers/dog-0-05.webp" alt="" loading="eager" decoding="async"></p><p class="motion-layer copy rise from-left" style="left:16.71018277%;top:94.32432432%;width:60.44386423%;height:1.89189189%;--delay:110ms" aria-label="Overview Discovery Research Synthesis Product definition Ideation Visual Design UI Design Prototype"><img src="assets/projects/dogify/layers/dog-0-06.webp" alt="" loading="eager" decoding="async"></p></section><section id="dog-y1480" class="pdf-section motion-section" style="aspect-ratio:1532/520"><img class="motion-background" src="assets/projects/dogify/layers/dog-1480-background.webp" width="1532" height="520" alt="" loading="lazy" decoding="async"><p class="motion-layer copy rise from-left" style="left:7.44125326%;top:3.07692308%;width:8.48563969%;height:5.38461538%;--delay:0ms" aria-label="01 / OVERVIEW"><img src="assets/projects/dogify/layers/dog-1480-00.webp" alt="" loading="lazy" decoding="async"></p><p class="motion-layer copy rise from-right" style="left:16.64490862%;top:27.11538462%;width:36.16187990%;height:10.38461538%;--delay:55ms" aria-label="Trust shouldn&#x27;t be a guessing game."><img src="assets/projects/dogify/layers/dog-1480-01.webp" alt="" loading="lazy" decoding="async"></p><p class="motion-layer copy rise from-left" style="left:16.90600522%;top:40.76923077%;width:44.71279373%;height:18.07692308%;--delay:110ms" aria-label="Finding a dog walker is easy. Knowing whether they&#x27;re the right person for your dog is harder. Owners need to understand who they&#x27;re trusting, how they work and whether they can meet their dog&#x27;s individual needs."><img src="assets/projects/dogify/layers/dog-1480-02.webp" alt="" loading="lazy" decoding="async"></p><p class="motion-layer copy wipe from-right" style="left:66.57963446%;top:48.84615385%;width:2.61096606%;height:18.26923077%;--delay:165ms" aria-label="Natu re"><img src="assets/projects/dogify/layers/dog-1480-03.webp" alt="" loading="lazy" decoding="async"></p><p class="motion-layer copy rise from-left" style="left:75.71801567%;top:41.15384615%;width:2.61096606%;height:21.53846154%;--delay:0ms" aria-label="Solution"><img src="assets/projects/dogify/layers/dog-1480-04.webp" alt="" loading="lazy" decoding="async"></p><p class="motion-layer copy rise from-right" style="left:36.55352480%;top:77.11538462%;width:7.37597911%;height:7.69230769%;--delay:55ms" aria-label="Problem"><img src="assets/projects/dogify/layers/dog-1480-05.webp" alt="" loading="lazy" decoding="async"></p></section><section id="dog-y2000" class="pdf-section motion-section" style="aspect-ratio:1532/1230"><img class="motion-background" src="assets/projects/dogify/layers/dog-2000-background.webp" width="1532" height="1230" alt="" loading="lazy" decoding="async"><figure class="motion-layer visual float from-left" style="left:7.63707572%;top:15.44715447%;width:78.52480418%;height:59.34959350%;--delay:0ms" aria-label="Competitive analysis"><img src="assets/projects/dogify/layers/dog-2000-00.webp" alt="" loading="lazy" decoding="async"></figure><p class="motion-layer copy rise from-right" style="left:7.50652742%;top:3.33333333%;width:8.81201044%;height:2.27642276%;--delay:55ms" aria-label="01 / DISCOVERY"><img src="assets/projects/dogify/layers/dog-2000-01.webp" alt="" loading="lazy" decoding="async"></p><h2 class="motion-layer heading rise from-left" style="left:6.85378590%;top:5.77235772%;width:32.44125326%;height:5.36585366%;--delay:110ms" aria-label="Beyond finding a walker."><img src="assets/projects/dogify/layers/dog-2000-02.webp" alt="" loading="lazy" decoding="async"></h2><p class="motion-layer copy rise from-right" style="left:75.19582245%;top:0.97560976%;width:15.46997389%;height:3.25203252%;--delay:165ms" aria-label="PortraitArchitecture"><img src="assets/projects/dogify/layers/dog-2000-03.webp" alt="" loading="lazy" decoding="async"></p><p class="motion-layer copy rise from-left" style="left:7.37597911%;top:76.17886179%;width:12.33681462%;height:2.19512195%;--delay:0ms" aria-label="DESIGN OPPORTUNITY"><img src="assets/projects/dogify/layers/dog-2000-04.webp" alt="" loading="lazy" decoding="async"></p><p class="motion-layer copy rise from-right" style="left:7.18015666%;top:79.83739837%;width:33.02872063%;height:3.25203252%;--delay:55ms" aria-label="Make the dog&#x27;s needs part of the decision."><img src="assets/projects/dogify/layers/dog-2000-05.webp" alt="" loading="lazy" decoding="async"></p><p class="motion-layer copy rise from-left" style="left:7.37597911%;top:85.28455285%;width:79.43864230%;height:5.20325203%;--delay:110ms" aria-label="Rather than introducing more features, Dogify explores how pet-specific care information, walker discovery and booking can become a more connected experience."><img src="assets/projects/dogify/layers/dog-2000-06.webp" alt="" loading="lazy" decoding="async"></p></section><section id="dog-y3230" class="pdf-section motion-section" style="aspect-ratio:1532/1400"><img class="motion-background" src="assets/projects/dogify/layers/dog-3230-background.webp" width="1532" height="1400" alt="" loading="lazy" decoding="async"><p class="motion-layer copy rise from-left" style="left:7.37597911%;top:1.92857143%;width:22.51958225%;height:2.00000000%;--delay:0ms" aria-label="03 / RESEARCH SYNTHESIS AFINITY MAP"><img src="assets/projects/dogify/layers/dog-3230-00.webp" alt="" loading="lazy" decoding="async"></p><h2 class="motion-layer heading rise from-right" style="left:6.98433420%;top:4.07142857%;width:65.07832898%;height:4.71428571%;--delay:55ms" aria-label="What does it take to trust someone with your dog?"><img src="assets/projects/dogify/layers/dog-3230-01.webp" alt="" loading="lazy" decoding="async"></h2><p class="motion-layer copy rise from-left" style="left:7.44125326%;top:10.14285714%;width:77.54569191%;height:2.14285714%;--delay:110ms" aria-label="I interviewed five dog owners using open-ended questions to understand their routines, concerns and expectations when choosing a dog walker."><img src="assets/projects/dogify/layers/dog-3230-02.webp" alt="" loading="lazy" decoding="async"></p><p class="motion-layer copy rise from-right" style="left:7.44125326%;top:12.42857143%;width:47.32375979%;height:2.14285714%;--delay:165ms" aria-label="Affinity mapping revealed four recurring themes that informed Dogify’s design direction."><img src="assets/projects/dogify/layers/dog-3230-03.webp" alt="" loading="lazy" decoding="async"></p><p class="motion-layer copy rise from-left" style="left:7.37597911%;top:17.28571429%;width:59.79112272%;height:4.28571429%;--delay:0ms" aria-label="01 02 Trust and confidence Dog-specific information"><img src="assets/projects/dogify/layers/dog-3230-04.webp" alt="" loading="lazy" decoding="async"></p><p class="motion-layer copy rise from-right" style="left:7.96344648%;top:22.64285714%;width:33.02872063%;height:3.85714286%;--delay:55ms" aria-label="“Reviews are helpful, but I want to know more about the person behind the profile.”"><img src="assets/projects/dogify/layers/dog-3230-05.webp" alt="" loading="lazy" decoding="async"></p><p class="motion-layer copy rise from-left" style="left:53.26370757%;top:22.64285714%;width:30.80939948%;height:3.85714286%;--delay:110ms" aria-label="“Explaining my dog&#x27;s needs from scratch every time can be frustrating.”"><img src="assets/projects/dogify/layers/dog-3230-06.webp" alt="" loading="lazy" decoding="async"></p><p class="motion-layer copy rise from-right" style="left:7.96344648%;top:28.14285714%;width:77.28459530%;height:3.92857143%;--delay:165ms" aria-label="“I want walkers to know about my dog&#x27;s habits before the first walk.” “Knowing that a walker has been properly verified would make my decision easier.”"><img src="assets/projects/dogify/layers/dog-3230-07.webp" alt="" loading="lazy" decoding="async"></p><p class="motion-layer copy rise from-left" style="left:7.96344648%;top:33.71428571%;width:74.93472585%;height:3.92857143%;--delay:0ms" aria-label="“Every dog has a different temperament, and that should be taken into account.” “Reviews from other dog owners would help me decide.”"><img src="assets/projects/dogify/layers/dog-3230-08.webp" alt="" loading="lazy" decoding="async"></p><p class="motion-layer copy rise from-right" style="left:7.96344648%;top:39.42857143%;width:30.41775457%;height:2.00000000%;--delay:55ms" aria-label="“I need to feel confident that my dog will be treated with care and"><img src="assets/projects/dogify/layers/dog-3230-09.webp" alt="" loading="lazy" decoding="async"></p><p class="motion-layer copy rise from-left" style="left:53.26370757%;top:39.28571429%;width:30.35248042%;height:3.92857143%;--delay:110ms" aria-label="“Having all my dog&#x27;s important details in one profile would make things easier.”"><img src="assets/projects/dogify/layers/dog-3230-10.webp" alt="" loading="lazy" decoding="async"></p><p class="motion-layer copy rise from-right" style="left:7.37597911%;top:50.85714286%;width:15.40469974%;height:4.28571429%;--delay:165ms" aria-label="03 Discovery and comparison"><img src="assets/projects/dogify/layers/dog-3230-11.webp" alt="" loading="lazy" decoding="async"></p><p class="motion-layer copy rise from-left" style="left:7.96344648%;top:56.21428571%;width:34.33420366%;height:3.85714286%;--delay:0ms" aria-label="“I want to understand the price, experience, and availability before making a choice.”"><img src="assets/projects/dogify/layers/dog-3230-12.webp" alt="" loading="lazy" decoding="async"></p><p class="motion-layer copy rise from-right" style="left:7.96344648%;top:61.71428571%;width:31.59268930%;height:3.92857143%;--delay:55ms" aria-label="“Finding available walkers in my neighbourhood can be time- consuming.”"><img src="assets/projects/dogify/layers/dog-3230-13.webp" alt="" loading="lazy" decoding="async"></p><p class="motion-layer copy rise from-left" style="left:7.96344648%;top:67.35714286%;width:30.80939948%;height:3.78571429%;--delay:110ms" aria-label="“It&#x27;s difficult to compare walkers when important details are scattered across profiles.”"><img src="assets/projects/dogify/layers/dog-3230-14.webp" alt="" loading="lazy" decoding="async"></p><p class="motion-layer copy rise from-right" style="left:7.96344648%;top:73.71428571%;width:31.13577023%;height:2.21428571%;--delay:165ms" aria-label="“Location matters because I prefer someone close to home.”"><img src="assets/projects/dogify/layers/dog-3230-15.webp" alt="" loading="lazy" decoding="async"></p><p class="motion-layer copy rise from-left" style="left:52.67624021%;top:50.85714286%;width:12.66318538%;height:4.28571429%;--delay:0ms" aria-label="04 Booking convenience"><img src="assets/projects/dogify/layers/dog-3230-16.webp" alt="" loading="lazy" decoding="async"></p><p class="motion-layer copy rise from-right" style="left:53.26370757%;top:57.00000000%;width:33.09399478%;height:2.21428571%;--delay:55ms" aria-label="“I need a booking process that is quick and easy to understand.”"><img src="assets/projects/dogify/layers/dog-3230-17.webp" alt="" loading="lazy" decoding="async"></p><p class="motion-layer copy rise from-left" style="left:53.26370757%;top:62.64285714%;width:30.41775457%;height:2.14285714%;--delay:110ms" aria-label="“The total cost should be clear before I confirm a booking.”"><img src="assets/projects/dogify/layers/dog-3230-18.webp" alt="" loading="lazy" decoding="async"></p><p class="motion-layer copy rise from-right" style="left:53.26370757%;top:67.35714286%;width:27.80678851%;height:3.85714286%;--delay:165ms" aria-label="“I want to see available time slots before contacting a walker.”"><img src="assets/projects/dogify/layers/dog-3230-19.webp" alt="" loading="lazy" decoding="async"></p><p class="motion-layer copy rise from-left" style="left:53.26370757%;top:72.92857143%;width:32.31070496%;height:3.78571429%;--delay:0ms" aria-label="“I prefer booking a walk without having to exchange too many messages.”"><img src="assets/projects/dogify/layers/dog-3230-20.webp" alt="" loading="lazy" decoding="async"></p><p class="motion-layer copy rise from-right" style="left:7.44125326%;top:80.92857143%;width:8.55091384%;height:2.00000000%;--delay:55ms" aria-label="KEY TAKEAWAY"><img src="assets/projects/dogify/layers/dog-3230-21.webp" alt="" loading="lazy" decoding="async"></p><p class="motion-layer copy rise from-left" style="left:7.31070496%;top:83.14285714%;width:25.84856397%;height:2.85714286%;--delay:110ms" aria-label="Trust begins with understanding."><img src="assets/projects/dogify/layers/dog-3230-22.webp" alt="" loading="lazy" decoding="async"></p><p class="motion-layer copy rise from-right" style="left:7.37597911%;top:87.14285714%;width:79.11227154%;height:4.57142857%;--delay:165ms" aria-label="Owners need more than access to nearby walkers. They need confidence in the person, reassurance that their dog&#x27;s individual needs are understood, and clarity throughout the booking process."><img src="assets/projects/dogify/layers/dog-3230-23.webp" alt="" loading="lazy" decoding="async"></p></section><section id="dog-y4630" class="pdf-section motion-section" style="aspect-ratio:1532/840"><img class="motion-background" src="assets/projects/dogify/layers/dog-4630-background.webp" width="1532" height="840" alt="" loading="lazy" decoding="async"><figure class="motion-layer visual float from-left" style="left:7.63707572%;top:25.00000000%;width:39.03394256%;height:69.04761905%;--delay:0ms" aria-label="Persona one"><img src="assets/projects/dogify/layers/dog-4630-00.webp" alt="" loading="lazy" decoding="async"></figure><figure class="motion-layer visual wipe from-right" style="left:47.97650131%;top:25.00000000%;width:38.18537859%;height:69.04761905%;--delay:55ms" aria-label="Persona two"><img src="assets/projects/dogify/layers/dog-4630-01.webp" alt="" loading="lazy" decoding="async"></figure><p class="motion-layer copy rise from-left" style="left:7.37597911%;top:3.69047619%;width:24.15143603%;height:3.33333333%;--delay:110ms" aria-label="03 / RESEARCH SYNTHESIS USER PERSONAS"><img src="assets/projects/dogify/layers/dog-4630-02.webp" alt="" loading="lazy" decoding="async"></p><h2 class="motion-layer heading rise from-right" style="left:6.98433420%;top:7.26190476%;width:62.14099217%;height:7.85714286%;--delay:165ms" aria-label="Different routines. A shared need for reliable care."><img src="assets/projects/dogify/layers/dog-4630-03.webp" alt="" loading="lazy" decoding="async"></h2><p class="motion-layer copy rise from-left" style="left:7.44125326%;top:17.38095238%;width:62.33681462%;height:3.57142857%;--delay:0ms" aria-label="Two personas reflect the different priorities identified during the interviews: confidence in choosing the right walker and"><img src="assets/projects/dogify/layers/dog-4630-04.webp" alt="" loading="lazy" decoding="async"></p><p class="motion-layer copy rise from-right" style="left:7.44125326%;top:21.19047619%;width:21.54046997%;height:3.57142857%;--delay:55ms" aria-label="convenience in arranging everyday care."><img src="assets/projects/dogify/layers/dog-4630-05.webp" alt="" loading="lazy" decoding="async"></p></section><section id="dog-y5470" class="pdf-section motion-section" style="aspect-ratio:1532/1140"><img class="motion-background" src="assets/projects/dogify/layers/dog-5470-background.webp" width="1532" height="1140" alt="" loading="lazy" decoding="async"><figure class="motion-layer visual float from-left" style="left:7.63707572%;top:20.17543860%;width:78.52480418%;height:70.17543860%;--delay:0ms" aria-label="Journey map"><img src="assets/projects/dogify/layers/dog-5470-00.webp" alt="" loading="lazy" decoding="async"></figure><p class="motion-layer copy rise from-right" style="left:7.37597911%;top:2.54385965%;width:23.56396867%;height:2.45614035%;--delay:55ms" aria-label="03 / RESEARCH SYNTHESIS USER JOURNEY"><img src="assets/projects/dogify/layers/dog-5470-01.webp" alt="" loading="lazy" decoding="async"></p><h2 class="motion-layer heading rise from-left" style="left:6.98433420%;top:5.17543860%;width:43.21148825%;height:5.78947368%;--delay:110ms" aria-label="From uncertainty to reassurance."><img src="assets/projects/dogify/layers/dog-5470-02.webp" alt="" loading="lazy" decoding="async"></h2><p class="motion-layer copy rise from-right" style="left:7.44125326%;top:12.63157895%;width:63.25065274%;height:2.63157895%;--delay:165ms" aria-label="A future-state journey illustrating how Dogify could address uncertainty, support informed decisions and build confidence"><img src="assets/projects/dogify/layers/dog-5470-03.webp" alt="" loading="lazy" decoding="async"></p><p class="motion-layer copy rise from-left" style="left:7.44125326%;top:15.43859649%;width:19.19060052%;height:2.63157895%;--delay:0ms" aria-label="throughout the booking experience."><img src="assets/projects/dogify/layers/dog-5470-04.webp" alt="" loading="lazy" decoding="async"></p></section><section id="dog-y6610" class="pdf-section motion-section" style="aspect-ratio:1532/1130"><img class="motion-background" src="assets/projects/dogify/layers/dog-6610-background.webp" width="1532" height="1130" alt="" loading="lazy" decoding="async"><p class="motion-layer copy rise from-left" style="left:7.57180157%;top:3.00884956%;width:19.84334204%;height:2.47787611%;--delay:0ms" aria-label="04 / PRODUCT DEFINITON LEAN UX"><img src="assets/projects/dogify/layers/dog-6610-00.webp" alt="" loading="lazy" decoding="async"></p><h2 class="motion-layer heading rise from-right" style="left:6.98433420%;top:5.66371681%;width:49.02088773%;height:5.84070796%;--delay:55ms" aria-label="Turning trust into a product direction."><img src="assets/projects/dogify/layers/dog-6610-01.webp" alt="" loading="lazy" decoding="async"></h2><p class="motion-layer copy rise from-left" style="left:7.44125326%;top:13.18584071%;width:64.94778068%;height:2.65486726%;--delay:110ms" aria-label="The Lean UX Canvas connects research insights with product goals, potential solutions and testable hypotheses, establishing"><img src="assets/projects/dogify/layers/dog-6610-02.webp" alt="" loading="lazy" decoding="async"></p><p class="motion-layer copy rise from-right" style="left:7.44125326%;top:16.01769912%;width:33.09399478%;height:2.65486726%;--delay:165ms" aria-label="what Dogify should deliver and what still needs to be validated."><img src="assets/projects/dogify/layers/dog-6610-03.webp" alt="" loading="lazy" decoding="async"></p><p class="motion-layer copy rise from-left" style="left:61.94516971%;top:22.12389381%;width:11.03133159%;height:2.30088496%;--delay:0ms" aria-label="Business Outcomes"><img src="assets/projects/dogify/layers/dog-6610-04.webp" alt="" loading="lazy" decoding="async"></p><p class="motion-layer copy rise from-right" style="left:8.81201044%;top:22.83185841%;width:9.98694517%;height:2.38938053%;--delay:55ms" aria-label="Business Problem"><img src="assets/projects/dogify/layers/dog-6610-05.webp" alt="" loading="lazy" decoding="async"></p><p class="motion-layer copy rise from-left" style="left:8.81201044%;top:26.28318584%;width:22.45430809%;height:8.93805310%;--delay:110ms" aria-label="Uncertainty about a walker&#x27;s reliability and suitability may discourage dog owners from booking a service. Dogify aims to address this barrier by making the decision-making process more transparent and personal."><img src="assets/projects/dogify/layers/dog-6610-06.webp" alt="" loading="lazy" decoding="async"></p><p class="motion-layer copy rise from-right" style="left:35.37859008%;top:22.74336283%;width:5.54830287%;height:2.30088496%;--delay:165ms" aria-label="Solutions"><img src="assets/projects/dogify/layers/dog-6610-07.webp" alt="" loading="lazy" decoding="async"></p><p class="motion-layer copy rise from-left" style="left:8.81201044%;top:45.57522124%;width:3.65535248%;height:2.38938053%;--delay:0ms" aria-label="Users"><img src="assets/projects/dogify/layers/dog-6610-08.webp" alt="" loading="lazy" decoding="async"></p><p class="motion-layer copy rise from-right" style="left:35.37859008%;top:45.48672566%;width:13.25065274%;height:2.21238938%;--delay:55ms" aria-label="What’s the most important"><img src="assets/projects/dogify/layers/dog-6610-09.webp" alt="" loading="lazy" decoding="async"></p><p class="motion-layer copy rise from-left" style="left:61.94516971%;top:45.57522124%;width:14.22976501%;height:2.38938053%;--delay:110ms" aria-label="User Outcomes &amp; Benefits"><img src="assets/projects/dogify/layers/dog-6610-10.webp" alt="" loading="lazy" decoding="async"></p><p class="motion-layer copy rise from-right" style="left:8.81201044%;top:69.11504425%;width:6.91906005%;height:2.30088496%;--delay:165ms" aria-label="Hypotheses"><img src="assets/projects/dogify/layers/dog-6610-11.webp" alt="" loading="lazy" decoding="async"></p><p class="motion-layer copy rise from-left" style="left:9.26892950%;top:73.09734513%;width:21.86684073%;height:13.98230088%;--delay:0ms" aria-label="• Map-based discovery and filters will help owners find suitable walkers more efficiently. • Detailed profiles, experience and reviews will increase confidence when choosing a walker. • Editable, AI-assisted dog profiles will reduce the effort required to crea"><img src="assets/projects/dogify/layers/dog-6610-12.webp" alt="" loading="lazy" decoding="async"></p><p class="motion-layer copy rise from-right" style="left:35.63968668%;top:72.30088496%;width:40.79634465%;height:2.21238938%;--delay:55ms" aria-label="What’s the least amount of work we need to do to learn the next most important thing?"><img src="assets/projects/dogify/layers/dog-6610-13.webp" alt="" loading="lazy" decoding="async"></p><p class="motion-layer copy rise from-left" style="left:35.63968668%;top:75.75221239%;width:41.90600522%;height:10.79646018%;--delay:110ms" aria-label="Planned usability testing with a clickable prototype: Walker Discovery: Ask users to find a suitable nearby walker using the map and filters. Trust &amp; Evaluation: Ask users to review a walker profile and explain what influences their decision. Dog  Profile Crea"><img src="assets/projects/dogify/layers/dog-6610-14.webp" alt="" loading="lazy" decoding="async"></p></section><section id="dog-y7740" class="pdf-section motion-section" style="aspect-ratio:1532/1020"><img class="motion-background" src="assets/projects/dogify/layers/dog-7740-background.webp" width="1532" height="1020" alt="" loading="lazy" decoding="async"><p class="motion-layer copy rise from-left" style="left:7.37597911%;top:3.03921569%;width:11.94516971%;height:2.74509804%;--delay:0ms" aria-label="05 / IDEATION HMW"><img src="assets/projects/dogify/layers/dog-7740-00.webp" alt="" loading="lazy" decoding="async"></p><h2 class="motion-layer heading rise from-right" style="left:6.98433420%;top:5.98039216%;width:53.98172324%;height:6.47058824%;--delay:55ms" aria-label="More than a walker. The right companion."><img src="assets/projects/dogify/layers/dog-7740-01.webp" alt="" loading="lazy" decoding="async"></h2><p class="motion-layer copy rise from-left" style="left:7.37597911%;top:15.19607843%;width:60.90078329%;height:5.88235294%;--delay:110ms" aria-label="01 02 Trust and confidence Discovery and comparison"><img src="assets/projects/dogify/layers/dog-7740-02.webp" alt="" loading="lazy" decoding="async"></p><p class="motion-layer copy rise from-right" style="left:9.39947781%;top:23.43137255%;width:28.72062663%;height:5.29411765%;--delay:165ms" aria-label="How might we help dog owners assess a walker’s reliability and suitability before booking?"><img src="assets/projects/dogify/layers/dog-7740-03.webp" alt="" loading="lazy" decoding="async"></p><p class="motion-layer copy rise from-left" style="left:54.89556136%;top:23.43137255%;width:25.71801567%;height:5.29411765%;--delay:0ms" aria-label="How might we make finding and comparing suitable nearby walkers easier?"><img src="assets/projects/dogify/layers/dog-7740-04.webp" alt="" loading="lazy" decoding="async"></p><p class="motion-layer copy rise from-right" style="left:7.44125326%;top:31.17647059%;width:56.07049608%;height:2.74509804%;--delay:55ms" aria-label="DESIGN SOLUTIONS DESIGN SOLUTIONS"><img src="assets/projects/dogify/layers/dog-7740-05.webp" alt="" loading="lazy" decoding="async"></p><p class="motion-layer copy rise from-left" style="left:7.96344648%;top:34.90196078%;width:57.37597911%;height:3.03921569%;--delay:110ms" aria-label="Verification badge Map-based discovery"><img src="assets/projects/dogify/layers/dog-7740-06.webp" alt="" loading="lazy" decoding="async"></p><p class="motion-layer copy rise from-right" style="left:7.96344648%;top:39.11764706%;width:58.61618799%;height:3.03921569%;--delay:165ms" aria-label="Detailed walker profiles Walker location markers"><img src="assets/projects/dogify/layers/dog-7740-07.webp" alt="" loading="lazy" decoding="async"></p><p class="motion-layer copy rise from-left" style="left:7.96344648%;top:43.52941176%;width:52.15404700%;height:2.64705882%;--delay:0ms" aria-label="Ratings and reviews Search filters"><img src="assets/projects/dogify/layers/dog-7740-08.webp" alt="" loading="lazy" decoding="async"></p><p class="motion-layer copy rise from-right" style="left:7.96344648%;top:47.74509804%;width:59.72584856%;height:2.74509804%;--delay:55ms" aria-label="Scannable experience and background Easy access to walker profiles"><img src="assets/projects/dogify/layers/dog-7740-09.webp" alt="" loading="lazy" decoding="async"></p><p class="motion-layer copy rise from-left" style="left:7.37597911%;top:54.41176471%;width:14.49086162%;height:5.88235294%;--delay:110ms" aria-label="03 Dog-specific information"><img src="assets/projects/dogify/layers/dog-7740-10.webp" alt="" loading="lazy" decoding="async"></p><p class="motion-layer copy rise from-right" style="left:9.39947781%;top:62.64705882%;width:27.34986945%;height:5.29411765%;--delay:165ms" aria-label="How might we help owners communicate their dog&#x27;s individual needs before a walk?"><img src="assets/projects/dogify/layers/dog-7740-11.webp" alt="" loading="lazy" decoding="async"></p><p class="motion-layer copy rise from-left" style="left:7.44125326%;top:70.39215686%;width:10.57441253%;height:2.74509804%;--delay:0ms" aria-label="DESIGN SOLUTIONS"><img src="assets/projects/dogify/layers/dog-7740-12.webp" alt="" loading="lazy" decoding="async"></p><p class="motion-layer copy rise from-right" style="left:7.96344648%;top:74.11764706%;width:14.22976501%;height:3.03921569%;--delay:55ms" aria-label="Photo-first profile creation"><img src="assets/projects/dogify/layers/dog-7740-13.webp" alt="" loading="lazy" decoding="async"></p><p class="motion-layer copy rise from-left" style="left:7.96344648%;top:78.33333333%;width:15.73107050%;height:3.03921569%;--delay:110ms" aria-label="AI-assisted profile generation"><img src="assets/projects/dogify/layers/dog-7740-14.webp" alt="" loading="lazy" decoding="async"></p><p class="motion-layer copy rise from-right" style="left:7.96344648%;top:82.74509804%;width:12.20626632%;height:2.64705882%;--delay:165ms" aria-label="Editable care information"><img src="assets/projects/dogify/layers/dog-7740-15.webp" alt="" loading="lazy" decoding="async"></p><p class="motion-layer copy rise from-left" style="left:7.96344648%;top:86.96078431%;width:11.22715405%;height:2.74509804%;--delay:0ms" aria-label="Structured dog profiles"><img src="assets/projects/dogify/layers/dog-7740-16.webp" alt="" loading="lazy" decoding="async"></p><p class="motion-layer copy rise from-right" style="left:53.00261097%;top:54.41176471%;width:12.66318538%;height:5.88235294%;--delay:55ms" aria-label="04 Booking convenience"><img src="assets/projects/dogify/layers/dog-7740-17.webp" alt="" loading="lazy" decoding="async"></p><p class="motion-layer copy rise from-left" style="left:55.02610966%;top:62.64705882%;width:25.71801567%;height:5.29411765%;--delay:110ms" aria-label="How might we make booking a walk simple, transparent and predictable?"><img src="assets/projects/dogify/layers/dog-7740-18.webp" alt="" loading="lazy" decoding="async"></p><p class="motion-layer copy rise from-right" style="left:53.06788512%;top:70.39215686%;width:10.57441253%;height:2.74509804%;--delay:165ms" aria-label="DESIGN SOLUTIONS"><img src="assets/projects/dogify/layers/dog-7740-19.webp" alt="" loading="lazy" decoding="async"></p><p class="motion-layer copy rise from-left" style="left:53.59007833%;top:74.11764706%;width:9.66057441%;height:3.03921569%;--delay:0ms" aria-label="Visible availability"><img src="assets/projects/dogify/layers/dog-7740-20.webp" alt="" loading="lazy" decoding="async"></p><p class="motion-layer copy rise from-right" style="left:53.59007833%;top:78.33333333%;width:14.29503916%;height:3.03921569%;--delay:55ms" aria-label="Clear pricing and duration"><img src="assets/projects/dogify/layers/dog-7740-21.webp" alt="" loading="lazy" decoding="async"></p><p class="motion-layer copy rise from-left" style="left:53.59007833%;top:82.74509804%;width:12.33681462%;height:2.64705882%;--delay:110ms" aria-label="Streamlined booking flow"><img src="assets/projects/dogify/layers/dog-7740-22.webp" alt="" loading="lazy" decoding="async"></p><p class="motion-layer copy rise from-right" style="left:53.59007833%;top:86.96078431%;width:10.57441253%;height:2.74509804%;--delay:165ms" aria-label="Booking confirmation"><img src="assets/projects/dogify/layers/dog-7740-23.webp" alt="" loading="lazy" decoding="async"></p></section><section id="dog-y8760" class="pdf-section motion-section" style="aspect-ratio:1532/1140"><img class="motion-background" src="assets/projects/dogify/layers/dog-8760-background.webp" width="1532" height="1140" alt="" loading="lazy" decoding="async"><figure class="motion-layer visual float from-left" style="left:7.57180157%;top:35.96491228%;width:30.28720627%;height:28.94736842%;--delay:0ms" aria-label="Satoshi type specimen"><img src="assets/projects/dogify/layers/dog-8760-00.webp" alt="" loading="lazy" decoding="async"></figure><figure class="motion-layer visual float from-right" style="left:55.48302872%;top:35.96491228%;width:31.20104439%;height:28.94736842%;--delay:55ms" aria-label="SF Compact type specimen"><img src="assets/projects/dogify/layers/dog-8760-01.webp" alt="" loading="lazy" decoding="async"></figure><figure class="motion-layer visual wipe from-left" style="left:7.31070496%;top:68.42105263%;width:78.85117493%;height:18.42105263%;--delay:110ms" aria-label="Colour palette"><img src="assets/projects/dogify/layers/dog-8760-02.webp" alt="" loading="lazy" decoding="async"></figure><h2 class="motion-layer heading rise from-right" style="left:6.78851175%;top:12.19298246%;width:19.45169713%;height:9.64912281%;--delay:165ms" aria-label="06 / VISUAL DESIGN Style Guide"><img src="assets/projects/dogify/layers/dog-8760-03.webp" alt="" loading="lazy" decoding="async"></h2><p class="motion-layer copy rise from-left" style="left:7.44125326%;top:22.54385965%;width:50.65274151%;height:2.63157895%;--delay:0ms" aria-label="Dogify uses two complementary typefaces to create a balance between clarity and personality."><img src="assets/projects/dogify/layers/dog-8760-04.webp" alt="" loading="lazy" decoding="async"></p><p class="motion-layer copy rise from-right" style="left:7.44125326%;top:27.71929825%;width:29.89556136%;height:7.36842105%;--delay:55ms" aria-label="Satoshi serves as the primary typeface across the app, ensuring a clean, modern and consistent reading experience."><img src="assets/projects/dogify/layers/dog-8760-05.webp" alt="" loading="lazy" decoding="async"></p><p class="motion-layer copy rise from-left" style="left:56.13577023%;top:27.71929825%;width:30.80939948%;height:7.36842105%;--delay:110ms" aria-label="SF Compact Rounded is used selectively in headings and visual accents, adding a softer, more playful character that reflects Dogify&#x27;s friendly personality."><img src="assets/projects/dogify/layers/dog-8760-06.webp" alt="" loading="lazy" decoding="async"></p></section><section id="dog-y9900" class="pdf-section motion-section" style="aspect-ratio:1532/700"><img class="motion-background" src="assets/projects/dogify/layers/dog-9900-motion-background.webp" width="1532" height="700" alt="" loading="eager" decoding="async"><p class="motion-layer copy rise from-left" style="left:7.44125326%;top:3.71428571%;width:8.28981723%;height:4.00000000%;--delay:0ms" aria-label="07 / UI DESIGN"><img src="assets/projects/dogify/layers/dog-9900-00.webp" alt="" loading="eager" decoding="async"></p><figure class="motion-layer visual scene-phone" style="left:0.19582245430809397%;top:22.428571428571427%;width:12.989556135770236%;height:57.714285714285715%" aria-label="Dogify screen 1" tabindex="0" role="button"><img src="assets/projects/dogify/layers/dog-motion-phone-0.webp" alt="" loading="eager"></figure><figure class="motion-layer visual scene-phone" style="left:13.642297650130548%;top:22.428571428571427%;width:12.989556135770236%;height:57.714285714285715%" aria-label="Dogify screen 2" tabindex="0" role="button"><img src="assets/projects/dogify/layers/dog-motion-phone-1.webp" alt="" loading="eager"></figure><figure class="motion-layer visual scene-phone" style="left:27.023498694516974%;top:22.428571428571427%;width:13.054830287206268%;height:57.714285714285715%" aria-label="Dogify screen 3" tabindex="0" role="button"><img src="assets/projects/dogify/layers/dog-motion-phone-2.webp" alt="" loading="eager"></figure><figure class="motion-layer visual scene-phone" style="left:40.53524804177545%;top:22.428571428571427%;width:12.989556135770236%;height:57.714285714285715%" aria-label="Dogify screen 4" tabindex="0" role="button"><img src="assets/projects/dogify/layers/dog-motion-phone-3.webp" alt="" loading="eager"></figure><figure class="motion-layer visual scene-phone" style="left:53.98172323759791%;top:22.428571428571427%;width:12.989556135770236%;height:57.714285714285715%" aria-label="Dogify screen 5" tabindex="0" role="button"><img src="assets/projects/dogify/layers/dog-motion-phone-4.webp" alt="" loading="eager"></figure><figure class="motion-layer visual scene-phone" style="left:67.42819843342036%;top:22.428571428571427%;width:12.989556135770236%;height:57.714285714285715%" aria-label="Dogify screen 6" tabindex="0" role="button"><img src="assets/projects/dogify/layers/dog-motion-phone-5.webp" alt="" loading="eager"></figure><figure class="motion-layer visual scene-phone" style="left:80.87467362924282%;top:22.428571428571427%;width:12.989556135770236%;height:57.714285714285715%" aria-label="Dogify screen 7" tabindex="0" role="button"><img src="assets/projects/dogify/layers/dog-motion-phone-6.webp" alt="" loading="eager"></figure></section><section id="dog-y10600" class="pdf-section motion-section" style="aspect-ratio:1532/700"><img class="motion-background" src="assets/projects/dogify/layers/dog-10600-background.webp" width="1532" height="700" alt="" loading="lazy" decoding="async"><figure class="motion-layer visual float from-left" style="left:52.61096606%;top:9.28571429%;width:34.85639687%;height:86.42857143%;--delay:0ms" aria-label="Discover dog walkers"><img src="assets/projects/dogify/layers/dog-10600-00.webp" alt="" loading="lazy" decoding="async"></figure><p class="motion-layer copy rise from-right" style="left:17.55874674%;top:32.00000000%;width:21.40992167%;height:5.71428571%;--delay:55ms" aria-label="DISCOVER DOG WALKERS"><img src="assets/projects/dogify/layers/dog-10600-01.webp" alt="" loading="lazy" decoding="async"></p><p class="motion-layer copy rise from-left" style="left:17.68929504%;top:39.28571429%;width:29.30809399%;height:12.00000000%;--delay:110ms" aria-label="Recommended walkers, an interactive map and nearby profiles give owners a clear starting point without overwhelming them with choices."><img src="assets/projects/dogify/layers/dog-10600-02.webp" alt="" loading="lazy" decoding="async"></p></section><section id="dog-y11300" class="pdf-section motion-section" style="aspect-ratio:1532/880"><img class="motion-background" src="assets/projects/dogify/layers/dog-11300-background.webp" width="1532" height="880" alt="" loading="lazy" decoding="async"><figure class="motion-layer visual float from-left" style="left:7.50652742%;top:3.97727273%;width:35.90078329%;height:69.88636364%;--delay:0ms" aria-label="Refine search"><img src="assets/projects/dogify/layers/dog-11300-00.webp" alt="" loading="lazy" decoding="async"></figure><p class="motion-layer copy rise from-right" style="left:51.24020888%;top:31.81818182%;width:18.47258486%;height:4.54545455%;--delay:55ms" aria-label="REFINE YOUR SEARCH"><img src="assets/projects/dogify/layers/dog-11300-01.webp" alt="" loading="lazy" decoding="async"></p><p class="motion-layer copy rise from-left" style="left:51.37075718%;top:37.61363636%;width:31.91906005%;height:9.54545455%;--delay:110ms" aria-label="Filters help owners narrow their search around what matters most, making suitable walkers easier to find without starting over."><img src="assets/projects/dogify/layers/dog-11300-02.webp" alt="" loading="lazy" decoding="async"></p><p class="motion-layer copy rise from-right" style="left:17.88511749%;top:77.15909091%;width:28.26370757%;height:8.86363636%;--delay:165ms" aria-label="Keeping filters connected to the map makes refinementpart of discovery — not a separate search task.It preserves orientation as the result set changes."><img src="assets/projects/dogify/layers/dog-11300-03.webp" alt="" loading="lazy" decoding="async"></p><p class="motion-layer copy rise from-left" style="left:69.45169713%;top:72.50000000%;width:11.61879896%;height:2.72727273%;--delay:0ms" aria-label="THE VALUE OF CONTEXT"><img src="assets/projects/dogify/layers/dog-11300-04.webp" alt="" loading="lazy" decoding="async"></p><p class="motion-layer copy rise from-right" style="left:69.06005222%;top:76.70454545%;width:15.07832898%;height:11.02272727%;--delay:55ms" aria-label="Refine without starting over."><img src="assets/projects/dogify/layers/dog-11300-05.webp" alt="" loading="lazy" decoding="async"></p></section><section id="dog-y12180" class="pdf-section motion-section" style="aspect-ratio:1532/1250"><img class="motion-background" src="assets/projects/dogify/layers/dog-12180-background.webp" width="1532" height="1250" alt="" loading="lazy" decoding="async"><figure class="motion-layer visual float from-left" style="left:53.39425587%;top:1.60000000%;width:35.57441253%;height:84.80000000%;--delay:0ms" aria-label="Walker profile"><img src="assets/projects/dogify/layers/dog-12180-00.webp" alt="" loading="lazy" decoding="async"></figure><figure class="motion-layer visual float from-right" style="left:7.83289817%;top:98.40000000%;width:35.24804178%;height:1.60000000%;--delay:55ms" aria-label="Create dog profile"><img src="assets/projects/dogify/layers/dog-12180-01.webp" alt="" loading="lazy" decoding="async"></figure><p class="motion-layer copy rise from-left" style="left:13.90339426%;top:25.28000000%;width:24.67362924%;height:3.20000000%;--delay:110ms" aria-label="EXPLORE WALKERS’ PROFILES"><img src="assets/projects/dogify/layers/dog-12180-02.webp" alt="" loading="lazy" decoding="async"></p><p class="motion-layer copy rise from-right" style="left:14.03394256%;top:29.36000000%;width:32.04960836%;height:6.72000000%;--delay:165ms" aria-label="Experience, verification and reviews bring essential information together, helping owners understand the person behind the profile before making a decision."><img src="assets/projects/dogify/layers/dog-12180-03.webp" alt="" loading="lazy" decoding="async"></p><p class="motion-layer copy rise from-left" style="left:14.16449086%;top:72.80000000%;width:22.71540470%;height:2.72000000%;--delay:0ms" aria-label="Why multiple signals matter?"><img src="assets/projects/dogify/layers/dog-12180-04.webp" alt="" loading="lazy" decoding="async"></p><p class="motion-layer copy rise from-right" style="left:13.96866841%;top:76.88000000%;width:31.91906005%;height:7.04000000%;--delay:55ms" aria-label="A star rating compresses feedback into one number. Written reviews add context that helps owners interpret the experience behind that score."><img src="assets/projects/dogify/layers/dog-12180-05.webp" alt="" loading="lazy" decoding="async"></p></section><section id="dog-y13430" class="pdf-section motion-section" style="aspect-ratio:1532/860"><img class="motion-background" src="assets/projects/dogify/layers/dog-13430-background.webp" width="1532" height="860" alt="" loading="lazy" decoding="async"><figure class="motion-layer visual float from-left" style="left:7.83289817%;top:0.00000000%;width:35.24804178%;height:70.93023256%;--delay:0ms" aria-label="Create dog profile"><img src="assets/projects/dogify/layers/dog-13430-00.webp" alt="" loading="lazy" decoding="async"></figure><p class="motion-layer copy rise from-right" style="left:51.37075718%;top:30.58139535%;width:19.38642298%;height:4.65116279%;--delay:55ms" aria-label="CREATE A DOG PROFILE"><img src="assets/projects/dogify/layers/dog-13430-01.webp" alt="" loading="lazy" decoding="async"></p><p class="motion-layer copy rise from-left" style="left:51.50130548%;top:36.51162791%;width:32.96344648%;height:6.62790698%;--delay:110ms" aria-label="A single photo provides an AI-assisted starting point, reducing the effort of creating a profile from scratch."><img src="assets/projects/dogify/layers/dog-13430-02.webp" alt="" loading="lazy" decoding="async"></p><p class="motion-layer copy rise from-right" style="left:53.06788512%;top:59.18604651%;width:23.30287206%;height:3.83720930%;--delay:165ms" aria-label="AI ASSISSTS. THE OWNER DECIDES."><img src="assets/projects/dogify/layers/dog-13430-03.webp" alt="" loading="lazy" decoding="async"></p><p class="motion-layer copy rise from-left" style="left:18.53785901%;top:90.69767442%;width:24.08616188%;height:4.65116279%;--delay:0ms" aria-label="REVIEW YOUR DOG’S PROFILE"><img src="assets/projects/dogify/layers/dog-13430-04.webp" alt="" loading="lazy" decoding="async"></p></section><section id="dog-y14290" class="pdf-section motion-section" style="aspect-ratio:1532/630"><img class="motion-background" src="assets/projects/dogify/layers/dog-14290-background.webp" width="1532" height="630" alt="" loading="lazy" decoding="async"><figure class="motion-layer visual wipe from-left" style="left:55.15665796%;top:1.58730159%;width:34.59530026%;height:98.41269841%;--delay:0ms" aria-label="Review dog profile"><img src="assets/projects/dogify/layers/dog-14290-00.webp" alt="" loading="lazy" decoding="async"></figure><figure class="motion-layer visual float from-right" style="left:7.96344648%;top:96.03174603%;width:35.50913838%;height:3.96825397%;--delay:55ms" aria-label="Schedule a walk"><img src="assets/projects/dogify/layers/dog-14290-01.webp" alt="" loading="lazy" decoding="async"></figure></section><section id="dog-y14920" class="pdf-section motion-section" style="aspect-ratio:1532/650"><img class="motion-background" src="assets/projects/dogify/layers/dog-14920-background.webp" width="1532" height="650" alt="" loading="lazy" decoding="async"><figure class="motion-layer visual float from-left" style="left:55.15665796%;top:0.00000000%;width:34.59530026%;height:6.92307692%;--delay:0ms" aria-label="Review dog profile"><img src="assets/projects/dogify/layers/dog-14920-00.webp" alt="" loading="lazy" decoding="async"></figure><figure class="motion-layer visual float from-right" style="left:7.96344648%;top:0.00000000%;width:35.50913838%;height:93.84615385%;--delay:55ms" aria-label="Schedule a walk"><img src="assets/projects/dogify/layers/dog-14920-01.webp" alt="" loading="lazy" decoding="async"></figure><figure class="motion-layer visual float from-left" style="left:57.11488251%;top:97.69230769%;width:33.94255875%;height:2.30769231%;--delay:110ms" aria-label="Apple Pay"><img src="assets/projects/dogify/layers/dog-14920-02.webp" alt="" loading="lazy" decoding="async"></figure><p class="motion-layer copy rise from-right" style="left:48.49869452%;top:28.30769231%;width:15.73107050%;height:6.15384615%;--delay:165ms" aria-label="SCHEDULE A WALK"><img src="assets/projects/dogify/layers/dog-14920-03.webp" alt="" loading="lazy" decoding="async"></p><p class="motion-layer copy rise from-left" style="left:48.62924282%;top:36.15384615%;width:23.89033943%;height:12.92307692%;--delay:0ms" aria-label="Availability, duration and pricing are brought together in one clear booking flow, reducing uncertainty before confirmation."><img src="assets/projects/dogify/layers/dog-14920-04.webp" alt="" loading="lazy" decoding="async"></p></section><section id="dog-y15570" class="pdf-section motion-section" style="aspect-ratio:1532/590"><img class="motion-background" src="assets/projects/dogify/layers/dog-15570-background.webp" width="1532" height="590" alt="" loading="lazy" decoding="async"><figure class="motion-layer visual float from-left" style="left:57.11488251%;top:0.00000000%;width:33.94255875%;height:100.00000000%;--delay:0ms" aria-label="Apple Pay"><img src="assets/projects/dogify/layers/dog-15570-00.webp" alt="" loading="lazy" decoding="async"></figure><p class="motion-layer copy rise from-right" style="left:32.83289817%;top:38.13559322%;width:17.10182768%;height:6.77966102%;--delay:55ms" aria-label="PAY WITH APPLE PAY"><img src="assets/projects/dogify/layers/dog-15570-01.webp" alt="" loading="lazy" decoding="async"></p><p class="motion-layer copy rise from-left" style="left:32.96344648%;top:46.27118644%;width:21.93211488%;height:14.23728814%;--delay:110ms" aria-label="A familiar payment method simplifies checkout and removes the need to enter payment details manually."><img src="assets/projects/dogify/layers/dog-15570-02.webp" alt="" loading="lazy" decoding="async"></p></section><section id="dog-y16160" class="pdf-section motion-section" style="aspect-ratio:1532/710"><img class="motion-background" src="assets/projects/dogify/layers/dog-16160-background.webp" width="1532" height="710" alt="" loading="lazy" decoding="async"><figure class="motion-layer visual float from-left" style="left:57.11488251%;top:0.00000000%;width:33.94255875%;height:4.22535211%;--delay:0ms" aria-label="Apple Pay"><img src="assets/projects/dogify/layers/dog-16160-00.webp" alt="" loading="lazy" decoding="async"></figure><p class="motion-layer copy rise from-right" style="left:11.22715405%;top:24.08450704%;width:11.16187990%;height:10.14084507%;--delay:55ms" aria-label="PAYMENT SUCCESSFUL"><img src="assets/projects/dogify/layers/dog-16160-01.webp" alt="" loading="lazy" decoding="async"></p><p class="motion-layer copy rise from-left" style="left:11.35770235%;top:35.77464789%;width:16.71018277%;height:19.43661972%;--delay:110ms" aria-label="Clear confirmation removes uncertainty, while a playful illustration brings a moment of delight to the completed booking."><img src="assets/projects/dogify/layers/dog-16160-02.webp" alt="" loading="lazy" decoding="async"></p></section><section id="dog-y16870" class="pdf-section motion-section" style="aspect-ratio:1532/430"><img class="motion-background" src="assets/projects/dogify/layers/dog-16870-background.webp" width="1532" height="430" alt="" loading="lazy" decoding="async"><p class="motion-layer copy rise from-left" style="left:7.44125326%;top:9.53488372%;width:16.25326371%;height:6.51162791%;--delay:0ms" aria-label="08 / INTERACTIVE PROTOTYPE"><img src="assets/projects/dogify/layers/dog-16870-00.webp" alt="" loading="lazy" decoding="async"></p><h2 class="motion-layer heading rise from-right" style="left:28.13315927%;top:16.51162791%;width:37.72845953%;height:15.34883721%;--delay:55ms" aria-label="From concept to experience."><img src="assets/projects/dogify/layers/dog-16870-01.webp" alt="" loading="lazy" decoding="async"></h2><p class="motion-layer copy rise from-left" style="left:9.20365535%;top:32.55813953%;width:75.58746736%;height:6.97674419%;--delay:110ms" aria-label="Explore Dogify through an interactive prototype and discover how the design comes together, from finding a dog walker to completing a booking."><img src="assets/projects/dogify/layers/dog-16870-02.webp" alt="" loading="lazy" decoding="async"></p><p class="motion-layer copy rise from-right" style="left:37.46736292%;top:46.97674419%;width:16.90600522%;height:9.30232558%;--delay:165ms" aria-label="Explore the prototype"><img src="assets/projects/dogify/layers/dog-16870-03.webp" alt="" loading="lazy" decoding="async"></p></section><div class="pdf-overlay"><div class="dog-accordion-control" style="left:13.90339426%;top:8.65566826%;width:66.18798956%;height:2.19596478%" aria-label="Dogify overview accordion"><button class="accordion-trigger task" data-accordion="task" aria-label="Expand Task"></button><button class="accordion-trigger solution" data-accordion="solution" aria-label="Expand Solution"></button><div class="dog-accordion-live" hidden><button data-accordion="problem" class="acc-card acc-problem"><span class="acc-expanded"><strong>Trust shouldn't be a guessing game.</strong><p>Finding a dog walker is easy. Knowing whether they're the right person for your dog is harder. Owners need to understand who they're trusting, how they work and whether they can meet their dog's individual needs.</p></span><span class="acc-tab">Problem</span></button><button data-accordion="task" class="acc-card acc-task"><span class="acc-expanded"><strong>Make the dog's needs part of the decision.</strong><p>Rather than introducing more features, Dogify explores how pet-specific care information, walker discovery and booking can become a more connected experience.</p></span><span class="acc-tab">Task</span></button><button data-accordion="solution" class="acc-card acc-solution"><span class="acc-expanded"><strong>More than a walker. The right companion.</strong><p>Dogify aims to address this barrier by making the decision-making process more transparent and personal.</p></span><span class="acc-tab">Solution</span></button></div></div><a class="pdf-link" style="left:16.318538%;top:7.747185%;width:5.809399%;height:0.222941%" href="#dog-y1480" data-jump="dog-y1480" aria-label="Overview"></a><a class="pdf-link" style="left:22.780679%;top:7.747185%;width:6.005222%;height:0.222941%" href="#dog-y2000" data-jump="dog-y2000" aria-label="Discovery"></a><a class="pdf-link" style="left:29.373368%;top:7.747185%;width:10.313316%;height:0.222941%" href="#dog-y3230" data-jump="dog-y3230" aria-label="Research synthesis"></a><a class="pdf-link" style="left:40.404700%;top:7.747185%;width:9.660574%;height:0.222941%" href="#dog-y6610" data-jump="dog-y6610" aria-label="Product definition"></a><a class="pdf-link" style="left:50.783290%;top:7.747185%;width:5.221932%;height:0.222941%" href="#dog-y7740" data-jump="dog-y7740" aria-label="Ideation"></a><a class="pdf-link" style="left:56.592689%;top:7.747185%;width:7.702350%;height:0.222941%" href="#dog-y8760" data-jump="dog-y8760" aria-label="Visual design"></a><a class="pdf-link" style="left:65.013055%;top:7.747185%;width:5.939948%;height:0.222941%" href="#dog-y9900" data-jump="dog-y9900" aria-label="UI design"></a><a class="pdf-link" style="left:71.540470%;top:7.747185%;width:6.005222%;height:0.222941%" href="#dog-y16870" data-jump="dog-y16870" aria-label="Prototype"></a><button class="pdf-detail" style="left:30.678851%;top:2.647419%;width:15.339426%;height:2.758890%" data-full="assets/projects/dogify/cases/dog-detail-00.webp" aria-label="Inspect Discover dog walkers"><span class="detail-mask" style="--detail:url(assets/projects/dogify/cases/dog-detail-00.webp)"></span></button><button class="pdf-detail" style="left:47.650131%;top:3.461153%;width:15.796345%;height:2.781184%" data-full="assets/projects/dogify/cases/dog-detail-01.webp" aria-label="Inspect Dog profile"><span class="detail-mask" style="--detail:url(assets/projects/dogify/cases/dog-detail-01.webp)"></span></button><button class="pdf-detail" style="left:7.832898%;top:12.540408%;width:78.328982%;height:3.678520%" data-full="assets/projects/dogify/cases/dog-detail-02.webp" aria-label="Inspect Competitive analysis"><span class="detail-mask" style="--detail:url(assets/projects/dogify/cases/dog-detail-02.webp)"></span></button><button class="pdf-detail" style="left:7.767624%;top:27.143016%;width:78.394256%;height:2.953963%" data-full="assets/projects/dogify/cases/dog-detail-03.webp" aria-label="Inspect User personas"><span class="detail-mask" style="--detail:url(assets/projects/dogify/cases/dog-detail-03.webp)"></span></button><button class="pdf-detail" style="left:7.832898%;top:31.769034%;width:78.328982%;height:4.458812%" data-full="assets/projects/dogify/cases/dog-detail-04.webp" aria-label="Inspect User journey"><span class="detail-mask" style="--detail:url(assets/projects/dogify/cases/dog-detail-04.webp)"></span></button><button class="pdf-detail" style="left:62.010444%;top:59.831680%;width:15.992167%;height:2.786757%" data-full="assets/projects/dogify/cases/dog-detail-05.webp" aria-label="Inspect Discover dog walkers"><span class="detail-mask" style="--detail:url(assets/projects/dogify/cases/dog-detail-05.webp)"></span></button><button class="pdf-detail" style="left:18.276762%;top:63.426597%;width:16.318538%;height:2.870360%" data-full="assets/projects/dogify/cases/dog-detail-06.webp" aria-label="Inspect Refine your search"><span class="detail-mask" style="--detail:url(assets/projects/dogify/cases/dog-detail-06.webp)"></span></button><button class="pdf-detail" style="left:63.707572%;top:68.364731%;width:16.449086%;height:5.417456%" data-full="assets/projects/dogify/cases/dog-detail-07.webp" aria-label="Inspect Explore walker profiles"><span class="detail-mask" style="--detail:url(assets/projects/dogify/cases/dog-detail-07.webp)"></span></button><button class="pdf-detail" style="left:18.276762%;top:75.186713%;width:16.187990%;height:2.842492%" data-full="assets/projects/dogify/cases/dog-detail-08.webp" aria-label="Inspect Create a dog profile"><span class="detail-mask" style="--detail:url(assets/projects/dogify/cases/dog-detail-08.webp)"></span></button><button class="pdf-detail" style="left:67.558747%;top:80.091406%;width:16.644909%;height:3.176903%" data-full="assets/projects/dogify/cases/dog-detail-09.webp" aria-label="Inspect Review dog profile"><span class="detail-mask" style="--detail:url(assets/projects/dogify/cases/dog-detail-09.webp)"></span></button><button class="pdf-detail" style="left:18.603133%;top:83.379779%;width:16.122715%;height:2.881507%" data-full="assets/projects/dogify/cases/dog-detail-10.webp" aria-label="Inspect Schedule a walk"><span class="detail-mask" style="--detail:url(assets/projects/dogify/cases/dog-detail-10.webp)"></span></button><button class="pdf-detail" style="left:67.754569%;top:87.069446%;width:16.187990%;height:2.853640%" data-full="assets/projects/dogify/cases/dog-detail-11.webp" aria-label="Inspect Pay with Apple Pay"><span class="detail-mask" style="--detail:url(assets/projects/dogify/cases/dog-detail-11.webp)"></span></button><button class="pdf-detail" style="left:40.926893%;top:90.257496%;width:16.253264%;height:2.848066%" data-full="assets/projects/dogify/cases/dog-detail-12.webp" aria-label="Inspect Payment successful"><span class="detail-mask" style="--detail:url(assets/projects/dogify/cases/dog-detail-12.webp)"></span></button><div class="pdf-strip" tabindex="0" role="region" aria-label="Dogify horizontal interface gallery. Scroll horizontally or use arrow keys." style="left:0.000000%;top:56.058410%;width:93.994778%;height:2.268420%"><div class="pdf-strip-track"><img class="strip-original" src="assets/projects/dogify/cases/dog-strip.webp" alt="Original Dogify interface gallery"><img class="strip-original" src="assets/projects/dogify/cases/dog-strip.webp" alt="" aria-hidden="true"></div></div><button class="pdf-prototype pdf-link" style="left:36.1%;top:95.08%;width:19.5%;height:.44%" aria-label="Explore Dogify interface preview"></button></div></div></article>
+<article class="case original-case dog-case-native" id="case-dog">
+  <div class="dog-hero dog-container" id="dog-y0">
+    <h1>Someone you can trust.<br>Someone they’ll love.</h1>
+    <p>An AI-assisted dog walking app designed around trust, compatibility and individual care.</p>
+    <figure class="dog-hero-mockup">
+      <img src="assets/projects/dogify/images/dogify-hero-mockup.png" width="1514" height="1136" alt="Two silver iPhones showing Mylo’s care profile and nearby dog walkers">
+    </figure>
+    <dl class="dog-project-meta">
+        <div><dt>My role</dt><dd>UX/UI Designer</dd></div>
+        <div><dt>Project type</dt><dd>Independent Mobile App Concept</dd></div>
+        <div><dt>Design scope</dt><dd>Product Definition, User Flows, Wireframing, UI Design, Component Design &amp; Interactive Prototyping</dd></div>
+    </dl>
+  </div>
+  <nav class="dog-section-nav dog-container" aria-label="Dogify case study sections">
+    <ul>
+        <li><a href="#dog-overview">Overview</a></li>
+        <li><a href="#dog-discovery">Discovery</a></li>
+        <li><a href="#dog-research">Research Synthesis</a></li>
+        <li><a href="#dog-definition">Product definition</a></li>
+        <li><a href="#dog-ideation">Ideation</a></li>
+        <li><a href="#dog-visual-design">Visual Design</a></li>
+        <li><a href="#dog-ui-design">UI Design</a></li>
+        <li><a href="#dog-prototype">Prototype</a></li>
+    </ul>
+  </nav>
+
+  <section class="dog-container dog-section dog-overview" id="dog-overview">
+    <div class="dog-section-intro"><p class="dog-kicker">01 / OVERVIEW</p></div>
+    <div class="dog-overview-cards">
+      <div class="dog-overview-card">
+        <button type="button" class="dog-overview-toggle" id="dog-problem-button" aria-controls="dog-problem-panel" aria-expanded="true"><span>Problem</span></button>
+        <div class="dog-overview-panel" id="dog-problem-panel" role="region" aria-labelledby="dog-problem-button">
+          <h2>Trust shouldn't be a guessing game.</h2>
+          <p>Finding a dog walker is easy. Knowing whether they're the right person for your dog is harder. Owners need to understand who they're trusting, how they work and whether they can meet their dog's individual needs.</p>
+        </div>
+      </div>
+      <div class="dog-overview-card">
+        <button type="button" class="dog-overview-toggle" id="dog-task-button" aria-controls="dog-task-panel" aria-expanded="false"><span>Task</span></button>
+        <div class="dog-overview-panel" id="dog-task-panel" role="region" aria-labelledby="dog-task-button" hidden>
+          <h2>Make the dog's needs part of the decision.</h2>
+          <p>Rather than introducing more features, Dogify explores how pet-specific care information, walker discovery and booking can become a more connected experience.</p>
+        </div>
+      </div>
+      <div class="dog-overview-card">
+        <button type="button" class="dog-overview-toggle" id="dog-solution-button" aria-controls="dog-solution-panel" aria-expanded="false"><span>Solution</span></button>
+        <div class="dog-overview-panel" id="dog-solution-panel" role="region" aria-labelledby="dog-solution-button" hidden>
+          <h2>More than a walker. The right companion.</h2>
+          <p>Dogify aims to address this barrier by making the decision-making process more transparent and personal.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="dog-container dog-section dog-section-divider" id="dog-discovery">
+    <div class="dog-section-intro"><p class="dog-kicker">02 / DISCOVERY</p><h2>Beyond finding a walker.</h2><p>I compared Rover and Wag! to understand how existing platforms help dog owners discover walkers, assess their suitability and communicate individual care needs. The analysis explored opportunities to make these steps feel more connected and personal.</p></div>
+    <div class="dog-table-frame" role="region" aria-label="Dog care market comparison" tabindex="0">
+      <table class="dog-comparison">
+        <thead><tr><th scope="col">Feature</th><th scope="col">Dogify</th><th scope="col">Rover</th><th scope="col">Wag!</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Pet profile creation</th><td>AI creates an editable starting profile from a dog photo.</td><td>Owners create a pet profile manually, adding pet details, photos, care and veterinary information.</td><td>Owners add and update pet profiles with information shared with caregivers for the requested service.</td></tr>
+          <tr><th scope="row">Walker discovery</th><td>Nearby walkers are presented through a map, filters and a “Top 5 Walkers” section.</td><td>Search by service, location and dates. Refine results with filters or switch to map view.</td><td>Find local caregivers, browse profiles or choose how Wag! matches a caregiver to the request.</td></tr>
+          <tr><th scope="row">Walker profiles &amp; evaluation</th><td>Walker cards show photos, experience, distance, ratings and hourly rates.</td><td>Profiles provide experience details, care approach, photos and pet parent reviews.</td><td>Caregiver profiles show experience, verified reviews, areas of expertise and pricing.</td></tr>
+          <tr><th scope="row">Dog-specific care information</th><td>The editable profile includes AI-generated traits, activity, sociability, confidence, walk routine and training focus.</td><td>Pet profiles can include habits, daily care instructions, unique behaviours and veterinary contact details.</td><td>Pet profiles capture needs and personality. Service requests can include walking preferences and care instructions.</td></tr>
+          <tr><th scope="row">Booking experience</th><td>Choose a walker and book an available one-hour walk.</td><td>Send a booking request, message the walker and confirm once both sides accept.</td><td>Book on-demand or scheduled walks, choose a caregiver or let Wag! find a match.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="dog-takeaway">
+      <p class="dog-kicker">DESIGN OPPORTUNITY</p>
+      <h3>Make the dog's needs part of the decision.</h3>
+      <p>Rather than introducing more features, Dogify explores how pet-specific care information, walker discovery and booking can become a more connected experience.</p>
+    </div>
+  </section>
+
+  <section class="dog-container dog-section dog-section-divider" id="dog-research">
+    <div class="dog-section-intro"><p class="dog-kicker">03 / RESEARCH SYNTHESIS <span aria-hidden="true">◆</span> AFFINITY MAP</p><h2>What does it take to trust someone with your dog?</h2><p>I interviewed five dog owners using open-ended questions to understand their routines, concerns and expectations when choosing a dog walker. Affinity mapping revealed four recurring themes that informed Dogify’s design direction.</p></div>
+    <div class="dog-affinity">
+      <div>
+        <p class="dog-kicker">01</p>
+        <h3>Trust and confidence</h3>
+        <div class="dog-quotes">
+          <blockquote>“Reviews are helpful, but I want to know more about the person behind the profile.”</blockquote>
+          <blockquote>“Knowing that a walker has been properly verified would make my decision easier.”</blockquote>
+          <blockquote>“Reviews from other dog owners would help me decide.”</blockquote>
+          <blockquote>“I need to feel confident that my dog will be treated with care and patience.”</blockquote>
+        </div>
+      </div>
+      <div>
+        <p class="dog-kicker">02</p>
+        <h3>Dog-specific information</h3>
+        <div class="dog-quotes">
+          <blockquote>“Explaining my dog's needs from scratch every time can be frustrating.”</blockquote>
+          <blockquote>“I want walkers to know about my dog's habits before the first walk.”</blockquote>
+          <blockquote>“Every dog has a different temperament, and that should be taken into account.”</blockquote>
+          <blockquote>“Having all my dog's important details in one profile would make things easier.”</blockquote>
+        </div>
+      </div>
+      <div>
+        <p class="dog-kicker">03</p>
+        <h3>Discovery and comparison</h3>
+        <div class="dog-quotes">
+          <blockquote>“I want to understand the price, experience, and availability before making a choice.”</blockquote>
+          <blockquote>“Finding available walkers in my neighbourhood can be time-consuming.”</blockquote>
+          <blockquote>“It's difficult to compare walkers when important details are scattered across profiles.”</blockquote>
+          <blockquote>“Location matters because I prefer someone close to home.”</blockquote>
+        </div>
+      </div>
+      <div>
+        <p class="dog-kicker">04</p>
+        <h3>Booking convenience</h3>
+        <div class="dog-quotes">
+          <blockquote>“I need a booking process that is quick and easy to understand.”</blockquote>
+          <blockquote>“The total cost should be clear before I confirm a booking.”</blockquote>
+          <blockquote>“I want to see available time slots before contacting a walker.”</blockquote>
+          <blockquote>“I prefer booking a walk without having to exchange too many messages.”</blockquote>
+        </div>
+      </div>
+    </div>
+    <div class="dog-takeaway">
+      <p class="dog-kicker">KEY TAKEAWAY</p>
+      <h3>Trust begins with understanding.</h3>
+      <p>Owners need more than access to nearby walkers. They need confidence in the person, reassurance that their dog's individual needs are understood, and clarity throughout the booking process.</p>
+    </div>
+
+    <section class="dog-subsection" aria-label="User personas">
+      <div class="dog-section-intro"><p class="dog-kicker">03 / RESEARCH SYNTHESIS <span aria-hidden="true">◆</span> USER PERSONAS</p><h2>Different routines. A shared need for reliable care.</h2><p>Two personas reflect the different priorities identified during the interviews: confidence in choosing the right walker and convenience in arranging everyday care.</p></div>
+      <div class="dog-personas">
+        <article class="dog-persona" aria-label="Daniel">
+          <div class="dog-persona-intro">
+            <img src="assets/projects/dogify/images/dogify-persona-daniel.png" width="300" height="388" alt="Daniel with their dog" loading="lazy" decoding="async">
+            <div>
+              <blockquote>“I don't mind paying for a service — I just need enough information to trust the person with my dog and an easy way to clarify everything before booking.”</blockquote>
+              <h3>Background</h3>
+              <p>Daniel lives in Sofia with his adopted dog, Bella. He works in IT and relies on friends and family for help with walks. He hesitates to use professional walking services because of limited information and concerns about trust.</p>
+            </div>
+          </div>
+          <div class="dog-persona-details">
+            <div><h3>Goals and Ambitions</h3>
+              <ul>
+                <li>Find a reliable, suitable walker.</li>
+                <li>Evaluate experience and reviews.</li>
+                <li>Book with confidence.</li>
+              </ul>
+            </div>
+            <div><h3>Frustrations</h3>
+              <ul>
+                <li>Uncertainty about reliability.</li>
+                <li>Scattered profile information.</li>
+                <li>Excessive communication.</li>
+              </ul>
+            </div>
+            <div><h3>Decision drivers</h3>
+              <ul>
+                <li>Detailed walker profiles.</li>
+                <li>Trustworthy reviews.</li>
+                <li>Transparent booking.</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+        <article class="dog-persona" aria-label="Emma">
+          <div class="dog-persona-intro">
+            <img src="assets/projects/dogify/images/dogify-persona-emma.png" width="300" height="388" alt="Emma with their dog" loading="lazy" decoding="async">
+            <div>
+              <blockquote>“I need a simple way to find a suitable dog walker and arrange a walk without spending too much time on the process.”</blockquote>
+              <h3>Background</h3>
+              <p>Emma lives in Berlin with her Labrador, Milo. Her demanding and unpredictable schedule makes organising walks challenging. She values convenient solutions that fit naturally into her everyday routine.</p>
+            </div>
+          </div>
+          <div class="dog-persona-details">
+            <div><h3>Goals and Ambitions</h3>
+              <ul>
+                <li>Find suitable nearby walkers.</li>
+                <li>Compare information quickly.</li>
+                <li>Arrange walks around her schedule.</li>
+              </ul>
+            </div>
+            <div><h3>Frustrations</h3>
+              <ul>
+                <li>Time-consuming searches.</li>
+                <li>Complicated booking processes.</li>
+                <li>Excessive communication.</li>
+              </ul>
+            </div>
+            <div><h3>Decision drivers</h3>
+              <ul>
+                <li>Easy access to nearby walkers.</li>
+                <li>Comparable profile information.</li>
+                <li>Convenient booking options.</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="dog-subsection" aria-label="User journey">
+      <div class="dog-section-intro"><p class="dog-kicker">03 / RESEARCH SYNTHESIS <span aria-hidden="true">◆</span> USER JOURNEY</p><h2>From uncertainty to reassurance.</h2><p>A future-state journey illustrating how Dogify could address uncertainty, support informed decisions and build confidence throughout the booking experience.</p></div>
+      <div class="dog-journey-map">
+        <div class="dog-journey-key" aria-hidden="true">
+          <span>Actions</span><span>Thoughts</span><span>Experience</span><span>Friction</span><span>Design opportunities</span>
+        </div>
+        <ol class="dog-journey">
+          <li style="--experience:55%">
+            <figure>
+              <img src="assets/projects/dogify/images/dogify-journey-1.png" width="323" height="405" alt="" loading="lazy" decoding="async">
+              <figcaption><span>1</span>Recognising the need</figcaption>
+            </figure>
+            <dl>
+                <div><dt>Actions</dt><dd>Realises his schedule leaves little time for every walk.</dd></div>
+                <div><dt>Thoughts</dt><dd>“Who can I trust with my dog?”</dd></div>
+                <div><dt>Experience</dt><dd>Concerned</dd></div>
+                <div><dt>Friction</dt><dd>Unsure where to start.</dd></div>
+                <div><dt>Design opportunities</dt><dd>Communicate trust and reliability from the first interaction.</dd></div>
+            </dl>
+          </li>
+          <li style="--experience:69%">
+            <figure>
+              <img src="assets/projects/dogify/images/dogify-journey-2.png" width="323" height="405" alt="" loading="lazy" decoding="async">
+              <figcaption><span>2</span>Researching available options</figcaption>
+            </figure>
+            <dl>
+                <div><dt>Actions</dt><dd>Searches services, asks for recommendations and compares options.</dd></div>
+                <div><dt>Thoughts</dt><dd>“Which service is genuinely reliable?”</dd></div>
+                <div><dt>Experience</dt><dd>Overwhelmed</dd></div>
+                <div><dt>Friction</dt><dd>Trust signals are scattered.</dd></div>
+                <div><dt>Design opportunities</dt><dd>Make essential information easy to find and compare.</dd></div>
+            </dl>
+          </li>
+          <li style="--experience:38%">
+            <figure>
+              <img src="assets/projects/dogify/images/dogify-journey-3.png" width="323" height="405" alt="" loading="lazy" decoding="async">
+              <figcaption><span>3</span>Discovering Dogify</figcaption>
+            </figure>
+            <dl>
+                <div><dt>Actions</dt><dd>Finds Dogify, explores its value and installs the app.</dd></div>
+                <div><dt>Thoughts</dt><dd>“Is Dogify worth trying?”</dd></div>
+                <div><dt>Experience</dt><dd>Cautious</dd></div>
+                <div><dt>Friction</dt><dd>The app is unfamiliar; its value is unproven.</dd></div>
+                <div><dt>Design opportunities</dt><dd>Let users browse before creating a dog profile.</dd></div>
+            </dl>
+          </li>
+          <li style="--experience:31%">
+            <figure>
+              <img src="assets/projects/dogify/images/dogify-journey-4.png" width="323" height="405" alt="" loading="lazy" decoding="async">
+              <figcaption><span>4</span>Exploring dog walkers</figcaption>
+            </figure>
+            <dl>
+                <div><dt>Actions</dt><dd>Browses nearby walkers, uses filters and opens profiles.</dd></div>
+                <div><dt>Thoughts</dt><dd>“Does this walker suit my dog’s needs?”</dd></div>
+                <div><dt>Experience</dt><dd>Growing confidence</dd></div>
+                <div><dt>Friction</dt><dd>Ratings do not tell the whole story.</dd></div>
+                <div><dt>Design opportunities</dt><dd>Surface walker experience, ratings and reviews.</dd></div>
+            </dl>
+          </li>
+          <li style="--experience:20%">
+            <figure>
+              <img src="assets/projects/dogify/images/dogify-journey-5.png" width="323" height="405" alt="" loading="lazy" decoding="async">
+              <figcaption><span>5</span>Creating a dog profile</figcaption>
+            </figure>
+            <dl>
+                <div><dt>Actions</dt><dd>Uploads a dog photo; reviews and edits the AI profile.</dd></div>
+                <div><dt>Thoughts</dt><dd>“Is this information accurate?”</dd></div>
+                <div><dt>Experience</dt><dd>More in control</dd></div>
+                <div><dt>Friction</dt><dd>AI-generated details need review.</dd></div>
+                <div><dt>Design opportunities</dt><dd>Make AI suggestions transparent and easy to review and edit.</dd></div>
+            </dl>
+          </li>
+          <li style="--experience:12%">
+            <figure>
+              <img src="assets/projects/dogify/images/dogify-journey-6.png" width="323" height="405" alt="" loading="lazy" decoding="async">
+              <figcaption><span>6</span>Booking a walk</figcaption>
+            </figure>
+            <dl>
+                <div><dt>Actions</dt><dd>Selects a walker and confirms a one-hour booking.</dd></div>
+                <div><dt>Thoughts</dt><dd>“Have I checked everything before booking?”</dd></div>
+                <div><dt>Experience</dt><dd>Reassured</dd></div>
+                <div><dt>Friction</dt><dd>Unclear booking details may cause hesitation.</dd></div>
+                <div><dt>Design opportunities</dt><dd>Make pricing, duration and booking details clear before confirmation.</dd></div>
+            </dl>
+          </li>
+        </ol>
+      </div>
+    </section>
+  </section>
+
+  <section class="dog-container dog-section dog-section-divider" id="dog-definition">
+    <div class="dog-section-intro"><p class="dog-kicker">04 / PRODUCT DEFINITION <span aria-hidden="true">◆</span> LEAN UX</p><h2>Turning trust into a product direction.</h2><p>The Lean UX Canvas connects research insights with product goals, potential solutions and testable hypotheses, establishing what Dogify should deliver and what still needs to be validated.</p></div>
+    <div class="dog-canvas">
+      <div>
+        <h3>Business Problem</h3>
+        <p>Uncertainty about a walker's reliability and suitability may discourage dog owners from booking a service. Dogify aims to address this barrier by making the decision-making process more transparent and personal.</p>
+      </div>
+      <div>
+        <h3>Solutions</h3>
+        <ul><li>Walker Discovery: Map-based search with filters to find nearby dog walkers.</li><li>Walker Profiles: Experience, ratings and reviews to support informed decisions.</li><li>AI-Assisted Dog Profile: Generate a dog profile from a photo, with the option to edit its information.</li><li>Simplified Booking: A straightforward process for booking a one-hour walk.</li></ul>
+      </div>
+      <div>
+        <h3>Business Outcomes</h3>
+        <ul><li>Success will be evaluated through the following indicators:</li><li>Walker selection success: Users can identify a suitable walker based on the available profile information.</li><li>Booking completion: Users can complete a one-hour walk booking without confusion or assistance.</li><li>Decision confidence: Users feel confident in their choice after reviewing a walker's experience, ratings and reviews.</li><li>Task efficiency: Users can find and book a suitable walker without unnecessary steps or effort.</li></ul>
+      </div>
+      <div>
+        <h3>Users</h3>
+        <ul><li>Primary Users: Dog Owners</li><li>Dog owners who need occasional or regular help arranging walks and want to feel confident when choosing someone to care for their dog.</li><li>The concept focuses on two exploratory user types:</li><li>Daniel — The Careful Decision-Maker: Prioritises trust, transparency and reliable information before booking.</li><li>Emma — The Time-Conscious Dog Owner: Prioritises convenience, quick walker discovery and a straightforward booking process.</li></ul>
+      </div>
+      <div>
+        <h3>What’s the most important thing we need to learn first</h3>
+        <ul><li>Walker Discovery: Enough suitable walkers are available in users' preferred locations.</li><li>Walker Profiles: Experience, ratings and reviews provide enough information to build trust.</li><li>AI-Assisted Dog Profile: Dog owners are comfortable sharing a photo and using AI-generated information as a starting point.</li><li>Simplified Booking: Users prefer a direct booking process with minimal steps.</li><li>Riskiest assumption: Walker profiles provide enough credible information for dog owners to trust an unfamiliar walker and feel confident booking.</li></ul>
+      </div>
+      <div>
+        <h3>User Outcomes &amp; Benefits</h3>
+        <ul><li>Why users seek it:</li><li>To find a reliable dog walker without unnecessary effort or uncertainty.</li><li>Expected benefits:</li><li>Confidence in their choice.</li><li>Less time spent searching.</li><li>Better understanding of their dog's needs.</li><li>Easier booking experience.</li><li>Observable behaviours:</li><li>Compare walker profiles and reviews.</li><li>Select a suitable walker.</li><li>Complete a one-hour booking independently.</li></ul>
+      </div>
+      <div>
+        <h3>Hypotheses</h3>
+        <ul><li>Map-based discovery and filters will help owners find suitable walkers more efficiently.</li><li>Detailed profiles, experience and reviews will increase confidence when choosing a walker.</li><li>Editable, AI-assisted dog profiles will reduce the effort required to create a personalised care profile.</li><li>A clear booking flow will support successful booking completion.</li></ul>
+      </div>
+      <div>
+        <h3>What’s the least amount of work we need to do to learn the next most important thing?</h3>
+        <ul><li>Planned usability testing with a clickable prototype:</li><li>Walker Discovery: Ask users to find a suitable nearby walker using the map and filters.</li><li>Trust &amp; Evaluation: Ask users to review a walker profile and explain what influences their decision.</li><li>Dog Profile Creation: Ask users to generate and edit a dog profile using a photo.</li><li>Booking: Ask users to complete a one-hour walk booking.</li><li>Success criteria: Task completion, ease of use and confidence in the decisions made.</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="dog-container dog-section" id="dog-ideation">
+    <div class="dog-section-intro"><p class="dog-kicker">05 / IDEATION <span aria-hidden="true">◆</span> HMW</p><h2>More than a walker. The right companion.</h2></div>
+    <div class="dog-ideation">
+      <div>
+        <p class="dog-kicker">01</p>
+        <h3>Trust and confidence</h3>
+        <p class="dog-hmw">How might we help dog owners assess a walker’s reliability and suitability before booking?</p>
+        <p class="dog-kicker">Design solutions</p>
+        <ul>
+          <li>Verification badge</li>
+          <li>Detailed walker profiles</li>
+          <li>Ratings and reviews</li>
+          <li>Scannable experience and background</li>
+        </ul>
+      </div>
+      <div>
+        <p class="dog-kicker">02</p>
+        <h3>Discovery and comparison</h3>
+        <p class="dog-hmw">How might we make finding and comparing suitable nearby walkers easier?</p>
+        <p class="dog-kicker">Design solutions</p>
+        <ul>
+          <li>Map-based discovery</li>
+          <li>Walker location markers</li>
+          <li>Search filters</li>
+          <li>Easy access to walker profiles</li>
+        </ul>
+      </div>
+      <div>
+        <p class="dog-kicker">03</p>
+        <h3>Dog-specific information</h3>
+        <p class="dog-hmw">How might we help owners communicate their dog's individual needs before a walk?</p>
+        <p class="dog-kicker">Design solutions</p>
+        <ul>
+          <li>Photo-first profile creation</li>
+          <li>AI-assisted profile generation</li>
+          <li>Editable care information</li>
+          <li>Structured dog profiles</li>
+        </ul>
+      </div>
+      <div>
+        <p class="dog-kicker">04</p>
+        <h3>Booking convenience</h3>
+        <p class="dog-hmw">How might we make booking a walk simple, transparent and predictable?</p>
+        <p class="dog-kicker">Design solutions</p>
+        <ul>
+          <li>Visible availability</li>
+          <li>Clear pricing and duration</li>
+          <li>Streamlined booking flow</li>
+          <li>Booking confirmation</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="dog-style-guide" id="dog-visual-design">
+    <div class="dog-container dog-section">
+      <div class="dog-section-intro"><p class="dog-kicker">06 / VISUAL DESIGN</p><h2>Style Guide</h2><p>Dogify uses two complementary typefaces to create a balance between clarity and personality.</p></div>
+      <div class="dog-fonts">
+        <div>
+          <p><strong>Satoshi</strong> serves as the primary typeface across the app, ensuring a clean, modern and consistent reading experience.</p>
+          <div class="dog-font-sample"><strong>Satoshi</strong><span aria-hidden="true">Aa</span></div>
+        </div>
+        <div>
+          <p><strong>SF Compact Rounded</strong> is used selectively in headings and visual accents, adding a softer, more playful character that reflects Dogify's friendly personality.</p>
+          <div class="dog-font-sample dog-font-rounded"><strong>SF Compact Rounded</strong><span aria-hidden="true">Aa</span></div>
+        </div>
+      </div>
+      <ul class="dog-swatches" aria-label="Dogify colour palette">
+        <li style="--swatch:var(--dog-orange)">#FF6E00</li>
+        <li style="--swatch:var(--dog-green);--swatch-label:white">#0B6B53</li>
+        <li style="--swatch:#3B3B3B;--swatch-label:white">#3B3B3B</li>
+        <li style="--swatch:white">#FFFFFF</li>
+        <li style="--swatch:var(--dog-cream)">#FFF7EA</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="dog-ui" id="dog-ui-design">
+    <div class="dog-container dog-ui-intro">
+      <h2 class="dog-kicker">07 / UI DESIGN</h2>
+      <div class="dog-screen-lineup" role="group" aria-label="Dogify screen previews">
+        <div class="dog-lineup-track">
+          <img src="assets/projects/dogify/images/dogify-screen-lineup.png" width="2881" height="759" alt="" loading="lazy" decoding="async">
+          <div class="dog-lineup-controls">
+            <button type="button" data-dog-screen="0" aria-label="Preview walker discovery" aria-haspopup="dialog"></button>
+            <button type="button" data-dog-screen="1" aria-label="Preview search filters" aria-haspopup="dialog"></button>
+            <button type="button" data-dog-screen="2" aria-label="Preview the walker’s profile" aria-haspopup="dialog"></button>
+            <button type="button" data-dog-screen="3" aria-label="Preview dog photo upload" aria-haspopup="dialog"></button>
+            <button type="button" data-dog-screen="4" aria-label="Preview Mylo’s profile" aria-haspopup="dialog"></button>
+            <button type="button" data-dog-screen="5" aria-label="Preview the booking calendar" aria-haspopup="dialog"></button>
+            <button type="button" data-dog-screen="7" aria-label="Preview the booking confirmation" aria-haspopup="dialog"></button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="dog-ui-band">
+      <div class="dog-container dog-ui-row dog-phone-right">
+        <div class="dog-ui-copy">
+          <h3>DISCOVER DOG WALKERS</h3>
+          <p>Recommended walkers, an interactive map and nearby profiles give owners a clear starting point without overwhelming them with choices.</p>
+        </div>
+        <figure class="dog-ui-phone dog-circle-orange">
+          <img src="assets/projects/dogify/images/dogify-walkers.png" width="501" height="1217" alt="Dogify discovery screen with recommended and nearby walkers" loading="lazy" decoding="async">
+        </figure>
+      </div>
+    </div>
+    <div class="dog-ui-band">
+      <div class="dog-container dog-ui-row dog-phone-left">
+        <div class="dog-ui-copy">
+          <h3>REFINE YOUR SEARCH</h3>
+          <p>Filters help owners narrow their search around what matters most, making suitable walkers easier to find without starting over.</p>
+        </div>
+        <figure class="dog-ui-phone dog-circle-green">
+          <img src="assets/projects/dogify/images/dogify-search-filters.png" width="501" height="1044" alt="Dogify filters for location, service date and price" loading="lazy" decoding="async">
+        </figure>
+      </div>
+    <div class="dog-container dog-ui-note">
+      <p>Keeping filters connected to the map makes refinement part of discovery — not a separate search task. It preserves orientation as the result set changes.</p>
+      <div><p class="dog-kicker">THE VALUE OF CONTEXT</p><h4>Refine without starting over.</h4></div>
+    </div>
+    </div>
+    <div class="dog-ui-band dog-ui-band-green">
+      <div class="dog-container dog-ui-row dog-phone-right">
+        <div class="dog-ui-copy">
+          <h3>EXPLORE WALKERS’ PROFILES</h3>
+          <p>Experience, verification and reviews bring essential information together, helping owners understand the person behind the profile before making a decision.</p>
+          <div class="dog-profile-note"><h4>Why multiple signals matter?</h4><p>A star rating compresses feedback into one number. Written reviews add context that helps owners interpret the experience behind that score.</p></div>
+        </div>
+        <figure class="dog-ui-phone dog-circle-orange">
+          <img src="assets/projects/dogify/images/dogify-walker-profile.png" width="501" height="1940" alt="Sophia Becker’s profile showing verification, services and reviews" loading="lazy" decoding="async">
+        </figure>
+      </div>
+    </div>
+    <div class="dog-ui-band dog-ui-band-warm">
+      <div class="dog-container dog-ui-row dog-phone-left">
+        <div class="dog-ui-copy">
+          <h3>CREATE A DOG PROFILE</h3>
+          <p>A single photo provides an AI-assisted starting point, reducing the effort of creating a profile from scratch.</p>
+          <p class="dog-ui-pill">AI ASSISTS. THE OWNER DECIDES.</p>
+        </div>
+        <figure class="dog-ui-phone dog-circle-orange">
+          <img src="assets/projects/dogify/images/dogify-photo-upload.png" width="501" height="1044" alt="Dogify dog photo upload screen" loading="lazy" decoding="async">
+        </figure>
+      </div>
+    </div>
+    <div class="dog-ui-band dog-ui-band-warm">
+      <div class="dog-container dog-ui-row dog-phone-right">
+        <div class="dog-ui-copy">
+          <h3>REVIEW YOUR DOG’S PROFILE</h3>
+          <p>Owners review and personalise the profile, ensuring that their dog's habits, preferences and individual care needs are accurately represented.</p>
+        </div>
+        <figure class="dog-ui-phone dog-circle-green">
+          <img src="assets/projects/dogify/images/dogify-dog-profile.png" width="501" height="1044" alt="Mylo’s care profile with a handover for the walker" loading="lazy" decoding="async">
+        </figure>
+      </div>
+    </div>
+    <div class="dog-ui-band dog-ui-band-warm">
+      <div class="dog-container dog-ui-row dog-phone-left">
+        <div class="dog-ui-copy">
+          <h3>SCHEDULE A WALK</h3>
+          <p>Availability, duration and pricing are brought together in one clear booking flow, reducing uncertainty before confirmation.</p>
+        </div>
+        <figure class="dog-ui-phone dog-circle-orange">
+          <img src="assets/projects/dogify/images/dogify-schedule.png" width="501" height="1044" alt="Dogify scheduling screen with date, duration and price" loading="lazy" decoding="async">
+        </figure>
+      </div>
+    </div>
+    <div class="dog-ui-band dog-ui-band-warm">
+      <div class="dog-container dog-ui-row dog-phone-right">
+        <div class="dog-ui-copy">
+          <h3>PAY WITH APPLE PAY</h3>
+          <p>A familiar payment method simplifies checkout and removes the need to enter payment details manually.</p>
+        </div>
+        <figure class="dog-ui-phone dog-circle-green">
+          <img src="assets/projects/dogify/images/dogify-apple-pay.png" width="501" height="1044" alt="Dogify Apple Pay screen showing the booking price" loading="lazy" decoding="async">
+        </figure>
+      </div>
+    </div>
+    <div class="dog-ui-band dog-ui-band-warm">
+      <div class="dog-container dog-ui-row dog-phone-right">
+        <div class="dog-ui-copy">
+          <h3>PAYMENT SUCCESSFUL</h3>
+          <p>Clear confirmation removes uncertainty, while a playful illustration brings a moment of delight to the completed booking.</p>
+        </div>
+        <figure class="dog-ui-phone dog-circle-orange">
+          <img src="assets/projects/dogify/images/dogify-confirmation.png" width="501" height="1044" alt="Dogify booking confirmation screen" loading="lazy" decoding="async">
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="dog-container dog-section dog-prototype" id="dog-prototype">
+    <div class="dog-section-intro"><p class="dog-kicker">08 / INTERACTIVE PROTOTYPE</p><h2>From concept to experience.</h2><p>Explore Dogify through an interactive prototype and discover how the design comes together, from finding a dog walker to completing a booking.</p></div>
+    <button class="dog-prototype-button" type="button" aria-haspopup="dialog">Explore the prototype <span aria-hidden="true">↗</span></button>
+  </section>
+</article>
 <article class="case original-case ux-case-native" id="case-ux">
 <div class="original-toolbar"><a class="case-back" href="studio.html#ux">Back to work</a></div>
 <section class="ux-hero" aria-labelledby="ux-case-title">
@@ -713,7 +1210,7 @@ html.studio-case .pdf-section,.pdf-section{scroll-margin-top:calc(var(--portfoli
 const home=document.querySelector('main'), cases=[...document.querySelectorAll('.case')], panels=[...document.querySelectorAll('.panel')], index=document.querySelector('#index'), curtain=document.querySelector('#curtain'), progress=document.querySelector('#progress'), work=document.querySelector('.work'), horizontal=document.querySelector('.horizontal'), track=document.querySelector('.horizontal-track');
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;let active='home',lock=false,timer;
 function jump(hash,behavior='smooth'){let target=document.getElementById(hash);if(hash==='home'){window.scrollTo({top:0,behavior});return}let i=panels.indexOf(target);if(i>=0&&innerWidth>760){window.scrollTo({top:work.offsetTop+i*innerHeight,behavior});return}target?.scrollIntoView({behavior});}
-function route(){const hash=(location.hash==='#resume'?'about':location.hash.slice(1))||'home',target=document.getElementById(hash),next=target?.closest('.case')?.id||'home';clearTimeout(timer);if(next===active){jump(hash,reduced?'instant':'smooth');return}const change=()=>{home.hidden=next!=='home';cases.forEach(c=>c.classList.toggle('active',c.id===next));active=next;window.scrollTo({top:0,behavior:'instant'});if(next==='home'&&hash!=='home')jump(hash,'instant');update();observeReveals()};if(reduced||(active==='home'&&document.documentElement.classList.contains('studio-case'))){change();return}curtain.style.background=next==='case-dog'?'#0b6b53':next==='case-ux'?'#131b1d':next==='case-flor'?'#430a27':'#24241f';curtain.classList.remove('go');void curtain.offsetWidth;curtain.classList.add('go');timer=setTimeout(change,390)}
+function route(){const hash=(location.hash==='#resume'?'about':location.hash.slice(1))||'home',target=document.getElementById(hash),next=target?.closest('.case')?.id||'home';clearTimeout(timer);if(next===active){jump(hash,reduced?'instant':'smooth');return}const change=()=>{home.hidden=next!=='home';cases.forEach(c=>c.classList.toggle('active',c.id===next));active=next;window.scrollTo({top:0,behavior:'instant'});if((next==='home'&&hash!=='home')||(next==='case-dog'&&hash!==next))jump(hash,'instant');update();observeReveals()};if(reduced||(active==='home'&&document.documentElement.classList.contains('studio-case'))){change();return}curtain.style.background=next==='case-dog'?'#0b6b53':next==='case-ux'?'#131b1d':next==='case-flor'?'#430a27':'#24241f';curtain.classList.remove('go');void curtain.offsetWidth;curtain.classList.add('go');timer=setTimeout(change,390)}
 window.addEventListener('hashchange',route);
 function update(){let max=document.documentElement.scrollHeight-innerHeight;progress.style.width=(max>0?scrollY/max*100:0)+'%';if(active!=='home'){index.classList.remove('visible');return}const b=work.getBoundingClientRect(),on=b.top<=innerHeight*.35&&b.bottom>innerHeight*.55;index.classList.toggle('visible',on);const current=panels[Math.max(0,Math.min(2,Math.round((scrollY-work.offsetTop)/innerHeight)))];index.querySelectorAll('a').forEach(a=>a.classList.toggle('active',a.hash==='#'+current.id));if(innerWidth>760&&!reduced){const distance=Math.max(0,track.scrollWidth-track.parentElement.clientWidth);horizontal.style.height=(innerHeight+distance)+'px';const f=Math.max(0,Math.min(1,(scrollY-horizontal.offsetTop)/Math.max(1,distance)));track.style.transform='translate3d('+(-distance*f)+'px,0,0)';horizontal.querySelector('.horizontal-progress i').style.width=f*100+'%'}else{horizontal.style.height='';track.style.transform=''}}
 window.addEventListener('scroll',update,{passive:true});window.addEventListener('resize',update);
@@ -724,10 +1221,18 @@ document.querySelectorAll('.portrait-stage,.h-image').forEach(el=>{el.addEventLi
 const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.15});function observeReveals(){document.querySelectorAll('.reveal,.original-slice').forEach(e=>io.observe(e))}
 const modal=document.querySelector('#archive-modal'), detailImage=document.querySelector('#archive-img'), compareModal=document.querySelector('#compare-modal'), prototypeModal=document.querySelector('#prototype-modal');
 function modalMode(mode,title){detailImage.hidden=mode!=='detail';compareModal.hidden=mode!=='compare';prototypeModal.hidden=mode!=='prototype';document.querySelector('#modal-title').textContent=title;if(!modal.open)modal.showModal();modal.append(cursor);modal.scrollTop=0}
-const protoScreens=[['dog-home.webp','Discover dog walkers'],['dog-filter.webp','Refine your search'],['dog-profile.webp','Explore walker profiles'],['dog-upload.webp','Create a dog profile'],['dog-profile-alt.webp','Review your dog’s profile'],['dog-calendar.webp','Schedule a walk'],['dog-pay.webp','Pay with Apple Pay'],['dog-success.webp','Payment successful']];let protoIndex=0;
+const protoScreens=[["dogify-walkers.png", "Discover dog walkers"], ["dogify-search-filters.png", "Refine your search"], ["dogify-walker-profile.png", "Explore walker profiles"], ["dogify-photo-upload.png", "Create a dog profile"], ["dogify-dog-profile.png", "Review your dog’s profile"], ["dogify-schedule.png", "Schedule a walk"], ["dogify-apple-pay.png", "Pay with Apple Pay"], ["dogify-confirmation.png", "Payment successful"]];let protoIndex=0;
 function updateProto(i){protoIndex=(i+protoScreens.length)%protoScreens.length;const [asset,label]=protoScreens[protoIndex];let img=document.querySelector('#proto-image');img.src='assets/projects/dogify/images/'+asset;img.alt=label;document.querySelector('#proto-caption').textContent=(protoIndex+1)+' / '+protoScreens.length+' · '+label;document.querySelectorAll('#proto-dots button').forEach((b,j)=>b.setAttribute('aria-pressed',String(j===protoIndex)))}
 protoScreens.forEach((v,i)=>{let b=document.createElement('button');b.setAttribute('aria-label',v[1]);b.addEventListener('click',()=>updateProto(i));document.querySelector('#proto-dots').append(b)});
-document.querySelector('#proto-prev').addEventListener('click',()=>updateProto(protoIndex-1));document.querySelector('#proto-next').addEventListener('click',()=>updateProto(protoIndex+1));document.querySelector('.pdf-prototype')?.addEventListener('click',()=>{updateProto(0);modalMode('prototype','Dogify · Interface preview')});
+document.querySelector('#proto-prev').addEventListener('click',()=>updateProto(protoIndex-1));document.querySelector('#proto-next').addEventListener('click',()=>updateProto(protoIndex+1));
+function openDogPrototype(index = 0) {
+  updateProto(index);
+  modalMode('prototype', 'Dogify · Interface preview');
+}
+document.querySelector('.dog-prototype-button').addEventListener('click', () => openDogPrototype());
+document.querySelectorAll('[data-dog-screen]').forEach(button => {
+  button.addEventListener('click', () => openDogPrototype(Number(button.dataset.dogScreen)));
+});
 document.querySelector('#compare-slider').addEventListener('input',e=>document.querySelector('.live-compare').style.setProperty('--split',e.target.value+'%'));
 document.querySelectorAll('.pdf-detail').forEach(b=>{b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.setProperty('--dx',((e.clientX-r.left)/r.width*100)+'%');b.style.setProperty('--dy',((e.clientY-r.top)/r.height*100)+'%')});b.addEventListener('click',()=>{if(b.classList.contains('comparison-detail')||b.getAttribute('aria-label').startsWith('Compare')){modalMode('compare','UXReport · Before / after');return}detailImage.src=b.dataset.full;detailImage.alt=b.getAttribute('aria-label');modalMode('detail',b.getAttribute('aria-label'))})});
 document.querySelectorAll('[data-jump]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();document.getElementById(a.dataset.jump)?.scrollIntoView({behavior:reduced?'instant':'smooth'})}));
@@ -747,8 +1252,14 @@ window.addEventListener('scroll',scheduleLayerMotion,{passive:true});window.addE
 document.documentElement.classList.add('motion-ready');scheduleLayerMotion();document.querySelector('#close-archive').addEventListener('click',()=>modal.close());modal.addEventListener('click',e=>{if(e.target===modal)modal.close()});modal.addEventListener('close',()=>document.body.append(cursor));
 observeReveals();if(location.hash)route();update();
 
-const accordionRoot=document.querySelector('.dog-accordion-control'),accordionLive=accordionRoot?.querySelector('.dog-accordion-live');
-accordionRoot?.querySelectorAll('[data-accordion]').forEach(button=>button.addEventListener('click',()=>{const target=button.dataset.accordion;accordionLive.hidden=false;accordionRoot.querySelectorAll('.accordion-trigger').forEach(b=>b.hidden=true);accordionLive.querySelectorAll('.acc-card').forEach(b=>{b.classList.toggle('active',b.dataset.accordion===target);b.setAttribute('aria-expanded',String(b.dataset.accordion===target))});}));
+const dogOverviewButtons = document.querySelectorAll('.dog-overview-toggle');
+dogOverviewButtons.forEach(button => button.addEventListener('click', () => {
+  dogOverviewButtons.forEach(toggle => {
+    const expanded = toggle === button;
+    toggle.setAttribute('aria-expanded', String(expanded));
+    document.getElementById(toggle.getAttribute('aria-controls')).hidden = !expanded;
+  });
+}));
 let scrollPrevious=scrollY,scrollDriftTimer;
 const stripRegion=document.querySelector('.pdf-strip');let lastManualStrip=0;['pointerdown','wheel','keydown','touchstart'].forEach(ev=>stripRegion?.addEventListener(ev,()=>lastManualStrip=Date.now(),{passive:true}));
 window.addEventListener('scroll',()=>{if(reduced)return;const delta=Math.max(-30,Math.min(30,scrollY-scrollPrevious));scrollPrevious=scrollY;const activeCase=document.querySelector('.original-case.active');if(!activeCase)return;const moving=[...activeCase.querySelectorAll('.motion-layer.float.revealed')].filter(el=>{let r=el.getBoundingClientRect();return r.top<innerHeight&&r.bottom>0});moving.forEach(el=>el.style.setProperty('--drift',(-delta*.7)+'px'));clearTimeout(scrollDriftTimer);scrollDriftTimer=setTimeout(()=>activeCase.querySelectorAll('.motion-layer.float').forEach(el=>el.style.setProperty('--drift','0px')),130);if(activeCase.id==='case-dog'&&stripRegion&&Date.now()-lastManualStrip>2400){let r=stripRegion.getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0){let f=Math.max(0,Math.min(1,(innerHeight-r.top)/(innerHeight+r.height)));stripRegion.scrollLeft=f*(stripRegion.scrollWidth-stripRegion.clientWidth)*.85}}},{passive:true});
@@ -759,7 +1270,6 @@ window.addEventListener('scroll',()=>{if(reduced)return;const delta=Math.max(-30
  const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
  const smooth=x=>{x=clamp(x);return x*x*(3-2*x)};
  const phases={
-  'dog-y9900':{type:'phonefan',hold:1300,color:'#08734b'},
   'ux-y1890':{type:'compare',hold:950,color:'#262823'},
   'ux-y9200':{type:'dashboard',hold:1050,color:'#262823'}
  };
@@ -782,10 +1292,10 @@ window.addEventListener('scroll',()=>{if(reduced)return;const delta=Math.max(-30
  const scenes=[];
  for(const [id,config] of Object.entries(phases)){
   const section=document.getElementById(id);if(!section)continue;
-  const room=document.createElement('div');room.className='scene-room';room.style.color=config.color;room.style.background=config.type.startsWith('dog')||config.type==='phonefan'?'#fdf4e7':config.type==='collage'?'#f7f2ef':config.type==='uxhero'?'#111713':'#f0eee7';
+  const room=document.createElement('div');room.className='scene-room';room.style.color=config.color;room.style.background=config.type==='collage'?'#f7f2ef':config.type==='uxhero'?'#111713':'#f0eee7';
   section.before(room);const bar=document.createElement('span');bar.className='scene-progress';bar.setAttribute('aria-hidden','true');bar.innerHTML='<b></b>';room.append(bar,section);
   const visuals=[...section.querySelectorAll('.motion-layer.visual')], headings=[...section.querySelectorAll('.motion-layer.heading')];
-  const scene={room,section,visuals,headings,bar,config,drag:0,dragMoved:false};
+  const scene={room,section,visuals,headings,bar,config};
   scenes.push(scene);
   if(config.type==='compare'){
    const stage=document.createElement('div');stage.className='live-scene compare-scene';stage.innerHTML='<div class="compare-scene-label"><span>ORIGINAL</span><span>REDESIGN</span></div><div class="scene-compare-frame"><img src="assets/projects/uxreport/cases/ux-compare-0.webp" alt="Original interface"><img class="scene-compare-after" src="assets/projects/uxreport/cases/ux-compare-1.webp" alt="Redesigned interface"><div class="scene-compare-divider"><span>↔</span></div><input type="range" min="0" max="100" value="50" aria-label="Compare dashboard before and after"></div><div class="scene-hint">SCROLL OR DRAG TO COMPARE</div>';
@@ -797,21 +1307,6 @@ window.addEventListener('scroll',()=>{if(reduced)return;const delta=Math.max(-30
    const names=['01 / Navigation','02 / Performance metrics','03 / Recommendations'];
    visuals.forEach((el,i)=>{const card=document.createElement('div');card.className='stack-card';card.innerHTML='<span>'+names[i]+'</span>';const image=el.querySelector('img').cloneNode();image.removeAttribute('style');card.append(image);stage.append(card)});
    const hint=document.createElement('div');hint.className='scene-hint';hint.textContent='SCROLL TO EXPLORE THE NEW DASHBOARD';stage.append(hint);section.append(stage);scene.stage=stage;
-  }
-  if(config.type==='phonefan'){
-   const hint=document.createElement('div');hint.className='rail-hint';hint.innerHTML='<span>EXPLORE THE APP</span><span>DRAG / SCROLL</span>';section.append(hint);scene.hint=hint;
-  }
-
-  if(config.type==='phonefan') visuals.forEach((el,i)=>{
-   const show=()=>{if(scene.dragMoved)return;detailImage.src=el.querySelector('img').src;detailImage.alt='Dogify mobile screen '+(i+1);modalMode('detail','Dogify · Screen '+(i+1))};
-   el.addEventListener('click',show);el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();show()}});
-  });
-  if(config.type==='phonefan'){
-   let origin=null, initial=0;
-   section.addEventListener('pointerdown',e=>{if(e.button!==0||!e.target.closest('.scene-phone'))return;origin=e.clientX;initial=scene.drag;scene.dragMoved=false});
-   section.addEventListener('pointermove',e=>{if(origin===null)return;const dx=e.clientX-origin;if(Math.abs(dx)>6){scene.dragMoved=true;scene.drag=clamp(initial+dx,-section.offsetWidth*.4,section.offsetWidth*.4);schedule()}});
-   const release=()=>{if(origin===null)return;origin=null;if(scene.dragMoved){let start=performance.now(),from=scene.drag;function settle(t){let p=clamp((t-start)/550);scene.drag=from*(1-smooth(p));schedule();if(p<1)requestAnimationFrame(settle);else scene.dragMoved=false}requestAnimationFrame(settle)}};
-   window.addEventListener('pointerup',release);window.addEventListener('pointercancel',release);
   }
  }
  function size(scene){
@@ -837,20 +1332,6 @@ window.addEventListener('scroll',()=>{if(reduced)return;const delta=Math.max(-30
   bar.style.setProperty('--progress',p);bar.style.setProperty('--progress-alpha',stage?1:0);
   const envelope=smooth(p/.10)*smooth((1-p)/.12);
   switch(config.type){
-   case 'phonefan': {
-    // Horizontal camera travels across an enlarged rail, always preserving the original lineup at either end.
-    const zoom=1+.40*envelope, gap=w*.012, railWidth=visuals.length*(w*.13*zoom+gap);
-    const travel=Math.max(0,railWidth-w*.91), pan=travel*clamp((p-.10)/.78);
-    for(const [i,el] of visuals.entries()){
-     const bounds=el.style;const baseX=parseFloat(bounds.left)*w/100;
-     const baseWidth=parseFloat(bounds.width)*w/100;
-     const targetX=w*.035+i*(w*.13*zoom+gap)-pan;
-     const x=(targetX-baseX+(baseWidth*(zoom-1))/2)*envelope+scene.drag;
-     pose(el,x,0,0,zoom,0,0);
-    }
-    scene.hint.style.opacity=envelope;
-    break;
-   }
    case 'compare': {
     // Actual before/after interface wipe, not motion of the mockups.
     const e=scene.stage;e.style.opacity=envelope;e.style.pointerEvents=envelope>.85?'auto':'none';
@@ -881,13 +1362,6 @@ window.addEventListener('scroll',()=>{if(reduced)return;const delta=Math.max(-30
  window.addEventListener('scroll',schedule,{passive:true});window.addEventListener('resize',resize);
  const routeObserver=new MutationObserver(resize);document.querySelectorAll('.original-case').forEach(c=>routeObserver.observe(c,{attributes:true,attributeFilter:['class']}));
 
- // Independent, pointer-driven typographic mask on the existing Dogify headline.
- const title=document.querySelector('#dog-y0 .motion-layer.heading');
- if(title){
-  const img=title.querySelector('img').cloneNode();img.classList.add('type-alt');img.src='assets/projects/dogify/layers/dog-title-green.png';img.alt='';title.append(img);title.classList.add('type-mask');
-  title.addEventListener('pointermove',e=>{const r=title.getBoundingClientRect();title.style.setProperty('--mx',((e.clientX-r.left)/r.width*100)+'%');title.style.setProperty('--my',((e.clientY-r.top)/r.height*100)+'%');title.classList.add('mask-on')});
-  title.addEventListener('pointerleave',()=>title.classList.remove('mask-on'));
- }
  // A separate interactive image distortion uses SVG displacement rather than a CSS transform.
  const gift=document.querySelector('#flor-y8750 .motion-layer.visual');
  if(gift){
