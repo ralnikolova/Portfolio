@@ -185,10 +185,10 @@ html.studio-case .pdf-section,.pdf-section{scroll-margin-top:calc(var(--portfoli
 .work-description small{font:500 14px/1.35 Satoshi,Arial,sans-serif;color:#4D4D4D}
 .work-link-icon{font-size:17px;color:#242424}
 .quick :focus-visible{outline:2px solid #253B50;outline-offset:-2px}
-</style><link rel="stylesheet" href="assets/css/portfolio-header.css"><link rel="stylesheet" href="assets/css/ux-case.css?v=65">
+</style><link rel="stylesheet" href="assets/css/portfolio-header.css"><link rel="stylesheet" href="assets/css/ux-case.css?v=67">
 <link rel="stylesheet" href="assets/css/case-section-nav.css?v=1">
 <link rel="stylesheet" href="assets/css/flor-case.css?v=57">
-<link rel="stylesheet" href="assets/css/dogify-case.css?v=7">
+<link rel="stylesheet" href="assets/css/dogify-case.css?v=10">
 <link rel="stylesheet" href="assets/css/case-footer.css">
 <link rel="stylesheet" href="assets/css/case-tablet-layout.css?v=8">
 <link rel="stylesheet" href="assets/css/case-typography.css?v=2"></head><body><div class="progress" id="progress"></div><header id="portfolioHeader"><a href="studio.html#top" class="logo">RG.</a><div class="nav"><button id="workMenu" type="button" aria-expanded="false" aria-controls="quick">Work <svg class="work-chevron" aria-hidden="true" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m3 4.5 3 3 3-3"/></svg></button><a class="nav-about" href="index.html?from=studio#about">About</a><a class="contact-link" href="mailto:ralitsa.geroeva@gmail.com" aria-label="Contact by email">Contact<svg class="contact-arrow" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.333" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12 12 4M4 4h8v8"/></svg></a></div></header><nav class="quick" id="quick" aria-label="Project navigation"><a class="work-choice" href="index.html?from=studio#case-ux"><span class="work-number">01</span><span class="work-description"><strong>UXReport</strong><small>Dashboard redesign</small></span><span class="work-link-icon" aria-hidden="true">↗</span></a><a class="work-choice" href="index.html?from=studio#case-dog"><span class="work-number">02</span><span class="work-description"><strong>Dogify</strong><small>Mobile app</small></span><span class="work-link-icon" aria-hidden="true">↗</span></a><a class="work-choice" href="index.html?from=studio#case-flor"><span class="work-number">03</span><span class="work-description"><strong>Florissea</strong><small>E-commerce design</small></span><span class="work-link-icon" aria-hidden="true">↗</span></a></nav><div class="transition" id="curtain"></div>
@@ -285,7 +285,7 @@ html.studio-case .pdf-section,.pdf-section{scroll-margin-top:calc(var(--portfoli
   </section>
 
   <section class="dog-container dog-section dog-section-divider" id="dog-research">
-    <div class="dog-section-intro"><p class="dog-kicker">03 / RESEARCH SYNTHESIS <span aria-hidden="true">◆</span> AFFINITY MAP</p><h2>What does it take to trust someone with your dog?</h2><p>I interviewed five dog owners using open-ended questions to understand their routines, concerns and expectations when choosing a dog walker. Affinity mapping revealed four recurring themes that informed Dogify’s design direction.</p></div>
+    <div class="dog-section-intro"><p class="dog-kicker">03 / RESEARCH SYNTHESIS <span class="dog-kicker-dot" aria-hidden="true"></span> AFFINITY MAP</p><h2>What does it take to trust someone with your dog?</h2><p>I interviewed five dog owners using open-ended questions to understand their routines, concerns and expectations when choosing a dog walker. Affinity mapping revealed four recurring themes that informed Dogify’s design direction.</p></div>
     <div class="dog-affinity">
       <div>
         <p class="dog-kicker">01</p>
@@ -335,15 +335,17 @@ html.studio-case .pdf-section,.pdf-section{scroll-margin-top:calc(var(--portfoli
     </div>
 
     <section class="dog-subsection" aria-label="User personas">
-      <div class="dog-section-intro"><p class="dog-kicker">03 / RESEARCH SYNTHESIS <span aria-hidden="true">◆</span> USER PERSONAS</p><h2>Different routines. A shared need for reliable care.</h2><p>Two personas reflect the different priorities identified during the interviews: confidence in choosing the right walker and convenience in arranging everyday care.</p></div>
+      <div class="dog-section-intro"><p class="dog-kicker">03 / RESEARCH SYNTHESIS <span class="dog-kicker-dot" aria-hidden="true"></span> USER PERSONAS</p><h2>Different routines. A shared need for reliable care.</h2><p>Two personas reflect the different priorities identified during the interviews: confidence in choosing the right walker and convenience in arranging everyday care.</p></div>
       <div class="dog-personas">
         <article class="dog-persona" aria-label="Daniel">
           <div class="dog-persona-intro">
             <img src="assets/projects/dogify/images/dogify-persona-daniel.png" width="300" height="388" alt="Daniel with their dog" loading="lazy" decoding="async">
-            <div>
+            <div class="dog-persona-story">
               <blockquote>“I don't mind paying for a service — I just need enough information to trust the person with my dog and an easy way to clarify everything before booking.”</blockquote>
-              <h3>Background</h3>
-              <p>Daniel lives in Sofia with his adopted dog, Bella. He works in IT and relies on friends and family for help with walks. He hesitates to use professional walking services because of limited information and concerns about trust.</p>
+              <div class="dog-persona-background">
+                <h3>Background</h3>
+                <p>Daniel lives in Sofia with his adopted dog, Bella. He works in IT and relies on friends and family for help with walks. He hesitates to use professional walking services because of limited information and concerns about trust.</p>
+              </div>
             </div>
           </div>
           <div class="dog-persona-details">
@@ -373,10 +375,12 @@ html.studio-case .pdf-section,.pdf-section{scroll-margin-top:calc(var(--portfoli
         <article class="dog-persona" aria-label="Emma">
           <div class="dog-persona-intro">
             <img src="assets/projects/dogify/images/dogify-persona-emma.png" width="300" height="388" alt="Emma with their dog" loading="lazy" decoding="async">
-            <div>
+            <div class="dog-persona-story">
               <blockquote>“I need a simple way to find a suitable dog walker and arrange a walk without spending too much time on the process.”</blockquote>
-              <h3>Background</h3>
-              <p>Emma lives in Berlin with her Labrador, Milo. Her demanding and unpredictable schedule makes organising walks challenging. She values convenient solutions that fit naturally into her everyday routine.</p>
+              <div class="dog-persona-background">
+                <h3>Background</h3>
+                <p>Emma lives in Berlin with her Labrador, Milo. Her demanding and unpredictable schedule makes organising walks challenging. She values convenient solutions that fit naturally into her everyday routine.</p>
+              </div>
             </div>
           </div>
           <div class="dog-persona-details">
@@ -407,13 +411,17 @@ html.studio-case .pdf-section,.pdf-section{scroll-margin-top:calc(var(--portfoli
     </section>
 
     <section class="dog-subsection dog-journey-section" aria-label="User journey">
-      <div class="dog-section-intro"><p class="dog-kicker">03 / RESEARCH SYNTHESIS <span aria-hidden="true">◆</span> USER JOURNEY</p><h2>From uncertainty to reassurance.</h2><p>A future-state journey illustrating how Dogify could address uncertainty, support informed decisions and build confidence throughout the booking experience.</p></div>
+      <div class="dog-section-intro"><p class="dog-kicker">03 / RESEARCH SYNTHESIS <span class="dog-kicker-dot" aria-hidden="true"></span> USER JOURNEY</p><h2>From uncertainty to reassurance.</h2><p>A future-state journey illustrating how Dogify could address uncertainty, support informed decisions and build confidence throughout the booking experience.</p></div>
       <p class="dog-journey-hint">Scroll sideways to see all six stages <span aria-hidden="true">→</span></p>
       <div class="dog-journey-scroll" tabindex="0" role="region" aria-label="Dogify user journey map">
         <div class="dog-journey-map">
           <div class="dog-journey-key" aria-hidden="true">
             <span>Actions</span><span>Thoughts</span><span>Experience</span><span>Friction</span><span>Design opportunities</span>
           </div>
+          <!-- Journey artwork: Twemoji worried face © Twitter, Inc. and contributors.
+               https://github.com/jdecked/twemoji (https://creativecommons.org/licenses/by/4.0/)
+               Remaining faces by Emoji One (v1), https://github.com/joypixels/emojione-legacy
+               https://creativecommons.org/licenses/by-sa/4.0/ -->
           <ol class="dog-journey">
             <li style="--experience:55%">
               <figure>
@@ -423,7 +431,7 @@ html.studio-case .pdf-section,.pdf-section{scroll-margin-top:calc(var(--portfoli
               <dl>
                   <div><dt>Actions</dt><dd>Realises his schedule leaves little time for every walk.</dd></div>
                   <div><dt>Thoughts</dt><dd>“Who can I trust with my dog?”</dd></div>
-                  <div><dt>Experience</dt><dd>Concerned</dd></div>
+                  <div><dt>Experience</dt><dd><img class="dog-journey-emotion" src="assets/projects/dogify/images/dogify-emotion-worried.png" width="20" height="20" alt="" loading="lazy" decoding="async">Concerned</dd></div>
                   <div><dt>Friction</dt><dd>Unsure where to start.</dd></div>
                   <div><dt>Design opportunities</dt><dd>Communicate trust and reliability from the first interaction.</dd></div>
               </dl>
@@ -436,7 +444,7 @@ html.studio-case .pdf-section,.pdf-section{scroll-margin-top:calc(var(--portfoli
               <dl>
                   <div><dt>Actions</dt><dd>Searches services, asks for recommendations and compares options.</dd></div>
                   <div><dt>Thoughts</dt><dd>“Which service is genuinely reliable?”</dd></div>
-                  <div><dt>Experience</dt><dd>Overwhelmed</dd></div>
+                  <div><dt>Experience</dt><dd><img class="dog-journey-emotion" src="assets/projects/dogify/images/dogify-emotion-unamused.png" width="20" height="20" alt="" loading="lazy" decoding="async">Overwhelmed</dd></div>
                   <div><dt>Friction</dt><dd>Trust signals are scattered.</dd></div>
                   <div><dt>Design opportunities</dt><dd>Make essential information easy to find and compare.</dd></div>
               </dl>
@@ -449,7 +457,7 @@ html.studio-case .pdf-section,.pdf-section{scroll-margin-top:calc(var(--portfoli
               <dl>
                   <div><dt>Actions</dt><dd>Finds Dogify, explores its value and installs the app.</dd></div>
                   <div><dt>Thoughts</dt><dd>“Is Dogify worth trying?”</dd></div>
-                  <div><dt>Experience</dt><dd>Cautious</dd></div>
+                  <div><dt>Experience</dt><dd><img class="dog-journey-emotion" src="assets/projects/dogify/images/dogify-emotion-confused.png" width="20" height="20" alt="" loading="lazy" decoding="async">Cautious</dd></div>
                   <div><dt>Friction</dt><dd>The app is unfamiliar; its value is unproven.</dd></div>
                   <div><dt>Design opportunities</dt><dd>Let users browse before creating a dog profile.</dd></div>
               </dl>
@@ -462,7 +470,7 @@ html.studio-case .pdf-section,.pdf-section{scroll-margin-top:calc(var(--portfoli
               <dl>
                   <div><dt>Actions</dt><dd>Browses nearby walkers, uses filters and opens profiles.</dd></div>
                   <div><dt>Thoughts</dt><dd>“Does this walker suit my dog’s needs?”</dd></div>
-                  <div><dt>Experience</dt><dd>Growing confidence</dd></div>
+                  <div><dt>Experience</dt><dd><img class="dog-journey-emotion" src="assets/projects/dogify/images/dogify-emotion-smirking.png" width="20" height="20" alt="" loading="lazy" decoding="async">Growing confidence</dd></div>
                   <div><dt>Friction</dt><dd>Ratings do not tell the whole story.</dd></div>
                   <div><dt>Design opportunities</dt><dd>Surface walker experience, ratings and reviews.</dd></div>
               </dl>
@@ -475,7 +483,7 @@ html.studio-case .pdf-section,.pdf-section{scroll-margin-top:calc(var(--portfoli
               <dl>
                   <div><dt>Actions</dt><dd>Uploads a dog photo; reviews and edits the AI profile.</dd></div>
                   <div><dt>Thoughts</dt><dd>“Is this information accurate?”</dd></div>
-                  <div><dt>Experience</dt><dd>More in control</dd></div>
+                  <div><dt>Experience</dt><dd><img class="dog-journey-emotion" src="assets/projects/dogify/images/dogify-emotion-slightly-smiling.png" width="20" height="20" alt="" loading="lazy" decoding="async">More in control</dd></div>
                   <div><dt>Friction</dt><dd>AI-generated details need review.</dd></div>
                   <div><dt>Design opportunities</dt><dd>Make AI suggestions transparent and easy to review and edit.</dd></div>
               </dl>
@@ -488,7 +496,7 @@ html.studio-case .pdf-section,.pdf-section{scroll-margin-top:calc(var(--portfoli
               <dl>
                   <div><dt>Actions</dt><dd>Selects a walker and confirms a one-hour booking.</dd></div>
                   <div><dt>Thoughts</dt><dd>“Have I checked everything before booking?”</dd></div>
-                  <div><dt>Experience</dt><dd>Reassured</dd></div>
+                  <div><dt>Experience</dt><dd><img class="dog-journey-emotion" src="assets/projects/dogify/images/dogify-emotion-smiling.png" width="20" height="20" alt="" loading="lazy" decoding="async">Reassured</dd></div>
                   <div><dt>Friction</dt><dd>Unclear booking details may cause hesitation.</dd></div>
                   <div><dt>Design opportunities</dt><dd>Make pricing, duration and booking details clear before confirmation.</dd></div>
               </dl>
@@ -500,7 +508,7 @@ html.studio-case .pdf-section,.pdf-section{scroll-margin-top:calc(var(--portfoli
   </section>
 
   <section class="dog-container dog-section dog-section-divider" id="dog-definition">
-    <div class="dog-section-intro"><p class="dog-kicker">04 / PRODUCT DEFINITION <span aria-hidden="true">◆</span> LEAN UX</p><h2>Turning trust into a product direction.</h2><p>The Lean UX Canvas connects research insights with product goals, potential solutions and testable hypotheses, establishing what Dogify should deliver and what still needs to be validated.</p></div>
+    <div class="dog-section-intro"><p class="dog-kicker">04 / PRODUCT DEFINITION <span class="dog-kicker-dot" aria-hidden="true"></span> LEAN UX</p><h2>Turning trust into a product direction.</h2><p>The Lean UX Canvas connects research insights with product goals, potential solutions and testable hypotheses, establishing what Dogify should deliver and what still needs to be validated.</p></div>
     <div class="dog-canvas">
       <div>
         <h3>Business Problem</h3>
@@ -538,7 +546,7 @@ html.studio-case .pdf-section,.pdf-section{scroll-margin-top:calc(var(--portfoli
   </section>
 
   <section class="dog-container dog-section" id="dog-ideation">
-    <div class="dog-section-intro"><p class="dog-kicker">05 / IDEATION <span aria-hidden="true">◆</span> HMW</p><h2>More than a walker. The right companion.</h2></div>
+    <div class="dog-section-intro"><p class="dog-kicker">05 / IDEATION <span class="dog-kicker-dot" aria-hidden="true"></span> HMW</p><h2>More than a walker. The right companion.</h2></div>
     <div class="dog-ideation">
       <div>
         <p class="dog-kicker">01</p>
@@ -642,7 +650,10 @@ html.studio-case .pdf-section,.pdf-section{scroll-margin-top:calc(var(--portfoli
           <p>Recommended walkers, an interactive map and nearby profiles give owners a clear starting point without overwhelming them with choices.</p>
         </div>
         <figure class="dog-ui-phone dog-circle-orange">
-          <img src="assets/projects/dogify/images/dogify-walkers.png" width="501" height="1217" alt="Dogify discovery screen with recommended and nearby walkers" loading="lazy" decoding="async">
+          <div class="dog-ui-device">
+            <img class="dog-ui-frame" src="assets/projects/dogify/images/dogify-walkers.png" width="501" height="1217" alt="Dogify discovery screen with recommended and nearby walkers" loading="lazy" decoding="async">
+            <img class="dog-ui-screen" src="assets/projects/dogify/images/dogify-walkers-screen.png" width="804" height="1748" alt="" loading="lazy" decoding="async">
+          </div>
         </figure>
       </div>
     </div>
@@ -653,7 +664,10 @@ html.studio-case .pdf-section,.pdf-section{scroll-margin-top:calc(var(--portfoli
           <p>Filters help owners narrow their search around what matters most, making suitable walkers easier to find without starting over.</p>
         </div>
         <figure class="dog-ui-phone dog-circle-green">
-          <img src="assets/projects/dogify/images/dogify-search-filters.png" width="501" height="1044" alt="Dogify filters for location, service date and price" loading="lazy" decoding="async">
+          <div class="dog-ui-device">
+            <img class="dog-ui-frame" src="assets/projects/dogify/images/dogify-search-filters.png" width="501" height="1044" alt="Dogify filters for location, service date and price" loading="lazy" decoding="async">
+            <img class="dog-ui-screen" src="assets/projects/dogify/images/dogify-search-filters-screen.png" width="804" height="1748" alt="" loading="lazy" decoding="async">
+          </div>
         </figure>
       </div>
     <div class="dog-container dog-ui-note">
@@ -681,7 +695,10 @@ html.studio-case .pdf-section,.pdf-section{scroll-margin-top:calc(var(--portfoli
           <p class="dog-ui-pill">AI ASSISTS. THE OWNER DECIDES.</p>
         </div>
         <figure class="dog-ui-phone dog-circle-orange">
-          <img src="assets/projects/dogify/images/dogify-photo-upload.png" width="501" height="1044" alt="Dogify dog photo upload screen" loading="lazy" decoding="async">
+          <div class="dog-ui-device">
+            <img class="dog-ui-frame" src="assets/projects/dogify/images/dogify-photo-upload.png" width="501" height="1044" alt="Dogify dog photo upload screen" loading="lazy" decoding="async">
+            <img class="dog-ui-screen" src="assets/projects/dogify/images/dogify-photo-upload-screen.png" width="804" height="1748" alt="" loading="lazy" decoding="async">
+          </div>
         </figure>
       </div>
     </div>
@@ -703,7 +720,10 @@ html.studio-case .pdf-section,.pdf-section{scroll-margin-top:calc(var(--portfoli
           <p>Availability, duration and pricing are brought together in one clear booking flow, reducing uncertainty before confirmation.</p>
         </div>
         <figure class="dog-ui-phone dog-circle-orange">
-          <img src="assets/projects/dogify/images/dogify-schedule.png" width="501" height="1044" alt="Dogify scheduling screen with date, duration and price" loading="lazy" decoding="async">
+          <div class="dog-ui-device">
+            <img class="dog-ui-frame" src="assets/projects/dogify/images/dogify-schedule.png" width="501" height="1044" alt="Dogify scheduling screen with date, duration and price" loading="lazy" decoding="async">
+            <img class="dog-ui-screen" src="assets/projects/dogify/images/dogify-schedule-screen.png" width="804" height="1748" alt="" loading="lazy" decoding="async">
+          </div>
         </figure>
       </div>
     </div>
@@ -740,8 +760,10 @@ html.studio-case .pdf-section,.pdf-section{scroll-margin-top:calc(var(--portfoli
 <section class="ux-hero" aria-labelledby="ux-case-title">
 <div class="ux-hero-content">
 
+<div class="ux-hero-copy">
 <h1 id="ux-case-title">Making performance data<br> <em>make sense.</em></h1>
 <div class="ux-hero-description"><p class="">UX Report is an analytics dashboard designed to communicate digital performance. This redesign explores how clearer information hierarchy, more readable data visualisations and intuitive navigation can support faster, more confident decision-making.</p><dl class="ux-meta"><div><dt>my Role</dt><dd>UX/UI Designer</dd></div><div><dt>Product type</dt><dd>Product Experience Audit</dd></div><div><dt>design scope</dt><dd>Dashboard Evaluation, Usability Analysis &amp; UI Redesign</dd></div></dl></div>
+</div>
 <div class="ux-hero-visual"><div class="ux-hero-art" role="img" aria-label="UXReport redesigned dashboard shown on a perspective laptop with green studio lighting"><div class="ux-hero-stage"><img class="ux-hero-stage-base" src="assets/projects/uxreport/details/hero.jpg" alt="" width="1672" height="941" decoding="async" fetchpriority="high"><img class="ux-hero-screen" src="assets/projects/uxreport/details/dashboard-hd.png" alt="" width="2048" height="1456" decoding="async" fetchpriority="high"></div></div></div></div></section>
 <nav class="case-section-nav ux-section-nav" aria-label="UXReport case study sections">
   <ul>

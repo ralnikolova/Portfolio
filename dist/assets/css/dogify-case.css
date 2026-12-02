@@ -191,8 +191,12 @@
   text-transform: uppercase;
 }
 
-.dog-kicker span {
-  font-size: .6em;
+.dog-kicker-dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
   vertical-align: middle;
   margin-inline: 4px;
 }
@@ -633,17 +637,17 @@
   position: absolute;
   top: calc(var(--experience) - 6px);
   inset-inline: 0;
+  padding-block-start: 16px;
   z-index: 1;
 }
 
-.dog-journey dl > div:nth-child(3) dd::before {
-  content: "";
-  display: block;
-  width: 12px;
-  height: 12px;
-  border-radius: 50%;
-  background: var(--dog-orange);
-  margin: 0 auto 4px;
+#case-dog .dog-journey-emotion {
+  position: absolute;
+  inset-block-start: -4px;
+  inset-inline-start: 50%;
+  width: 20px;
+  height: 20px;
+  translate: -50% 0;
 }
 
 @container dog-journey (width < 58rem) {
@@ -901,8 +905,36 @@
 .dog-circle-orange { --dog-circle: var(--dog-orange); }
 .dog-circle-green { --dog-circle: var(--dog-green); }
 
-.dog-ui-phone img {
+.dog-ui-phone > :is(img, .dog-ui-device) {
   width: min(58%, 248px);
+}
+
+.dog-ui-device {
+  position: relative;
+}
+
+.dog-ui-frame {
+  width: 100%;
+}
+
+#case-dog .dog-ui-screen {
+  display: none;
+}
+
+@media (width <= 1100px), (width <= 1376px) and (any-pointer: coarse) {
+  .dog-ui-device {
+    container-type: inline-size;
+  }
+
+  #case-dog .dog-ui-screen {
+    /* Fit the original screen inside the frame and keep the original camera cutout. */
+    display: block;
+    position: absolute;
+    inset-block-start: 4.79cqi;
+    inset-inline-start: 4.39%;
+    width: 91.22%;
+    clip-path: inset(6.5% 0 0);
+  }
 }
 
 #case-dog .dog-ui-note {
@@ -1026,7 +1058,7 @@
     gap: 32px;
   }
 
-  .dog-ui-phone img {
+  .dog-ui-phone > :is(img, .dog-ui-device) {
     width: min(64%, 224px);
   }
 }
@@ -1035,15 +1067,6 @@
        (min-width: 651px) and (max-width: 1376px) and (any-pointer: coarse) {
   #case-dog .dog-container {
     width: calc(100% - var(--dog-gutter) * 2);
-  }
-
-  #case-dog .dog-kicker span {
-    display: inline-block;
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: currentColor;
-    font-size: 0;
   }
 
   .dog-overview-cards {
@@ -1408,16 +1431,49 @@
 
   .dog-persona {
     border-radius: 24px;
+    font-size: 16px;
   }
 
   .dog-persona-intro {
-    grid-template-columns: minmax(0, 88px) minmax(0, 1fr);
+    grid-template-columns: clamp(72px, 26vw, 128px) minmax(0, 1fr);
+    grid-template-areas:
+      "portrait quote"
+      "background background";
     gap: 16px;
   }
 
+  .dog-persona-intro img {
+    grid-area: portrait;
+    align-self: center;
+  }
+
+  .dog-persona-story {
+    display: contents;
+  }
+
+  .dog-persona-intro blockquote {
+    grid-area: quote;
+    align-self: center;
+    margin-bottom: 0 !important;
+  }
+
+  .dog-persona-background {
+    grid-area: background;
+  }
+
   .dog-persona-details {
+    margin-top: 16px;
     grid-template-columns: minmax(0, 1fr);
     gap: 16px;
+  }
+
+  .dog-persona-details > div {
+    padding-block-start: 16px;
+    border-block-start: 1px solid #ffffff50;
+  }
+
+  .dog-persona-details ul {
+    padding-inline-start: 16px;
   }
 
   .dog-persona-details li + li {
@@ -1500,7 +1556,7 @@
     width: min(100%, 352px);
   }
 
-  .dog-ui-phone img {
+  .dog-ui-phone > :is(img, .dog-ui-device) {
     width: min(56%, 192px);
   }
 
