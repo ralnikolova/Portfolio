@@ -70,7 +70,8 @@
 }
 
 .flor-laptop {
-  --screen-inset-inline: 10.1%;
+  --screen-inset-ratio: .101;
+  --screen-inset-inline: calc(100% * var(--screen-inset-ratio));
   overflow-anchor: none;
 }
 
@@ -794,8 +795,6 @@
   #case-flor .flor-message .flor-message-cta { min-height: 2.5rem; border-radius: .35rem; }
   #case-flor .flor-message-cta svg { width: 1rem; }
 
-  #case-flor :is(#flor-y6100, #flor-y7940) { grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); }
-  #case-flor #flor-y7000 { grid-template-columns: minmax(0, 1fr) minmax(0, 1.55fr); }
   #case-flor :is(#flor-y6100, #flor-y7940) .flor-preview-heading { grid-area: 1 / 1; }
   #case-flor #flor-y7000 .flor-preview-heading { grid-area: 1 / 2; }
   #case-flor :is(#flor-y6100, #flor-y7940) .flor-preview-copy { grid-area: 2 / 2; }
@@ -803,6 +802,17 @@
   #case-flor :is(#flor-y6100, #flor-y7940) .flor-laptop { grid-area: 2 / 1; }
   #case-flor #flor-y7000 .flor-laptop { grid-area: 2 / 2; }
   #case-flor :is(#flor-y6100, #flor-y7000, #flor-y7940) .flor-flow-cards { grid-column: 1 / -1; }
+  #case-flor .flor-preview-heading {
+    --preview-category-size: clamp(.875rem, 1.6vw, 1rem);
+    gap: 8px;
+  }
+  #case-flor .flor-preview-heading > p.flor-text {
+    font-size: var(--preview-category-size);
+  }
+  #case-flor .flor-preview-heading > h3.flor-text {
+    font-size: calc(3 * var(--preview-category-size));
+    line-height: 1.12;
+  }
   #case-flor .flor-preview-copy { align-self: center; }
 
   #case-flor .flor-laptop { display: grid; gap: .4rem; }
@@ -831,6 +841,76 @@
 }
 
 @media (640px < width <= 1100px), (640px < width <= 1366px) and (hover: none) and (pointer: coarse) {
+  #case-flor :is(#flor-y6100, #flor-y7940) { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
+  #case-flor #flor-y7000 { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); }
+
+  #case-flor .flor-laptop {
+    /* Extend the chassis to the left so the inset screen starts at the grid edge. */
+    margin-inline-start: calc(-1 * var(--screen-inset-inline) / (1 - var(--screen-inset-ratio)));
+  }
+
+  #case-flor #flor-y8750 { grid-template-columns: minmax(0, 1fr); }
+  #case-flor .flor-gift-description { max-width: 64ch; gap: 8px; }
+  #case-flor .flor-gift-description > p:last-child { font-size: 1rem; }
+
+  #case-flor .flor-gifting {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr);
+    grid-template-areas: "intro steps" "intro image";
+    gap: 24px;
+    padding: 24px;
+    aspect-ratio: auto;
+    font-size: .9375rem;
+    line-height: 1.45;
+  }
+
+  #case-flor :is(.flor-gifting-intro, .flor-gifting-steps, .flor-gifting > .flor-gifting-original) {
+    position: static;
+    width: 100%;
+    height: auto;
+  }
+
+  #case-flor .flor-gifting-intro { grid-area: intro; }
+  #case-flor .flor-gifting h3,
+  #case-flor .flor-gifting-intro em { font-size: 1.5rem; }
+  #case-flor .flor-gifting-intro > p { margin-top: 16px; }
+  #case-flor .flor-gifting-cta {
+    width: fit-content;
+    max-width: 100%;
+    margin-top: 16px;
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-size: .875rem;
+  }
+
+  #case-flor .flor-gifting-steps {
+    grid-area: steps;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: auto auto 1fr;
+    gap: 8px 16px;
+  }
+
+  #case-flor .flor-gifting-steps li {
+    display: grid;
+    grid-row: span 3;
+    grid-template-rows: subgrid;
+    justify-items: center;
+  }
+
+  #case-flor .flor-gifting-number { width: 24px; margin-bottom: 0; }
+  #case-flor .flor-gifting-steps h4 { margin-bottom: 0; font-size: 1.0625rem; }
+  #case-flor .flor-gifting > .flor-gifting-original { grid-area: image; }
+
+  @media (width <= 768px) {
+    #case-flor .flor-gifting {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-areas: "intro" "steps" "image";
+    }
+
+    #case-flor .flor-gifting-intro br { display: none; }
+    #case-flor .flor-gifting-intro em { display: inline; }
+  }
+
   #case-flor .flor-pattern-buttons {
     display: grid;
     grid-area: 4 / 1 / 5 / -1;
@@ -980,35 +1060,9 @@
   }
 
   @media (width <= 960px) {
-    #case-flor .flor-values {
-      grid-template-columns: minmax(0, 1fr);
-      grid-template-rows: none;
-      grid-auto-rows: 1fr;
-    }
-
-    #case-flor .flor-value {
-      grid-row: auto;
-      grid-template-columns: 61px minmax(0, 1fr);
-      grid-template-rows: auto auto;
-      align-content: center;
-      gap: 8px 24px;
-      min-height: 0;
-      padding: 24px;
-    }
-
-    #case-flor .flor-value svg {
-      grid-row: span 2;
-      align-self: center;
-    }
-
-    #case-flor .flor-value h4 {
-      font-size: 1rem;
-      text-align: left;
-    }
-
     #case-flor .flor-value p {
-      font-size: .875rem;
-      text-wrap: wrap;
+      font-size: .78125rem;
+      line-height: 1.5;
     }
 
     #case-flor :is(.flor-pattern-cards, .flor-pattern-form) {
@@ -1078,7 +1132,6 @@
     --flor-section-gutter: var(--phone-gutter);
     --flor-section-half-gap: 48px;
   }
-  #case-flor .case-end-nav { padding-inline: var(--phone-gutter); }
   #case-flor .flor-text { font-size: max(1rem, var(--text-size)); }
   #case-flor .flor-hero-meta .flor-flow-card > :last-child { font-size: 1rem; }
 
@@ -1131,6 +1184,8 @@
   #case-flor :is(.flor-hero-copy, .flor-preview-heading, .flor-preview-copy, .flor-laptop) {
     grid-area: auto !important;
   }
+
+  #case-flor .flor-preview-heading { --preview-category-size: .75rem; }
 
   #case-flor :is(.flor-flow-cards, .flor-type-panel) { grid-template-columns: minmax(0, 1fr); }
   #case-flor .flor-type-copy .flor-text-display {
