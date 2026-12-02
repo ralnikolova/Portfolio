@@ -1,0 +1,235 @@
+@font-face{font-family:"Playfair Display";src:url("fonts/playfair-regular.ttf") format("truetype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"Playfair Display";src:url("fonts/playfair-italic.ttf") format("truetype");font-style:italic;font-weight:500;font-display:swap}
+@font-face{font-family:"DM Mono";src:url("fonts/dm-mono-regular.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"DM Mono";src:url("fonts/dm-mono-medium.woff2") format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:Satoshi;src:url("fonts/satoshi-black.woff2") format("woff2");font-weight:900;font-display:swap}
+#case-ux.ux-case-native{--ux-paper:#f3f0e8;--ux-ink:#171916;--ux-body:#54574f;--ux-muted:#66685e;--ux-line:#d8d5ca;--ux-section-rule:#8e8e8e;--ux-section-gap:150px;--ux-title-copy-gap:24px;--ux-kicker-gap:16px;--ux-inset:clamp(20px,8.33333vw,120px);--ux-green:#9dfd08;background:var(--ux-paper);color:var(--ux-ink);font:400 18px/1.65 Satoshi,Arial,sans-serif}
+.ux-case-native *, .ux-case-native *::before,.ux-case-native *::after{box-sizing:border-box}
+.ux-case-native h1,.ux-case-native h2,.ux-case-native h3,.ux-case-native p,.ux-case-native figure,.ux-case-native blockquote,.ux-case-native dl,.ux-case-native dd{margin:0}
+.ux-case-native p{color:var(--ux-body)}
+.ux-case-native h1,.ux-case-native h2{font-weight:500;letter-spacing:-.035em;line-height:1.04}
+.ux-case-native h2{font-size:clamp(35px,4.30556vw,62px)}
+.ux-case-native h1 em,.ux-case-native h2 em{font-family:"Playfair Display",Georgia,serif;font-weight:500;font-style:italic;letter-spacing:-.025em;line-height:1.12}
+.ux-case-native h3{line-height:1.2;font-weight:700;letter-spacing:-.02em}
+.ux-case-native .ux-kicker{font:500 14px/1.5 "DM Mono",monospace;text-transform:uppercase;letter-spacing:.0825em;color:var(--ux-muted)}
+.ux-case-native .ux-wrap{max-width:1440px;margin:0 auto;padding-inline:var(--ux-inset)}
+.ux-case-native .ux-hero{position:relative;background:#060d10 url("ux-case/hero.jpg") center center/cover no-repeat;min-height: min(810px,56.1875vw);color:#fff}
+.ux-case-native .ux-hero-content{max-width:1440px;margin:auto;padding:clamp(50px,6.6vw,95px) var(--ux-inset) clamp(36px,5vw,72px);position:relative}
+.ux-case-native .ux-hero .ux-kicker{color:#c1c7c2;font-size:clamp(9px,.8vw,12px);margin-bottom:clamp(22px,3.8vw,55px)}
+.ux-case-native .ux-hero h1{font-size:clamp(48px,6.1111vw,88px);letter-spacing:-.028em;line-height:1.02;max-width:100%;margin-bottom:clamp(20px,2.4vw,36px)}
+.ux-case-native .ux-hero h1 em{color:var(--ux-green)}
+.ux-case-native .ux-hero-description{max-width:475px;width:40%;font-size:clamp(14px,1.25vw,18px)}
+.ux-case-native .ux-hero-description p{color:#e0e4e0;line-height:1.65}
+.ux-case-native .ux-meta{margin-top:clamp(20px,2vw,29px);display:grid;grid-template-columns: .87fr 1.18fr 1.4fr;gap:14px;color:#e3e7e2;line-height:1.4}
+.ux-case-native .ux-meta dt{font:500 clamp(9px,.82vw,12px)/1.4 "DM Mono",monospace;text-transform:uppercase;letter-spacing:.055em;margin-bottom:5px;color:#b9c1bc}
+.ux-case-native .ux-meta dd{font-size:clamp(11px,1.02vw,15px)}
+.ux-case-native .ux-hero-mobile{display:none}
+.ux-case-native .ux-section{padding:0;margin-block-start:var(--ux-section-gap)}
+.ux-case-native .ux-overview{margin-block-start:clamp(56px,6.58vw,95px)}
+/* The five standalone Figma rules are centered in the category gap.
+   Journey -> Design Direction and Design Direction -> Prioritisation have no extra rule. */
+.ux-case-native :is(.ux-evolution,.ux-audit,.ux-journey,.ux-final,.ux-reflection)>.ux-wrap:first-child{position:relative}
+.ux-case-native :is(.ux-evolution,.ux-audit,.ux-journey,.ux-final,.ux-reflection)>.ux-wrap:first-child::before{content:"";position:absolute;top:calc(var(--ux-section-gap) / -2);left:var(--ux-inset);right:var(--ux-inset);height:1px;background:var(--ux-section-rule);pointer-events:none}
+.ux-case-native .ux-intro{display:grid;grid-template-columns:22% minmax(0,1fr);align-items:start;gap:0}
+.ux-case-native .ux-intro .ux-kicker{padding-top:5px}
+.ux-case-native .ux-intro h2{margin-bottom:var(--ux-title-copy-gap)}
+.ux-case-native .ux-intro .ux-lead{max-width:660px}
+.ux-case-native .ux-intro-wide{display:block}
+.ux-case-native .ux-intro-wide .ux-kicker{padding-top:0;margin-bottom:var(--ux-kicker-gap)}
+.ux-case-native .ux-intro-wide .ux-lead{max-width:930px}
+.ux-case-native .ux-overview-quote{border-block:1px solid var(--ux-line);margin-top:clamp(34px,6vw,86px);padding:36px 40px;display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(44px,9vw,140px);align-items:center}
+.ux-case-native .ux-overview-quote blockquote{font:400 clamp(27px,2.78vw,40px)/1.2 "Playfair Display",Georgia,serif;letter-spacing:-.025em}
+.ux-case-native .ux-scope{display:flex;gap:9px;flex-wrap:wrap;margin:28px 0;padding:0;list-style:none}
+.ux-case-native .ux-scope li{border:1px solid #b9b9ae;padding:6px 12px;border-radius:20px;font:400 11px/1.2 "DM Mono",monospace;text-transform:uppercase;color:#474b43}
+.ux-case-native .ux-challenge{display:grid;grid-template-columns:22% 1fr 14px;gap:10px;padding:clamp(28px,4.2vw,60px) 40px;background:#1c262a;color:#f3f0e8;align-items:start}
+.ux-case-native .ux-challenge span{font:500 11px/1.5 "DM Mono",monospace;color:#c8f542;text-transform:uppercase;letter-spacing:.075em}
+.ux-case-native .ux-challenge p{font:400 clamp(26px,2.36vw,34px)/1.28 "Playfair Display",Georgia,serif;color:#f3f0e8;max-width:770px}
+.ux-case-native .ux-challenge i{width:11px;height:11px;display:block;background:#c8f542;border-radius:50%;margin:3px 0 0 auto}
+.ux-case-native .ux-comparison{margin:48px auto 0;max-width:1440px;display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:0 clamp(20px,3.4vw,49px)}
+.ux-case-native .ux-comparison figcaption{font:500 11px/1.5 "DM Mono",monospace;letter-spacing:.10em;color:var(--ux-muted);text-transform:uppercase;margin:0 0 10px 10.14%}
+.ux-case-native .ux-visual{display:block;border:0;padding:0;margin:0;background:transparent;width:100%;text-align:left;overflow:visible;cursor:zoom-in}
+.ux-case-native .ux-visual img{display:block;width:100%;height:auto;max-width:100%;object-fit:contain}
+.ux-case-native .ux-comparison img{aspect-ratio:1854/1123;object-fit:contain;object-position:center bottom}
+.ux-case-native .ux-audit-method{display:grid;grid-template-columns:22% 1fr;gap:0;margin:30px 0 65px}
+.ux-case-native .ux-audit-method>.ux-kicker{font-size:12px}
+.ux-case-native .ux-audit-method>div{max-width:690px}
+.ux-case-native .ux-lenses{margin:20px 0;display:grid;grid-template-columns:1fr 1fr;gap:36px}
+.ux-case-native .ux-lenses h3{font-size:18px;font-weight:500;margin-bottom:5px}
+.ux-case-native .ux-lenses p,.ux-case-native .ux-audit-method>div>p{font-size:16px;line-height:1.6}
+.ux-case-native .ux-audit-list{border-top:1px solid var(--ux-line)}
+.ux-case-native .ux-finding:last-child{border-bottom:0}
+.ux-case-native .ux-finding{display:grid;grid-template-columns:12% minmax(0,1fr) minmax(0,1.05fr);gap:22px;border-bottom:1px solid var(--ux-line);padding:30px 0;align-items:start}
+.ux-case-native .ux-number{font:500 12px/1.6 "DM Mono",monospace;color:var(--ux-muted);letter-spacing:.1em}
+.ux-case-native .ux-finding h3{font-size:clamp(19px,1.8vw,26px);font-weight:500;margin:13px 0 9px;letter-spacing:-.025em}
+.ux-case-native .ux-finding p{font-size:16px;line-height:1.56}
+.ux-case-native .ux-badges{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.ux-case-native .ux-badge{font:500 9px/1.3 "DM Mono",monospace;text-transform:uppercase;letter-spacing:.025em;display:inline-flex;align-items:center;border-radius:20px;padding:4px 9px;white-space:normal}
+.ux-case-native .ux-badge-0{background:#e2e0d5;color:#53564d}
+.ux-case-native .ux-badge-1{background:#181b18;color:#fff}
+.ux-case-native .ux-badge-2{background:#c8f542;color:#24271c}
+.ux-case-native .ux-audit-picture{background:#e5e0d6;padding:10px}
+.ux-case-native .ux-audit-picture img{aspect-ratio:2.08;object-fit:contain;background:#111}
+.ux-case-native .ux-journey-table{border-collapse:collapse;width:100%;margin-top:48px;table-layout:fixed}
+.ux-case-native .ux-journey-table th,.ux-case-native .ux-journey-table td{text-align:left;vertical-align:top;padding:22px 18px 22px 0;border-bottom:1px solid var(--ux-line)}
+.ux-case-native .ux-journey-table th{border-top:1px solid var(--ux-line);font:500 12px/1.45 "DM Mono",monospace;text-transform:uppercase;letter-spacing:.035em;color:#565656;padding-block:15px}
+.ux-case-native .ux-journey-table th:nth-child(1){width:18%}.ux-case-native .ux-journey-table th:nth-child(2){width:25%}.ux-case-native .ux-journey-table th:nth-child(3){width:28%}
+.ux-case-native .ux-journey-table td{font-size:16px;line-height:1.55;color:var(--ux-body)}
+.ux-case-native .ux-journey-table td:first-child{color:#526a13;font:500 12px/1.5 "DM Mono",monospace;text-transform:uppercase;letter-spacing:.04em}
+.ux-case-native .ux-journey-table td:nth-child(2){color:var(--ux-ink);font-weight:700}
+.ux-case-native .ux-goals{display:grid;grid-template-columns:1fr 1fr;margin-top:32px;border-top:1px solid var(--ux-line)}
+.ux-case-native .ux-goals>div{padding:30px 28px 32px 0;border-bottom:1px solid var(--ux-line)}
+.ux-case-native .ux-goals>div:nth-child(even){padding-left:34px;border-left:1px solid var(--ux-line)}
+.ux-case-native .ux-goals h3{font:400 clamp(20px,1.67vw,24px)/1.35 "Playfair Display",Georgia,serif;letter-spacing:-.015em;margin-bottom:10px}
+.ux-case-native .ux-goals p{font-size:16px;line-height:1.55}
+.ux-case-native .ux-priorities{background:#0b0b0b;color:#fbfaf6;margin-block-start:var(--ux-section-gap);padding:22px 0 0}
+.ux-case-native .ux-priorities .ux-kicker,.ux-case-native .ux-priorities .ux-number{color:#c8f542}
+.ux-case-native .ux-priorities p{color:#b9beb4}
+.ux-case-native .ux-priorities .ux-lead{max-width:740px}
+.ux-case-native .ux-priority-list{margin-top:24px}
+.ux-case-native .ux-priority-list>div{display:grid;grid-template-columns:8% 43% 1fr;gap:18px;padding:24px 0;align-items:start;border-bottom:1px solid #ffffff36}
+.ux-case-native .ux-priority-list h3{font-weight:500;font-size:20px}
+.ux-case-native .ux-priority-list p{font-size:16px;line-height:1.5}
+.ux-case-native .ux-final-grid{margin-top:64px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.22fr);gap:clamp(24px,6vw,86px)}
+.ux-case-native .ux-final-grid h3{font-size:clamp(26px,2.5vw,36px);margin:8px 0 16px}
+.ux-case-native .ux-final-grid p:not(.ux-kicker){font-size:18px;line-height:1.55;color:var(--ux-ink);margin-bottom:24px}
+.ux-case-native .ux-final-grid .ux-kicker{font-size:12px}
+.ux-case-native .ux-final-navigation .ux-visual{max-width:180px}
+.ux-case-native .ux-final-navigation .ux-visual img{border-radius:4px}
+.ux-case-native .ux-metrics{display:grid;grid-template-columns:1fr 1.18fr;gap:12px;align-items:stretch}
+.ux-case-native .ux-metrics .ux-visual img{height:100%;object-fit:contain;object-position:left top}
+.ux-case-native .ux-final-content>div+div{margin-top:50px}
+.ux-case-native .ux-reflection .ux-intro h2{font-size:clamp(30px,3.2vw,46px);margin-bottom:21px}
+.ux-case-native .ux-reflection{margin-block-end:calc(var(--ux-section-gap) / 2)}
+.ux-case-native .ux-footer{background:#e6ded2;color:#363636;padding:clamp(54px,7vw,100px) 0 60px}
+.ux-case-native .ux-footer-name{font:900 clamp(57px,11.805vw,170px)/.87 Satoshi,Arial,sans-serif;letter-spacing:-.055em;color:#363636;margin-bottom:38px}
+.ux-case-native .ux-footer-links{border-block:1px solid #8e8a82;display:grid;grid-template-columns:1fr 1fr 1fr;gap:25px;padding:30px 0 32px;font-size:16px;line-height:1.65}
+.ux-case-native .ux-footer-links h3{font-size:18px;margin-bottom:8px;letter-spacing:0}
+.ux-case-native .ux-footer-links p{color:#363636}
+.ux-case-native .ux-footer-links a{display:block;width:max-content;max-width:100%;padding-block:3px}
+.ux-case-native .ux-footer-links a:hover,.ux-case-native .ux-footer-bottom button:hover{text-decoration:underline;text-underline-offset:4px}
+.ux-case-native .ux-footer-bottom{display:flex;justify-content:space-between;align-items:center;margin-top:20px;font-size:12px}
+.ux-case-native .ux-footer-bottom button{padding:14px 0}
+@media(min-width:1441px){.ux-case-native .ux-hero{min-height:810px;background-size:cover}.ux-case-native .ux-hero-content{padding-top:95px}}
+@media(max-width:1023px){
+ .ux-case-native .ux-hero{background:#060d10;min-height:0}
+ .ux-case-native .ux-hero-content{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:32px;align-items:center;padding-top:48px;padding-bottom:48px}
+ .ux-case-native .ux-hero-content>.ux-kicker,.ux-case-native .ux-hero-content>h1{grid-column:1/-1}
+ .ux-case-native .ux-hero-description{width:100%;font-size:16px;max-width:none;grid-column:1;grid-row:3}
+ .ux-case-native .ux-hero-mobile{display:block;grid-column:2;grid-row:3}
+ .ux-case-native .ux-hero-mobile img{width:100%;height:auto;display:block}
+ .ux-case-native .ux-meta{grid-template-columns:1fr 1fr;gap:12px}.ux-case-native .ux-meta>div:last-child{grid-column:1/-1}
+ .ux-case-native .ux-meta dd{font-size:14px}.ux-case-native .ux-meta dt{font-size:11px}
+ .ux-case-native .ux-intro,.ux-case-native .ux-audit-method{grid-template-columns:1fr;gap:16px}
+ .ux-case-native .ux-overview-quote{padding:26px 0;gap:30px}
+ .ux-case-native .ux-finding{grid-template-columns:38px minmax(0,1fr) minmax(0,1fr);gap:16px}
+ .ux-case-native .ux-final-grid{grid-template-columns:minmax(0,1fr) minmax(0,1.9fr);gap:32px}
+ .ux-case-native .ux-challenge{padding:30px;grid-template-columns:1fr 12px;gap:20px}
+ .ux-case-native .ux-challenge span{grid-column:1;grid-row:1}.ux-case-native .ux-challenge p{grid-column:1;grid-row:2}.ux-case-native .ux-challenge i{grid-column:2;grid-row:1}
+}
+@media(max-width:700px){
+ #case-ux.ux-case-native{--ux-inset:clamp(20px,5.5vw,36px);font-size:16px;line-height:1.65}
+
+ .ux-case-native .ux-hero-content{display:flex;flex-direction:column;align-items:stretch;gap:0;padding-top:39px;padding-bottom:39px}
+ .ux-case-native .ux-hero .ux-kicker{font-size:10px;margin-bottom:22px}
+ .ux-case-native .ux-hero h1{font-size:clamp(40px,10.7vw,65px);margin-bottom:20px}
+ .ux-case-native .ux-hero-mobile{margin:0 calc(-1 * var(--ux-inset)) 22px;display:block}
+ .ux-case-native .ux-hero-mobile img{max-height:430px;object-fit:contain}
+ .ux-case-native .ux-meta{grid-template-columns:1fr 1fr;margin-top:22px}
+ .ux-case-native .ux-intro h2{margin-bottom:var(--ux-title-copy-gap);font-size:clamp(35px,8.8vw,50px)}
+ .ux-case-native .ux-kicker{font-size:12px}
+ .ux-case-native .ux-overview-quote{grid-template-columns:1fr;gap:20px;margin-top:34px}
+ .ux-case-native .ux-scope{margin:20px 0}
+ .ux-case-native .ux-challenge{padding:24px;gap:15px}.ux-case-native .ux-challenge p{font-size:26px}
+ .ux-case-native .ux-comparison{grid-template-columns:1fr;gap:32px;padding-inline:var(--ux-inset);margin-top:32px}
+ .ux-case-native .ux-comparison figcaption{margin-left:10.14%}
+ .ux-case-native .ux-audit-method{margin:35px 0}
+ .ux-case-native .ux-lenses{grid-template-columns:1fr;gap:20px}
+ .ux-case-native .ux-finding{grid-template-columns:30px minmax(0,1fr);column-gap:12px;row-gap:20px;padding:24px 0}
+ .ux-case-native .ux-audit-picture{grid-column:1/-1;padding:7px}
+ .ux-case-native .ux-finding h3{font-size:24px}
+ .ux-case-native .ux-finding p{font-size:16px}
+ .ux-case-native .ux-journey-table{display:block;margin-top:32px}
+ .ux-case-native .ux-journey-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+ .ux-case-native .ux-journey-table tbody{display:block;border-top:1px solid var(--ux-line)}
+ .ux-case-native .ux-journey-table tr{display:grid;gap:14px;padding:22px 0;border-bottom:1px solid var(--ux-line)}
+ .ux-case-native .ux-journey-table td{display:block;border:0;padding:0}
+ .ux-case-native .ux-journey-table td:nth-child(n+2)::before{content:attr(data-label);display:block;text-transform:uppercase;font:500 10px/1.4 "DM Mono",monospace;letter-spacing:.035em;color:var(--ux-muted);margin-bottom:5px}
+ .ux-case-native .ux-journey-table td:first-child{font-size:13px}
+ .ux-case-native .ux-goals{grid-template-columns:1fr;margin-top:30px}
+ .ux-case-native .ux-goals>div,.ux-case-native .ux-goals>div:nth-child(even){border-left:0;padding:24px 0}
+ .ux-case-native .ux-priority-list{margin-top:22px}
+ .ux-case-native .ux-priority-list>div{grid-template-columns:30px 1fr;row-gap:8px;padding:20px 0}
+ .ux-case-native .ux-priority-list p{grid-column:2}
+ .ux-case-native .ux-final-grid{grid-template-columns:1fr;gap:38px;margin-top:40px}
+ .ux-case-native .ux-final-navigation .ux-visual{max-width:180px}
+ .ux-case-native .ux-metrics{grid-template-columns:1fr;gap:13px}
+ .ux-case-native .ux-final-grid p:not(.ux-kicker){font-size:16px}
+ .ux-case-native .ux-footer-links{grid-template-columns:1fr 1fr;gap:24px 16px}
+ .ux-case-native .ux-footer-links>div:first-child{grid-column:1/-1}
+ .ux-case-native .ux-footer-name{font-size:clamp(56px,14vw,100px);margin-bottom:28px}
+}
+@media(prefers-reduced-motion:reduce){.ux-case-native *{scroll-behavior:auto!important}}
+
+/* UXReport hero — independent text and visual regions. The screen uses the original
+   high-resolution Figma artwork, mapped to the perspective of the existing photograph. */
+#case-ux .ux-hero{background:#060d10;min-height:0;overflow:hidden}
+#case-ux .ux-hero-content{
+  display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.42fr);
+  column-gap:clamp(20px,3vw,48px);row-gap:clamp(22px,2.3vw,33px);
+  align-items:center;padding-top:clamp(38px,4.4vw,64px);
+  padding-bottom:clamp(30px,3.8vw,54px);
+}
+#case-ux .ux-hero h1{grid-area:1/1/2/-1;margin:0;font-size:clamp(48px,6.1111vw,88px);max-width:100%;position:relative;z-index:1}
+#case-ux .ux-hero-description{grid-area:2/1/3/2;align-self:start;width:100%;max-width:475px;font-size:clamp(15px,1.25vw,18px)}
+#case-ux .ux-meta{grid-template-columns:1fr 1.12fr;gap:12px 18px}
+#case-ux .ux-meta>div:last-child{grid-column:1/-1}
+#case-ux .ux-hero-art{
+  grid-area:2/2/3/3;width:calc(100% + var(--ux-inset));max-width:900px;
+  position:relative;overflow:hidden;aspect-ratio:1007/625;
+  --art-scale:.65;isolation:isolate;
+  -webkit-mask-image:linear-gradient(to right,transparent,#000 8%),linear-gradient(to bottom,transparent,#000 8%,#000 96%,transparent);
+  -webkit-mask-composite:source-in;
+  mask-image:linear-gradient(to right,transparent,#000 8%),linear-gradient(to bottom,transparent,#000 8%,#000 96%,transparent);
+  mask-composite:intersect;
+}
+#case-ux .ux-hero-stage{
+  position:absolute;width:1672px;height:941px;max-width:none;
+  left:calc(-665px * var(--art-scale));top:calc(-215px * var(--art-scale));
+  transform:scale(var(--art-scale));transform-origin:0 0;
+}
+#case-ux .ux-hero-stage-base{position:absolute;inset:0;display:block;width:1672px;height:941px;max-width:none}
+#case-ux .ux-hero-screen{display:block;position:absolute;left:0;top:0;width:2048px;height:1456px;max-width:none;transform-origin:0 0;transform:matrix3d(0.116956688221,-0.0482112559089,0,-8.58343946963e-05,-0.0698679975716,0.193896298803,0,-3.19821375866e-05,0,0,1,0,1038,346,0,1);border-radius:12px;filter:brightness(.91);pointer-events:none}
+@media(max-width:1023px){
+ #case-ux .ux-hero-content{column-gap:24px;padding-top:42px}
+ #case-ux .ux-hero-art{width:calc(100% + var(--ux-inset))}
+ #case-ux .ux-hero h1{font-size:clamp(44px,6.3vw,64px)}
+}
+@media(max-width:700px){
+ #case-ux .ux-hero-content{display:flex;flex-direction:column;align-items:stretch;gap:22px;padding-top:37px;padding-bottom:38px}
+ #case-ux .ux-hero h1{font-size:clamp(40px,10.7vw,65px)}
+ #case-ux .ux-hero-art{width:calc(100% + 2 * var(--ux-inset));max-width:none;margin-inline:calc(-1 * var(--ux-inset));}
+ #case-ux .ux-hero-description{font-size:16px;max-width:none;align-self:stretch}
+}
+
+/* Figma section intros: labels sit 16px above their content in sections 02–07;
+   Overview and Reflection retain the original two-column arrangement. */
+#case-ux :is(.ux-evolution,.ux-audit,.ux-journey,.ux-direction) .ux-intro{grid-template-columns:22% minmax(0,1fr);row-gap:var(--ux-kicker-gap)}
+#case-ux :is(.ux-evolution,.ux-audit,.ux-journey,.ux-direction) .ux-intro>.ux-kicker{grid-column:1/-1;padding-top:0}
+#case-ux :is(.ux-audit,.ux-journey,.ux-direction) .ux-intro>div{grid-column:2}
+#case-ux .ux-evolution .ux-intro>div{grid-column:1/-1}
+#case-ux .ux-priorities .ux-intro h2{margin-bottom:43px}
+@media(max-width:1199px){
+ #case-ux.ux-case-native{--ux-section-gap:clamp(90px,12.5vw,150px)}
+}
+@media(max-width:1023px){
+ #case-ux :is(.ux-evolution,.ux-audit,.ux-journey,.ux-direction) .ux-intro{grid-template-columns:minmax(0,1fr)}
+ #case-ux :is(.ux-audit,.ux-journey,.ux-direction) .ux-intro>div{grid-column:1}
+}
+@media(max-width:700px){
+ #case-ux.ux-case-native{--ux-section-gap:clamp(72px,19vw,90px);--ux-title-copy-gap:20px;--ux-kicker-gap:16px}
+ #case-ux .ux-priorities{padding:24px 0 0}
+ #case-ux .ux-priorities .ux-intro h2{margin-bottom:24px}
+ #case-ux .ux-priority-list{margin-top:22px}
+ #case-ux .ux-audit-method{margin:30px 0 40px}
+ #case-ux .ux-final-content>div+div{margin-top:38px}
+}
