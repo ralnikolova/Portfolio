@@ -2,6 +2,9 @@
        (min-width: 651px) and (max-width: 1376px) and (any-pointer: coarse) {
   :root {
     --case-tablet-inset: 48px;
+    --case-tablet-copy-size: 17px;
+    --case-tablet-label-size: .875rem;
+    --case-tablet-subtitle-size: 1.5rem;
     --case-tablet-column-gap: 32px;
     --case-tablet-intro-gap: 16px;
     --case-tablet-section-gap: 96px;
@@ -47,7 +50,6 @@
   #case-ux .ux-hero-description > p {
     grid-area: 2 / 1;
     max-inline-size: var(--case-tablet-lead-width);
-    font-size: 16px;
   }
 
   #case-ux .ux-hero-art {
@@ -188,6 +190,10 @@
 }
 
 @media (min-width: 651px) and (max-width: 767px) {
+  #case-dog .dog-overview-cards {
+    min-height: 26rem;
+  }
+
   .case-section-nav ul {
     display: grid;
     grid-template-columns: repeat(var(--case-nav-mobile-columns, 4), minmax(0, 1fr));

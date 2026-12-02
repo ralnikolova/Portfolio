@@ -1,0 +1,91 @@
+:root {
+  --case-copy-size: var(--case-tablet-copy-size, clamp(17px, 1.25vw, 18px));
+  --case-copy-leading: 1.6;
+  --case-label-size: var(--case-tablet-label-size, 1rem);
+  --case-title-size: calc(3 * var(--case-label-size));
+  --case-subtitle-size: var(--case-tablet-subtitle-size, 1.75rem);
+}
+
+@media (max-width: 650px) {
+  :root {
+    --case-copy-size: 16px;
+    --case-label-size: .75rem;
+    --case-subtitle-size: 1.25rem;
+  }
+}
+
+/* Use the same editorial hierarchy while retaining each project's typography. */
+#case-flor .flor-section-label,
+#case-flor .flor-preview-heading > .flor-text-sans,
+#case-dog .dog-section-intro > .dog-kicker,
+#case-ux :is(.ux-intro, .ux-final-grid) .ux-kicker {
+  font-size: var(--case-label-size);
+}
+
+#case-flor .motion-section > h2.flor-text-display,
+#case-flor :is(.flor-gift-heading, .flor-reflection-copy) > h2.flor-text-display,
+#case-flor .flor-preview-heading > h3.flor-text,
+#case-dog .dog-section-intro > h2:not(.dog-kicker),
+#case-dog .dog-overview-copy > h2,
+#case-ux > section .ux-intro h2 {
+  font-size: var(--case-title-size);
+}
+
+#case-flor .motion-section :is(.flor-challenge > h3, .flor-preview-copy > h4, .flor-component-copy > h3,
+  .flor-pattern-navigation > .flor-text, .flor-flow-card > .flor-text-display, .flor-palette-title),
+#case-dog > section :is(h3, .dog-ui-note h4, .dog-profile-note h4),
+#case-ux > section :is(h3, .ux-challenge > p) {
+  font-size: var(--case-subtitle-size);
+}
+
+#case-flor :is(
+  .flor-hero-copy > p,
+  .motion-section > h2 + p.flor-text,
+  .flor-type-copy > p:last-child,
+  .flor-color-panel > p,
+  .flor-preview-copy > p,
+  .flor-gift-description > p:last-child,
+  .flor-reflection-copy > p:last-child
+),
+#case-dog :is(
+  .dog-hero > p,
+  .dog-section-intro > p:not(.dog-kicker),
+  .dog-overview-copy > p,
+  .dog-takeaway > p:not(.dog-kicker),
+  .dog-fonts > div > p,
+  .dog-ui-copy > p:not(.dog-ui-pill),
+  .dog-profile-note > p,
+  .dog-ui-note > p
+),
+#case-ux > section p:not(.ux-kicker, .ux-challenge p) {
+  font-size: var(--case-copy-size);
+}
+
+#case-flor :is(
+  .flor-hero-copy > p,
+  .motion-section > h2 + p.flor-text,
+  .flor-flow-card > p:last-child,
+  .flor-type-copy > p:last-child,
+  .flor-color-panel > p,
+  .flor-component-copy > p,
+  .flor-preview-copy > p,
+  .flor-gift-description > p:last-child,
+  .flor-gifting p,
+  .flor-benefit p,
+  .flor-value p,
+  .flor-reflection-copy > p:last-child,
+  .flor-reflection-points > p
+),
+#case-dog > :is(section, .dog-hero) :is(
+  p:not(.dog-kicker),
+  blockquote,
+  dd,
+  td,
+  .dog-persona-details li,
+  .dog-ideation li,
+  .dog-canvas li
+),
+#case-ux > section :is(p:not(.ux-kicker), blockquote, dd, td),
+.case-section-nav a {
+  line-height: var(--case-copy-leading);
+}
