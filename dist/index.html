@@ -224,24 +224,36 @@ html.studio-case .pdf-section,.pdf-section{scroll-margin-top:calc(var(--portfoli
     <div class="dog-section-intro"><p class="dog-kicker">01 / OVERVIEW</p></div>
     <div class="dog-overview-cards">
       <div class="dog-overview-card">
-        <button type="button" class="dog-overview-toggle" id="dog-problem-button" aria-controls="dog-problem-panel" aria-expanded="true"><span>Problem</span></button>
+        <button type="button" class="dog-overview-toggle" id="dog-problem-button" aria-controls="dog-problem-panel" aria-expanded="true"><span>Problem</span><span class="dog-overview-footer-label" aria-hidden="true">Problem</span></button>
         <div class="dog-overview-panel" id="dog-problem-panel" role="region" aria-labelledby="dog-problem-button">
-          <h2>Trust shouldn't be a guessing game.</h2>
-          <p>Finding a dog walker is easy. Knowing whether they're the right person for your dog is harder. Owners need to understand who they're trusting, how they work and whether they can meet their dog's individual needs.</p>
+          <div class="dog-overview-panel-body">
+            <div class="dog-overview-copy">
+              <h2>Trust shouldn't be a guessing game.</h2>
+              <p>Finding a dog walker is easy. Knowing whether they're the right person for your dog is harder. Owners need to understand who they're trusting, how they work and whether they can meet their dog's individual needs.</p>
+            </div>
+          </div>
         </div>
       </div>
       <div class="dog-overview-card">
-        <button type="button" class="dog-overview-toggle" id="dog-task-button" aria-controls="dog-task-panel" aria-expanded="false"><span>Task</span></button>
-        <div class="dog-overview-panel" id="dog-task-panel" role="region" aria-labelledby="dog-task-button" hidden>
-          <h2>Make the dog's needs part of the decision.</h2>
-          <p>Rather than introducing more features, Dogify explores how pet-specific care information, walker discovery and booking can become a more connected experience.</p>
+        <button type="button" class="dog-overview-toggle" id="dog-task-button" aria-controls="dog-task-panel" aria-expanded="false"><span>Task</span><span class="dog-overview-footer-label" aria-hidden="true">Task</span></button>
+        <div class="dog-overview-panel" id="dog-task-panel" role="region" aria-labelledby="dog-task-button" inert>
+          <div class="dog-overview-panel-body">
+            <div class="dog-overview-copy">
+              <h2>Make the dog's needs part of the decision.</h2>
+              <p>Rather than introducing more features, Dogify explores how pet-specific care information, walker discovery and booking can become a more connected experience.</p>
+            </div>
+          </div>
         </div>
       </div>
       <div class="dog-overview-card">
-        <button type="button" class="dog-overview-toggle" id="dog-solution-button" aria-controls="dog-solution-panel" aria-expanded="false"><span>Solution</span></button>
-        <div class="dog-overview-panel" id="dog-solution-panel" role="region" aria-labelledby="dog-solution-button" hidden>
-          <h2>More than a walker. The right companion.</h2>
-          <p>Dogify aims to address this barrier by making the decision-making process more transparent and personal.</p>
+        <button type="button" class="dog-overview-toggle" id="dog-solution-button" aria-controls="dog-solution-panel" aria-expanded="false"><span>Solution</span><span class="dog-overview-footer-label" aria-hidden="true">Solution</span></button>
+        <div class="dog-overview-panel" id="dog-solution-panel" role="region" aria-labelledby="dog-solution-button" inert>
+          <div class="dog-overview-panel-body">
+            <div class="dog-overview-copy">
+              <h2>More than a walker. The right companion.</h2>
+              <p>Dogify aims to address this barrier by making the decision-making process more transparent and personal.</p>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -599,19 +611,22 @@ html.studio-case .pdf-section,.pdf-section{scroll-margin-top:calc(var(--portfoli
     <div class="dog-container dog-ui-intro">
       <h2 class="dog-kicker">07 / UI DESIGN</h2>
       <div class="dog-screen-lineup" role="group" aria-label="Dogify screen previews">
-        <div class="dog-lineup-track">
-          <img src="assets/projects/dogify/images/dogify-screen-lineup.png" width="2881" height="759" alt="" loading="lazy" decoding="async">
-          <div class="dog-lineup-controls">
-            <button type="button" data-dog-screen="0" aria-label="Preview walker discovery" aria-haspopup="dialog"></button>
-            <button type="button" data-dog-screen="1" aria-label="Preview search filters" aria-haspopup="dialog"></button>
-            <button type="button" data-dog-screen="2" aria-label="Preview the walker’s profile" aria-haspopup="dialog"></button>
-            <button type="button" data-dog-screen="3" aria-label="Preview dog photo upload" aria-haspopup="dialog"></button>
-            <button type="button" data-dog-screen="4" aria-label="Preview Mylo’s profile" aria-haspopup="dialog"></button>
-            <button type="button" data-dog-screen="5" aria-label="Preview the booking calendar" aria-haspopup="dialog"></button>
-            <button type="button" data-dog-screen="7" aria-label="Preview the booking confirmation" aria-haspopup="dialog"></button>
+        <div class="dog-lineup-rail">
+          <div class="dog-lineup-track">
+            <img src="assets/projects/dogify/images/dogify-screen-lineup.png" width="2881" height="759" alt="" loading="lazy" decoding="async">
+            <div class="dog-lineup-controls">
+              <button type="button" data-dog-screen="0" aria-label="Preview walker discovery" aria-haspopup="dialog"></button>
+              <button type="button" data-dog-screen="1" aria-label="Preview search filters" aria-haspopup="dialog"></button>
+              <button type="button" data-dog-screen="2" aria-label="Preview the walker’s profile" aria-haspopup="dialog"></button>
+              <button type="button" data-dog-screen="3" aria-label="Preview dog photo upload" aria-haspopup="dialog"></button>
+              <button type="button" data-dog-screen="4" aria-label="Preview Mylo’s profile" aria-haspopup="dialog"></button>
+              <button type="button" data-dog-screen="5" aria-label="Preview the booking calendar" aria-haspopup="dialog"></button>
+              <button type="button" data-dog-screen="7" aria-label="Preview the booking confirmation" aria-haspopup="dialog"></button>
+            </div>
           </div>
         </div>
       </div>
+      <button class="dog-lineup-toggle" type="button">Pause carousel</button>
     </div>
     <div class="dog-ui-band">
       <div class="dog-container dog-ui-row dog-phone-right">
@@ -697,7 +712,7 @@ html.studio-case .pdf-section,.pdf-section{scroll-margin-top:calc(var(--portfoli
       </div>
     </div>
     <div class="dog-ui-band dog-ui-band-warm">
-      <div class="dog-container dog-ui-row dog-phone-right">
+      <div class="dog-container dog-ui-row dog-phone-right dog-ui-payment-success">
         <div class="dog-ui-copy">
           <h3>PAYMENT SUCCESSFUL</h3>
           <p>Clear confirmation removes uncertainty, while a playful illustration brings a moment of delight to the completed booking.</p>
@@ -1230,8 +1245,24 @@ function openDogPrototype(index = 0) {
   modalMode('prototype', 'Dogify · Interface preview');
 }
 document.querySelector('.dog-prototype-button').addEventListener('click', () => openDogPrototype());
-document.querySelectorAll('[data-dog-screen]').forEach(button => {
-  button.addEventListener('click', () => openDogPrototype(Number(button.dataset.dogScreen)));
+const dogLineup = document.querySelector('.dog-screen-lineup');
+const dogLineupRepeat = dogLineup.querySelector('.dog-lineup-track').cloneNode(true);
+dogLineupRepeat.classList.add('dog-lineup-repeat');
+dogLineupRepeat.setAttribute('aria-hidden', 'true');
+dogLineupRepeat.querySelectorAll('button').forEach(button => {
+  const preview = document.createElement('span');
+  preview.dataset.dogScreen = button.dataset.dogScreen;
+  button.replaceWith(preview);
+});
+dogLineup.querySelector('.dog-lineup-rail').append(dogLineupRepeat);
+dogLineup.addEventListener('click', event => {
+  const preview = event.target.closest('[data-dog-screen]');
+  if (preview) openDogPrototype(Number(preview.dataset.dogScreen));
+});
+const dogLineupToggle = document.querySelector('.dog-lineup-toggle');
+dogLineupToggle.addEventListener('click', () => {
+  const paused = dogLineup.toggleAttribute('data-paused');
+  dogLineupToggle.textContent = paused ? 'Play carousel' : 'Pause carousel';
 });
 document.querySelector('#compare-slider').addEventListener('input',e=>document.querySelector('.live-compare').style.setProperty('--split',e.target.value+'%'));
 document.querySelectorAll('.pdf-detail').forEach(b=>{b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.setProperty('--dx',((e.clientX-r.left)/r.width*100)+'%');b.style.setProperty('--dy',((e.clientY-r.top)/r.height*100)+'%')});b.addEventListener('click',()=>{if(b.classList.contains('comparison-detail')||b.getAttribute('aria-label').startsWith('Compare')){modalMode('compare','UXReport · Before / after');return}detailImage.src=b.dataset.full;detailImage.alt=b.getAttribute('aria-label');modalMode('detail',b.getAttribute('aria-label'))})});
@@ -1257,7 +1288,7 @@ dogOverviewButtons.forEach(button => button.addEventListener('click', () => {
   dogOverviewButtons.forEach(toggle => {
     const expanded = toggle === button;
     toggle.setAttribute('aria-expanded', String(expanded));
-    document.getElementById(toggle.getAttribute('aria-controls')).hidden = !expanded;
+    document.getElementById(toggle.getAttribute('aria-controls')).inert = !expanded;
   });
 }));
 let scrollPrevious=scrollY,scrollDriftTimer;
