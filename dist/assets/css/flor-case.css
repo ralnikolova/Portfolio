@@ -872,6 +872,21 @@
   }
 
   #case-flor :is(.flor-flow-cards, .flor-type-panel) { grid-template-columns: minmax(0, 1fr); }
+  #case-flor .flor-type-samples { align-items: start; }
+  #case-flor .flor-type-sample { gap: 0; }
+
+  #case-flor .flor-type-sample > :first-child {
+    grid-area: 1 / 1;
+    margin-top: 16px;
+  }
+
+  #case-flor .flor-type-sample > :last-child {
+    grid-area: 1 / 1;
+    align-self: start;
+    justify-self: end;
+    font-size: .75rem;
+    text-align: right !important;
+  }
   #case-flor #flor-y790 .flor-flow-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   #case-flor .flor-footer-name + .flor-flow-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 
