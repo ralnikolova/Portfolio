@@ -751,7 +751,14 @@
   #case-flor .flor-text { font-size: max(1rem, var(--text-size)); }
   #case-flor .flor-hero-meta .flor-flow-card > :last-child { font-size: 1rem; }
 
-  #case-flor .flor-section-nav { padding-inline: 8px; }
+  #case-flor .flor-section-nav {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 0 8px;
+    padding: 8px;
+    border-radius: 16px;
+  }
   #case-flor #flor-y0 .flor-section-nav a {
     display: grid;
     place-items: center;
