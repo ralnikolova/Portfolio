@@ -944,7 +944,6 @@
   }
 
   #case-flor .flor-value h4 {
-    align-content: center;
     min-height: 0;
     margin-bottom: 0;
     font-size: .875rem;
@@ -952,6 +951,8 @@
     overflow-wrap: normal;
     text-wrap: balance;
   }
+
+  #case-flor .flor-value p { text-wrap: balance; }
 
   #case-flor .flor-message {
     max-width: 412px;
