@@ -581,7 +581,7 @@
   #case-flor .motion-section {
     --flor-gap: clamp(.85rem, 2.4vw, 1.65rem);
     --flor-section-gutter: 8.33%;
-    --flor-section-half-gap: 75px;
+    --flor-section-half-gap: 64px;
     display: grid;
     gap: var(--flor-gap);
     align-items: start;
