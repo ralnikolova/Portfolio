@@ -346,28 +346,17 @@ body:has(.library.active) .top,body:has(.library.active) .control{mix-blend-mode
 
 /* Compact end-of-page footer: the settled books stay visible above it. */
 body{--footer-height:clamp(340px,43svh,430px)}
-.site-footer{position:absolute;inset:auto 0 0;z-index:6;display:grid;place-items:center;height:var(--footer-height);overflow:hidden;background:#E8DFD3;color:#333;opacity:0;visibility:hidden;pointer-events:none;transform:translate3d(0,100%,0);transition:transform .72s var(--ease),opacity .5s var(--ease),visibility 0s .72s}
+.site-footer{position:absolute;inset:auto 0 0;z-index:6;display:grid;place-items:center;height:var(--footer-height);overflow:hidden;opacity:0;visibility:hidden;pointer-events:none;transform:translate3d(0,100%,0);transition:transform .72s var(--ease),opacity .5s var(--ease),visibility 0s .72s}
 .site-footer.active{opacity:1;visibility:visible;pointer-events:auto;transform:translate3d(0,0,0);transition:transform .72s var(--ease),opacity .4s var(--ease),visibility 0s}
-.footer-inner{width:min(1200px,84vw);padding:clamp(18px,3vh,30px) 0}
-.footer-name{margin:0 0 clamp(16px,2.4vh,26px);font-size:clamp(44px,6.2vw,102px);font-weight:750;letter-spacing:-.062em;line-height:1;white-space:nowrap}
-.footer-name span{display:inline}
-
-.footer-columns{display:grid;grid-template-columns:32.5% 29% 1fr;gap:0;border-block:1px solid #77716a;padding:clamp(16px,2.8vh,28px) 0;line-height:1.5}
-.footer-column{display:flex;align-items:flex-start;flex-direction:column;gap:5px;font-size:clamp(14px,1.15vw,16px)}
-.footer-column h3{font-size:clamp(15px,1.3vw,18px);font-weight:700;margin:0 0 4px}
-.footer-column a:hover,.footer-bottom button:hover{text-decoration:underline;text-underline-offset:3px}
-.footer-email{overflow-wrap:anywhere;max-width:100%}
-.footer-bottom{display:flex;align-items:center;justify-content:space-between;font-size:clamp(12px,1vw,14px);padding:clamp(14px,2.4vh,26px) 0 0}
-.footer-bottom button{display:flex;align-items:center;gap:10px}
 body.footer-view .control{visibility:hidden;pointer-events:none}
 body.footer-view .top{mix-blend-mode:normal;color:#333}
 body.footer-view .nav-about{display:inline}
 .shelf-content{transition:transform .72s var(--ease);transform-origin:center center}
 body.footer-view .shelf-content{transform:translate3d(0,calc(var(--footer-height) * -.5 + 24px),0) scale(.72)}
-@media(max-width:800px){body{--footer-height:clamp(355px,50svh,430px)}.footer-inner{width:88vw}.footer-name{font-size:clamp(40px,7.5vw,64px)}.footer-columns{grid-template-columns:30% 28% 42%;column-gap:0}.footer-column{font-size:13px}.footer-column h3{font-size:15px}body.footer-view .shelf-content{transform:translate3d(0,calc(var(--footer-height) * -.5 + 22px),0) scale(.75)}}
-@media(max-width:560px){body{--footer-height:clamp(380px,55svh,430px)}.footer-inner{width:88vw;padding:19px 0}.footer-name{font-size:clamp(34px,9vw,51px);white-space:normal;line-height:.94;margin-bottom:18px}.footer-name span{display:block}.footer-columns{grid-template-columns:1fr 1fr;column-gap:16px;row-gap:15px;padding:15px 0}.footer-column:first-child{grid-column:1/-1}.footer-column{font-size:13px;gap:4px}.footer-column h3{font-size:15px;margin-bottom:0}.footer-bottom{padding-top:14px}body.footer-view .shelf-content{transform:translate3d(0,calc(var(--footer-height) * -.5 + 18px),0) scale(.70)}body.footer-view .shelf-heading p{display:none}}
-@media(max-height:560px) and (min-width:561px){body{--footer-height:clamp(260px,62svh,330px)}.footer-name{font-size:clamp(37px,6.8vh,65px);margin-bottom:12px}.footer-columns{padding:9px 0}.footer-column{gap:1px;font-size:13px}.footer-column h3{font-size:14px;margin-bottom:0}.footer-bottom{padding-top:10px}.footer-inner{padding:9px 0}body.footer-view .shelf-content{transform:translate3d(0,calc(var(--footer-height)*-.5 + 20px),0) scale(.42)}}
-@media(max-height:650px) and (max-width:560px){body{--footer-height:clamp(330px,62svh,400px)}.footer-name{font-size:clamp(31px,8.5vw,45px);margin-bottom:13px}.footer-inner{padding:12px 0}.footer-columns{padding:10px 0;row-gap:9px}.footer-bottom{padding-top:10px}body.footer-view .shelf-content{transform:translate3d(0,calc(var(--footer-height)*-.5 + 20px),0) scale(.45)}}
+@media(max-width:800px){body{--footer-height:clamp(355px,50svh,430px)}body.footer-view .shelf-content{transform:translate3d(0,calc(var(--footer-height) * -.5 + 22px),0) scale(.75)}}
+@media(max-width:560px){body{--footer-height:clamp(380px,55svh,430px)}body.footer-view .shelf-content{transform:translate3d(0,calc(var(--footer-height) * -.5 + 18px),0) scale(.70)}body.footer-view .shelf-heading p{display:none}}
+@media(max-height:560px) and (min-width:561px){body{--footer-height:clamp(260px,62svh,330px)}body.footer-view .shelf-content{transform:translate3d(0,calc(var(--footer-height)*-.5 + 20px),0) scale(.42)}}
+@media(max-height:650px) and (max-width:560px){body{--footer-height:clamp(330px,62svh,400px)}body.footer-view .shelf-content{transform:translate3d(0,calc(var(--footer-height)*-.5 + 20px),0) scale(.45)}}
 @media(prefers-reduced-motion:reduce){.site-footer,.site-footer.active,.shelf-content{transition:none}}
 
 /* Responsive navigation: preserve the 1440px Figma header on desktop.
@@ -531,11 +520,6 @@ body.footer-view .shelf-content{transform:translate3d(0,calc(var(--footer-height
   .shelf-spine .spine-identity{gap:6px}
   .shelf-spine strong,.shelf-book:nth-child(1) .shelf-spine strong,.shelf-book:nth-child(2) .shelf-spine strong,.shelf-book:nth-child(3) .shelf-spine strong{font-size:clamp(18px,5.5vw,27px)}
   .shelf-spine small{max-width:65px;font-size:7px}
-  .footer-inner{width:calc(100% - 32px)}
-  .footer-columns{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px 16px}
-  .footer-column:first-child{grid-column:auto}
-  .footer-column:last-child{grid-column:1/-1}
-  .footer-email{overflow-wrap:anywhere}
   body.footer-view .shelf-heading{display:none}
 }
 @media(max-width:650px) and (max-height:650px){
@@ -552,9 +536,6 @@ body.footer-view .shelf-content{transform:translate3d(0,calc(var(--footer-height
   body.footer-view{--footer-height:calc(100svh - 66px)}
   body.footer-view .shelf-content{opacity:0;pointer-events:none;visibility:hidden}
   .site-footer{overflow:auto}
-  .footer-inner{padding-block:10px}
-  .footer-name{font-size:clamp(27px,7vh,42px);margin-bottom:10px}
-  .footer-columns{padding-block:8px}
 }
 
 
@@ -1036,19 +1017,6 @@ body.footer-view .shelf-stack{--sprite:url('assets/images/footer-work-stack.png'
 body.footer-view .shelf-book:nth-child(1){--sprite-size:113.496281% 308.396947%;--sprite-position:99.212598% 0%}
 body.footer-view .shelf-book:nth-child(2){--sprite-size:123.325635% 271.140940%;--sprite-position:29.207921% 50.588235%}
 body.footer-view .shelf-book:nth-child(3){--sprite-size:100% 313.178295%;--sprite-position:0% 100%}
-.site-footer{font-family:Satoshi,Arial,sans-serif;color:#333333;background:#E8DFD3}
-.footer-inner{width:min(1200px,calc(100vw - 2 * var(--paper-inset)));padding:clamp(18px,4.296875vh,44px) 0 clamp(20px,4.882813vh,50px)}
-.footer-name{
-  font:900 clamp(34px,min(6.2vw,8.71875vh),89.28px)/1.008064516 Satoshi,Arial,sans-serif;
-  letter-spacing:-.061603943;margin:0 0 clamp(14px,2.9296875vh,30px);
-}
-.footer-columns{
-  padding:clamp(12px,2.734375vh,28px) 0 clamp(14px,3.41796875vh,35px);
-  border-color:#77716A;
-}
-.footer-column{font:400 clamp(14px,1.111111vw,16px)/1.125 Satoshi,Arial,sans-serif;gap:clamp(5px,1.07421875vh,11px)}
-.footer-column h3{font:700 clamp(15px,1.25vw,18px)/1.166667 Satoshi,Arial,sans-serif;margin:0 0 4px}
-.footer-bottom{font:400 14px/16px Satoshi,Arial,sans-serif;padding:clamp(12px,2.24609375vh,23px) 0 0;}
 @media(min-width:1181px) and (min-height:901px){
   body{--footer-height:430px}
   body.footer-view .shelf-content{gap:120.27px;transform:translate3d(-2.225px,-155.135px,0) scale(.741666667)}
@@ -1056,28 +1024,13 @@ body.footer-view .shelf-book:nth-child(3){--sprite-size:100% 313.178295%;--sprit
   body.footer-view .shelf-heading h2{font-size:53.932584px}
   body.footer-view .shelf-heading p{font-size:16.179775px;bottom:9.44px}
   .site-footer{display:block}
-  .footer-inner{margin:0 auto;padding-top:44px;padding-bottom:50px}
-  .footer-name{font-size:89.28px;line-height:90px;letter-spacing:-5.5px;margin-bottom:30px}
-  .footer-columns{padding:28px 0 35px}
-  .footer-column{font-size:16px;line-height:18px;gap:11px}
-  .footer-column h3{font-size:18px;line-height:21px;margin-bottom:4px}
-  .footer-bottom{padding-top:23px}
 }
 @media(min-width:651px) and (max-width:1023px){
   body{--paper-inset:clamp(32px,4.6875vw,48px)}
   body:has(.shelf.active) .top{padding:20px var(--paper-inset) 0}
 }
-@media(min-width:651px) and (max-height:900px){
-  .footer-inner{padding-top:clamp(12px,2.7vh,26px);padding-bottom:36px}
-  .footer-column{gap:clamp(4px,.75vh,8px)}
-  .footer-columns{padding-block:clamp(10px,2vh,21px)}
-  .footer-name{margin-bottom:clamp(10px,2.2vh,24px)}
-}
 @media(min-width:651px) and (max-height:680px){
   body.footer-view .shelf-content{transform:translate3d(0,calc(var(--footer-height)*-.5 + 14px),0) scale(.52)}
-  .footer-column{gap:5px}
-  .footer-column h3{margin-bottom:2px}
-  .footer-bottom{padding-top:12px}
 }
 @media(min-width:651px) and (max-height:520px){
   body:has(.shelf.active) .top{padding:12px var(--paper-inset) 0}
@@ -1085,12 +1038,6 @@ body.footer-view .shelf-book:nth-child(3){--sprite-size:100% 313.178295%;--sprit
   .shelf-heading h2{font-size:clamp(26px,7vh,36px)}
   .shelf-stack{width:min(100%,calc(max(160px,100svh - 160px) * 2.6470588))}
   .site-footer{display:block;overflow:auto}
-  .footer-inner{margin:0 auto;padding:10px 0 46px}
-  .footer-name{font-size:clamp(27px,7vh,42px);margin-bottom:10px}
-  .footer-column{font-size:13px;gap:3px}
-  .footer-column h3{font-size:14px;margin-bottom:2px}
-  .footer-columns{padding-block:8px}
-  .footer-bottom{font-size:12px;padding-top:10px}
 }
 @media(max-width:650px){
   body{--paper-inset:20px}
@@ -1120,15 +1067,6 @@ body.footer-view .shelf-book:nth-child(3){--sprite-size:100% 313.178295%;--sprit
   }
   .shelf-book .shelf-spine small{font:500 9px/1.12 Satoshi,Arial,sans-serif;letter-spacing:.08em;max-width:84px;opacity:.78}
   .site-footer{overflow:auto;align-items:start}
-  .footer-inner{width:calc(100% - 32px);padding:22px 0 52px}
-  .footer-name{font-size:clamp(30px,8.8vw,44px);line-height:1;letter-spacing:-.05em;white-space:normal;margin-bottom:18px}
-  .footer-columns{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 16px;padding:12px 0}
-  .footer-column:first-child{grid-column:auto}
-  .footer-column:last-child{grid-column:1/-1}
-  .footer-column{font-size:13px;gap:6px}
-  .footer-column h3{font-size:14px;margin-bottom:3px}
-  .footer-email{overflow-wrap:anywhere}
-  .footer-bottom{font-size:12px;padding:14px 0 0}
   body.footer-view .shelf-content{gap:10px}
   body.footer-view .shelf-heading{display:none}
 }
@@ -1140,8 +1078,6 @@ body.footer-view .shelf-book:nth-child(3){--sprite-size:100% 313.178295%;--sprit
 @media(max-width:650px) and (max-height:650px){
   .shelf-content{gap:16px}
   body.footer-view .shelf-content{opacity:0;pointer-events:none;visibility:hidden}
-  .footer-inner{padding:16px 0 52px}
-  .footer-name{font-size:clamp(29px,8.4vw,36px);margin-bottom:12px}
 }
 @media(prefers-reduced-motion:reduce){.shelf-content{transition:none!important}}
 
@@ -1187,7 +1123,7 @@ body .quick,body.intro-view .quick,body:has(.library.active) .quick,body:has(.sh
 @media(pointer:coarse){.cursor{display:none}}
 
 @media(max-width:374px){body:has(.library.active .flor.opened) #portfolioHeader{padding-inline:10px}}
-</style><link rel="stylesheet" href="assets/css/portfolio-header.css"><script defer src="assets/js/portfolio-analytics.js"></script></head><body><svg aria-hidden="true" width="0" height="0" style="position:absolute"><defs><filter id="ux-paper" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="1 0 0 0 .0117647  0 1 0 0 .0156863  0 0 1 0 .027451  0 0 0 1 0"/></filter><filter id="flor-paper" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="1 0 0 0 -.0156863  0 1 0 0 -.00784314  0 0 1 0 -.0117647  0 0 0 1 0"/></filter></defs></svg>
+</style><link rel="stylesheet" href="assets/css/portfolio-header.css"><link rel="stylesheet" href="assets/css/portfolio-footer.css"><script defer src="assets/js/portfolio-analytics.js"></script></head><body><svg aria-hidden="true" width="0" height="0" style="position:absolute"><defs><filter id="ux-paper" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="1 0 0 0 .0117647  0 1 0 0 .0156863  0 0 1 0 .027451  0 0 0 1 0"/></filter><filter id="flor-paper" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="1 0 0 0 -.0156863  0 1 0 0 -.00784314  0 0 1 0 -.0117647  0 0 0 1 0"/></filter></defs></svg>
 <header class="top" id="portfolioHeader"><a href="#top" class="logo" data-go="0">RG.</a><div class="nav"><button id="workMenu" type="button" aria-expanded="false" aria-controls="quick">Work <svg class="work-chevron" aria-hidden="true" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m3 4.5 3 3 3-3"/></svg></button><a class="nav-about" href="index.html?from=studio#about">About</a><a class="contact-link" href="mailto:ralitsa.geroeva@gmail.com" aria-label="Contact by email">Contact<svg class="contact-arrow" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.333" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12 12 4M4 4h8v8"/></svg></a></div></header>
 <nav class="quick" id="quick" aria-label="Project navigation"><a class="work-choice" href="index.html?from=studio#case-ux"><span class="work-number">01</span><span class="work-description"><strong>UXReport</strong><small>Dashboard redesign</small></span><span class="work-link-icon" aria-hidden="true">↗</span></a><a class="work-choice" href="index.html?from=studio#case-dog"><span class="work-number">02</span><span class="work-description"><strong>Dogify</strong><small>Mobile app</small></span><span class="work-link-icon" aria-hidden="true">↗</span></a><a class="work-choice" href="index.html?from=studio#case-flor"><span class="work-number">03</span><span class="work-description"><strong>Florissea</strong><small>E-commerce design</small></span><span class="work-link-icon" aria-hidden="true">↗</span></a></nav>
 <div class="cursor"></div>
@@ -1205,7 +1141,7 @@ body .quick,body.intro-view .quick,body:has(.library.active) .quick,body:has(.sh
   <span class="sr-only" id="hero-facts">Drawn to psychology. Creative by nature. Guided by empathy.</span>
 </div>
 </section>
-<div class="library" aria-label="Selected projects"><article class="book ux" id="ux" aria-label="UXReport"><div class="book-face"><div class="book-head"><div class="project-title"><span class="chapter-index">Chapter 01 / 03</span><h2>UX Report.</h2></div><p class="project-meta"><span class="project-description">Analytics dashboard redesign</span><span class="project-category">UX audit · UI design</span></p></div><div class="book-stage"><span class="folio-running" aria-hidden="true">Design study</span><a class="device case" data-project="1" href="index.html?from=studio#case-ux" aria-label="Open UXReport case study"><img src="assets/projects/uxreport/images/uxreport-space-gray.png" width="1854" height="1123" alt="UXReport website audit dashboard shown on a space gray MacBook"></a></div><div class="book-foot"><span>Making complex data clear.</span><a class="open case" data-project="1" href="index.html?from=studio#case-ux">View case study</a></div></div><button class="book-spine" data-go="1" aria-label="Reopen UXReport"><span class="spine-mark"></span><span class="spine-title">UXReport</span><span class="spine-type">Dashboard redesign</span></button></article><article class="book dog" id="dog" aria-label="Dogify"><div class="book-face"><div class="book-head"><div class="project-title"><span class="chapter-index">Chapter 02 / 03</span><h2>Dogify.</h2></div><p class="project-meta"><span class="project-description">Dog-walking app</span><span class="project-category">UX research · Product design</span></p></div><div class="book-stage"><span class="folio-running" aria-hidden="true">Design study</span><a class="device case" data-project="2" href="index.html?from=studio#case-dog" aria-label="Open Dogify case study"><img src="assets/projects/dogify/images/dogify-phones.png" width="2009" height="1507" alt="Dogify — dog profile and nearby walkers on two iPhones"></a></div><div class="book-foot"><span>Connecting dogs with trusted walkers.</span><a class="open case" data-project="2" href="index.html?from=studio#case-dog">View case study</a></div></div><button class="book-spine" data-go="2" aria-label="Reopen Dogify"><span class="spine-mark"></span><span class="spine-title">Dogify</span><span class="spine-type">Mobile app</span></button></article><article class="book flor" id="flor" aria-label="Florissea"><div class="book-face"><div class="book-head"><div class="project-title"><span class="chapter-index">Chapter 03 / 03</span><h2>Florissea.</h2></div><p class="project-meta"><span class="project-description">Luxury e-commerce website</span><span class="project-category">UI design</span></p></div><div class="book-stage"><span class="folio-running" aria-hidden="true">Design study</span><a class="device case" data-project="3" href="index.html?from=studio#case-flor" aria-label="Open Florissea case study"><img src="assets/projects/florissea/images/florissea-macbook.png" width="1854" height="1126" alt="Florissea luxury e-commerce home screen shown on a gold MacBook"></a></div><div class="book-foot"><span>A softer way to give flowers.</span><a class="open case" data-project="3" href="index.html?from=studio#case-flor">View case study</a></div></div><button class="book-spine" data-go="3" aria-label="Reopen Florissea"><span class="spine-mark"></span><span class="spine-title">Florissea</span><span class="spine-type">E-commerce redesign</span></button></article></div><section class="shelf" aria-label="All projects" inert><div class="shelf-content"><div class="shelf-heading"><h2>Selected work.</h2><p>Three case studies</p></div><div class="shelf-stack"><a class="shelf-book case" data-project="1" href="index.html?from=studio#case-ux" aria-label="Open UXReport case study"><span class="shelf-cover" aria-hidden="true"><span class="cover-imprint">UXReport</span></span><span class="shelf-pages" aria-hidden="true"></span><span class="shelf-spine"><span class="spine-identity"><strong>UXReport</strong><small>Dashboard redesign</small></span><span class="spine-publisher" aria-hidden="true">RG</span></span></a><a class="shelf-book case" data-project="2" href="index.html?from=studio#case-dog" aria-label="Open Dogify case study"><span class="shelf-cover" aria-hidden="true"><span class="cover-imprint">Dogify</span></span><span class="shelf-pages" aria-hidden="true"></span><span class="shelf-spine"><span class="spine-identity"><strong>Dogify</strong><small>Mobile app</small></span><span class="spine-publisher" aria-hidden="true">RG</span></span></a><a class="shelf-book case" data-project="3" href="index.html?from=studio#case-flor" aria-label="Open Florissea case study"><span class="shelf-cover" aria-hidden="true"><span class="cover-imprint">Florissea</span></span><span class="shelf-pages" aria-hidden="true"></span><span class="shelf-spine"><span class="spine-identity"><strong>Florissea</strong><small>E-commerce redesign</small></span><span class="spine-publisher" aria-hidden="true">RG</span></span></a></div></div></section><footer class="site-footer" id="contact" aria-label="Contact and site navigation" inert>
+<div class="library" aria-label="Selected projects"><article class="book ux" id="ux" aria-label="UXReport"><div class="book-face"><div class="book-head"><div class="project-title"><span class="chapter-index">Chapter 01 / 03</span><h2>UX Report.</h2></div><p class="project-meta"><span class="project-description">Analytics dashboard redesign</span><span class="project-category">UX audit · UI design</span></p></div><div class="book-stage"><span class="folio-running" aria-hidden="true">Design study</span><a class="device case" data-project="1" href="index.html?from=studio#case-ux" aria-label="Open UXReport case study"><img src="assets/projects/uxreport/images/uxreport-space-gray.png" width="1854" height="1123" alt="UXReport website audit dashboard shown on a space gray MacBook"></a></div><div class="book-foot"><span>Making complex data clear.</span><a class="open case" data-project="1" href="index.html?from=studio#case-ux">View case study</a></div></div><button class="book-spine" data-go="1" aria-label="Reopen UXReport"><span class="spine-mark"></span><span class="spine-title">UXReport</span><span class="spine-type">Dashboard redesign</span></button></article><article class="book dog" id="dog" aria-label="Dogify"><div class="book-face"><div class="book-head"><div class="project-title"><span class="chapter-index">Chapter 02 / 03</span><h2>Dogify.</h2></div><p class="project-meta"><span class="project-description">Dog-walking app</span><span class="project-category">UX research · Product design</span></p></div><div class="book-stage"><span class="folio-running" aria-hidden="true">Design study</span><a class="device case" data-project="2" href="index.html?from=studio#case-dog" aria-label="Open Dogify case study"><img src="assets/projects/dogify/images/dogify-hero-mockup.png" width="1514" height="1136" alt="Two silver iPhones showing Mylo’s care profile and nearby dog walkers"></a></div><div class="book-foot"><span>Connecting dogs with trusted walkers.</span><a class="open case" data-project="2" href="index.html?from=studio#case-dog">View case study</a></div></div><button class="book-spine" data-go="2" aria-label="Reopen Dogify"><span class="spine-mark"></span><span class="spine-title">Dogify</span><span class="spine-type">Mobile app</span></button></article><article class="book flor" id="flor" aria-label="Florissea"><div class="book-face"><div class="book-head"><div class="project-title"><span class="chapter-index">Chapter 03 / 03</span><h2>Florissea.</h2></div><p class="project-meta"><span class="project-description">Luxury e-commerce website</span><span class="project-category">UI design</span></p></div><div class="book-stage"><span class="folio-running" aria-hidden="true">Design study</span><a class="device case" data-project="3" href="index.html?from=studio#case-flor" aria-label="Open Florissea case study"><img src="assets/projects/florissea/images/florissea-macbook.png" width="1854" height="1126" alt="Florissea luxury e-commerce home screen shown on a gold MacBook"></a></div><div class="book-foot"><span>A softer way to give flowers.</span><a class="open case" data-project="3" href="index.html?from=studio#case-flor">View case study</a></div></div><button class="book-spine" data-go="3" aria-label="Reopen Florissea"><span class="spine-mark"></span><span class="spine-title">Florissea</span><span class="spine-type">E-commerce redesign</span></button></article></div><section class="shelf" aria-label="All projects" inert><div class="shelf-content"><div class="shelf-heading"><h2>Selected work.</h2><p>Three case studies</p></div><div class="shelf-stack"><a class="shelf-book case" data-project="1" href="index.html?from=studio#case-ux" aria-label="Open UXReport case study"><span class="shelf-cover" aria-hidden="true"><span class="cover-imprint">UXReport</span></span><span class="shelf-pages" aria-hidden="true"></span><span class="shelf-spine"><span class="spine-identity"><strong>UXReport</strong><small>Dashboard redesign</small></span><span class="spine-publisher" aria-hidden="true">RG</span></span></a><a class="shelf-book case" data-project="2" href="index.html?from=studio#case-dog" aria-label="Open Dogify case study"><span class="shelf-cover" aria-hidden="true"><span class="cover-imprint">Dogify</span></span><span class="shelf-pages" aria-hidden="true"></span><span class="shelf-spine"><span class="spine-identity"><strong>Dogify</strong><small>Mobile app</small></span><span class="spine-publisher" aria-hidden="true">RG</span></span></a><a class="shelf-book case" data-project="3" href="index.html?from=studio#case-flor" aria-label="Open Florissea case study"><span class="shelf-cover" aria-hidden="true"><span class="cover-imprint">Florissea</span></span><span class="shelf-pages" aria-hidden="true"></span><span class="shelf-spine"><span class="spine-identity"><strong>Florissea</strong><small>E-commerce redesign</small></span><span class="spine-publisher" aria-hidden="true">RG</span></span></a></div></div></section><footer class="site-footer portfolio-footer" id="contact" aria-label="Contact and site navigation" inert>
 <div class="footer-inner">
 <h2 class="footer-name"><span>RALITSA</span> <span>GEROEVA</span></h2>
 <div class="footer-columns">

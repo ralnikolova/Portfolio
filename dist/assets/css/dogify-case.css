@@ -32,7 +32,7 @@
   font: 400 18px/1.5 Satoshi, Arial, sans-serif;
 }
 
-#case-dog :where(h1, h2, h3, h4, p, ul, ol, dl, dd, figure, blockquote) {
+#case-dog :where(h1, h2, h3, h4, p, ul, ol, dl, dd, figure, blockquote):not(:where(.portfolio-footer *)) {
   margin: 0;
 }
 
@@ -928,11 +928,11 @@
 }
 
 @media (min-width: 651px) {
-  .dog-ui-row:not(.dog-ui-payment-success) .dog-ui-copy > p:first-of-type {
+  .dog-ui-copy > p:first-of-type {
     position: relative;
   }
 
-  .dog-ui-row:not(.dog-ui-payment-success) .dog-ui-copy > p:first-of-type::after {
+  .dog-ui-copy > p:first-of-type::after {
     content: "";
     position: absolute;
     z-index: 1;
@@ -947,6 +947,10 @@
   .dog-ui-row.dog-phone-left .dog-ui-copy > p:first-of-type::after {
     inset-inline: calc(-1 * (var(--dog-ui-gap) + 32px)) auto;
     transform: scaleX(-1);
+  }
+
+  .dog-ui-row.dog-ui-payment-success .dog-ui-copy > p:first-of-type::after {
+    inset-inline-start: calc(8px - var(--dog-ui-gap));
   }
 
   .dog-ui-create-profile {
@@ -1297,15 +1301,6 @@
   .dog-ui-band-green .dog-profile-note {
     margin-top: auto;
     padding-top: 144px;
-  }
-
-  .dog-ui-payment-success .dog-ui-phone {
-    grid-area: 1 / 1;
-  }
-
-  .dog-ui-payment-success .dog-ui-copy {
-    grid-area: 1 / 2;
-    justify-self: start;
   }
 }
 

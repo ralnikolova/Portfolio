@@ -21,10 +21,6 @@
     inset-inline-end: var(--case-tablet-inset);
   }
 
-  .original-case .case-footer-inner {
-    padding: var(--case-tablet-section-half-gap) var(--case-tablet-inset);
-  }
-
   #case-ux.ux-case-native {
     --ux-inset: var(--case-tablet-inset);
     --ux-section-gap: var(--case-tablet-section-gap);

@@ -188,8 +188,8 @@ html.studio-case .pdf-section,.pdf-section{scroll-margin-top:calc(var(--portfoli
 </style><link rel="stylesheet" href="assets/css/portfolio-header.css"><link rel="stylesheet" href="assets/css/ux-case.css?v=67">
 <link rel="stylesheet" href="assets/css/case-section-nav.css?v=1">
 <link rel="stylesheet" href="assets/css/flor-case.css?v=57">
-<link rel="stylesheet" href="assets/css/dogify-case.css?v=12">
-<link rel="stylesheet" href="assets/css/case-footer.css">
+<link rel="stylesheet" href="assets/css/dogify-case.css?v=14">
+<link rel="stylesheet" href="assets/css/portfolio-footer.css">
 <link rel="stylesheet" href="assets/css/case-tablet-layout.css?v=8">
 <link rel="stylesheet" href="assets/css/case-typography.css?v=2"></head><body><div class="progress" id="progress"></div><header id="portfolioHeader"><a href="studio.html#top" class="logo">RG.</a><div class="nav"><button id="workMenu" type="button" aria-expanded="false" aria-controls="quick">Work <svg class="work-chevron" aria-hidden="true" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m3 4.5 3 3 3-3"/></svg></button><a class="nav-about" href="index.html?from=studio#about">About</a><a class="contact-link" href="mailto:ralitsa.geroeva@gmail.com" aria-label="Contact by email">Contact<svg class="contact-arrow" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.333" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12 12 4M4 4h8v8"/></svg></a></div></header><nav class="quick" id="quick" aria-label="Project navigation"><a class="work-choice" href="index.html?from=studio#case-ux"><span class="work-number">01</span><span class="work-description"><strong>UXReport</strong><small>Dashboard redesign</small></span><span class="work-link-icon" aria-hidden="true">↗</span></a><a class="work-choice" href="index.html?from=studio#case-dog"><span class="work-number">02</span><span class="work-description"><strong>Dogify</strong><small>Mobile app</small></span><span class="work-link-icon" aria-hidden="true">↗</span></a><a class="work-choice" href="index.html?from=studio#case-flor"><span class="work-number">03</span><span class="work-description"><strong>Florissea</strong><small>E-commerce design</small></span><span class="work-link-icon" aria-hidden="true">↗</span></a></nav><div class="transition" id="curtain"></div>
 <main id="home"><section class="hero newhero" id="intro"><div class="hero-layout"><div class="hero-type"><h1><span class="word"><span>Ralitsa</span></span><span class="word"><span>Geroeva.</span></span></h1><p class="hero-role">UX/UI Designer</p></div><div class="portrait-stage" tabindex="0" aria-label="Portrait with interactive image reveal"><img class="portrait-base" src="assets/images/portrait.webp" alt="Portrait"><img class="portrait-reveal" src="assets/images/portrait.webp" alt="" aria-hidden="true"></div></div></section><div class="work" id="work">
@@ -625,22 +625,24 @@ html.studio-case .pdf-section,.pdf-section{scroll-margin-top:calc(var(--portfoli
   <section class="dog-ui" id="dog-ui-design">
     <div class="dog-container dog-ui-intro">
       <h2 class="dog-kicker">07 / UI DESIGN</h2>
-      <div class="dog-screen-lineup" id="dog-screen-lineup" role="group" aria-label="Dogify screen previews">
-        <div class="dog-lineup-rail">
-          <div class="dog-lineup-track">
-            <img src="assets/projects/dogify/images/dogify-screen-lineup.png" width="2881" height="759" alt="" loading="lazy" decoding="async">
-            <div class="dog-lineup-controls">
-              <button type="button" data-dog-screen="0" aria-label="Preview walker discovery" aria-haspopup="dialog"></button>
-              <button type="button" data-dog-screen="1" aria-label="Preview search filters" aria-haspopup="dialog"></button>
-              <button type="button" data-dog-screen="2" aria-label="Preview the walker’s profile" aria-haspopup="dialog"></button>
-              <button type="button" data-dog-screen="3" aria-label="Preview dog photo upload" aria-haspopup="dialog"></button>
-              <button type="button" data-dog-screen="4" aria-label="Preview Mylo’s profile" aria-haspopup="dialog"></button>
-              <button type="button" data-dog-screen="5" aria-label="Preview the booking calendar" aria-haspopup="dialog"></button>
-              <button type="button" data-dog-screen="7" aria-label="Preview the booking confirmation" aria-haspopup="dialog"></button>
-            </div>
+    </div>
+    <div class="dog-screen-lineup" id="dog-screen-lineup" role="group" aria-label="Dogify screen previews">
+      <div class="dog-lineup-rail">
+        <div class="dog-lineup-track">
+          <img src="assets/projects/dogify/images/dogify-screen-lineup.png" width="2881" height="759" alt="" loading="lazy" decoding="async">
+          <div class="dog-lineup-controls">
+            <button type="button" data-dog-screen="0" aria-label="Preview walker discovery" aria-haspopup="dialog"></button>
+            <button type="button" data-dog-screen="1" aria-label="Preview search filters" aria-haspopup="dialog"></button>
+            <button type="button" data-dog-screen="2" aria-label="Preview the walker’s profile" aria-haspopup="dialog"></button>
+            <button type="button" data-dog-screen="3" aria-label="Preview dog photo upload" aria-haspopup="dialog"></button>
+            <button type="button" data-dog-screen="4" aria-label="Preview Mylo’s profile" aria-haspopup="dialog"></button>
+            <button type="button" data-dog-screen="5" aria-label="Preview the booking calendar" aria-haspopup="dialog"></button>
+            <button type="button" data-dog-screen="7" aria-label="Preview the booking confirmation" aria-haspopup="dialog"></button>
           </div>
         </div>
       </div>
+    </div>
+    <div class="dog-container">
       <button class="dog-lineup-toggle" type="button" aria-controls="dog-screen-lineup" hidden>Play carousel</button>
     </div>
     <div class="dog-ui-band">
@@ -739,7 +741,7 @@ html.studio-case .pdf-section,.pdf-section{scroll-margin-top:calc(var(--portfoli
       </div>
     </div>
     <div class="dog-ui-band dog-ui-band-warm">
-      <div class="dog-container dog-ui-row dog-phone-right dog-ui-payment-success">
+      <div class="dog-container dog-ui-row dog-phone-left dog-ui-payment-success">
         <div class="dog-ui-copy">
           <h3>PAYMENT SUCCESSFUL</h3>
           <p>Clear confirmation removes uncertainty, while a playful illustration brings a moment of delight to the completed booking.</p>
@@ -1234,30 +1236,29 @@ html.studio-case .pdf-section,.pdf-section{scroll-margin-top:calc(var(--portfoli
 </section>
 <div class="pdf-overlay"><button class="pdf-detail" style="left:8.333333%;top:1.127785%;width:47.569444%;height:4.520459%" data-full="assets/projects/florissea/cases/flor-detail-00.webp" aria-label="Inspect Florissea storefront"><span class="detail-mask" style="--detail:url(assets/projects/florissea/cases/flor-detail-00.webp)"></span></button><button class="pdf-detail" style="left:8.333333%;top:16.590549%;width:18.680556%;height:2.619070%" data-full="assets/projects/florissea/cases/flor-detail-01.webp" aria-label="Inspect Moodboard ribbon"><span class="detail-mask" style="--detail:url(assets/projects/florissea/cases/flor-detail-01.webp)"></span></button><button class="pdf-detail" style="left:17.708333%;top:17.643769%;width:38.888889%;height:4.585702%" data-full="assets/projects/florissea/cases/flor-detail-02.webp" aria-label="Inspect Moodboard satin"><span class="detail-mask" style="--detail:url(assets/projects/florissea/cases/flor-detail-02.webp)"></span></button><button class="pdf-detail" style="left:41.597222%;top:16.590549%;width:19.166667%;height:2.246248%" data-full="assets/projects/florissea/cases/flor-detail-03.webp" aria-label="Inspect Moodboard fabric"><span class="detail-mask" style="--detail:url(assets/projects/florissea/cases/flor-detail-03.webp)"></span></button><button class="pdf-detail" style="left:72.361111%;top:16.590549%;width:19.305556%;height:3.560444%" data-full="assets/projects/florissea/cases/flor-detail-04.webp" aria-label="Inspect Moodboard light"><span class="detail-mask" style="--detail:url(assets/projects/florissea/cases/flor-detail-04.webp)"></span></button><button class="pdf-detail" style="left:54.305556%;top:18.575823%;width:22.777778%;height:3.439277%" data-full="assets/projects/florissea/cases/flor-detail-05.webp" aria-label="Inspect Moodboard gift box"><span class="detail-mask" style="--detail:url(assets/projects/florissea/cases/flor-detail-05.webp)"></span></button><button class="pdf-detail" style="left:32.708333%;top:20.150993%;width:23.541667%;height:2.880045%" data-full="assets/projects/florissea/cases/flor-detail-06.webp" aria-label="Inspect Moodboard floral detail"><span class="detail-mask" style="--detail:url(assets/projects/florissea/cases/flor-detail-06.webp)"></span></button><button class="pdf-detail" style="left:26.250000%;top:35.520552%;width:47.638889%;height:3.196943%" data-full="assets/projects/florissea/images/petal-palette.png" aria-label="Inspect rose petal photograph"><span class="detail-mask" style="--detail:url(assets/projects/florissea/cases/flor-detail-07.webp)"></span></button></div></div></article>
 <template id="case-footer-template">
-  <footer class="case-footer" aria-label="Case study footer">
-    <div class="case-footer-inner">
-      <h2 class="case-footer-name"><span>RALITSA</span> <span>GEROEVA</span></h2>
-      <div class="case-footer-columns">
-        <div class="case-footer-column">
+  <footer class="case-footer portfolio-footer" aria-label="Case study footer">
+    <div class="footer-inner">
+      <h2 class="footer-name"><span>RALITSA</span> <span>GEROEVA</span></h2>
+      <div class="footer-columns">
+        <div class="footer-column">
           <h3>UX/UI Designer</h3>
-          <p>Based in Munich, Germany</p>
+          <span>Based in Munich, Germany</span>
           <a href="index.html?from=studio#about">About me</a>
         </div>
-        <div class="case-footer-column">
+        <div class="footer-column">
           <h3>Selected Projects</h3>
           <a href="#case-ux">UXReport</a>
           <a href="#case-dog">Dogify</a>
           <a href="#case-flor">Florissea</a>
         </div>
-        <div class="case-footer-column">
+        <div class="footer-column">
           <h3>Connect</h3>
-          <a href="mailto:ralitsa.geroeva@gmail.com">Email</a>
-          <a href="assets/resume/Ralitsa-Geroeva-Resume.pdf" target="_blank" rel="noopener">Resumé</a>
+          <a class="footer-email" href="mailto:ralitsa.geroeva@gmail.com">ralitsa.geroeva@gmail.com <svg aria-hidden="true" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-1px"><path d="M3.5 12.5l9-9M5 3.5h7.5V11"/></svg></a>
         </div>
       </div>
-      <div class="case-footer-bottom">
-        <p>© 2026 Ralitsa Geroeva</p>
-        <a href="#case-flor" data-top>Back to top</a>
+      <div class="footer-bottom">
+        <span>© 2026 Ralitsa Geroeva</span>
+        <button type="button" data-top>Back to top <span aria-hidden="true">↑</span></button>
       </div>
     </div>
   </footer>
@@ -1323,10 +1324,11 @@ const caseFooterTemplate = document.getElementById('case-footer-template');
 document.querySelectorAll('.original-case').forEach(project => {
  const footer = caseFooterTemplate.content.cloneNode(true);
  footer.querySelector('a[href="#' + project.id + '"]').setAttribute('aria-current', 'page');
- footer.querySelector('[data-top]').href = '#' + project.id;
  project.append(footer);
 });
-document.querySelectorAll('[data-top]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();window.scrollTo({top:0,behavior:reduced?'instant':'smooth'})}));
+document.querySelectorAll('[data-top]').forEach(button => button.addEventListener('click', () => {
+ window.scrollTo({top:0,behavior:reduced?'instant':'smooth'});
+}));
 document.querySelectorAll('.pdf-strip').forEach(strip=>{strip.addEventListener('wheel',e=>{if(e.shiftKey||Math.abs(e.deltaX)>Math.abs(e.deltaY)){e.preventDefault();strip.scrollLeft+=e.deltaX||e.deltaY}},{passive:false});strip.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();strip.scrollBy({left:(e.key==='ArrowRight'?1:-1)*strip.clientWidth*.4,behavior:reduced?'instant':'smooth'})}});let down=false,start=0,left=0;strip.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'){down=true;start=e.clientX;left=strip.scrollLeft;strip.setPointerCapture(e.pointerId);e.preventDefault()}});strip.addEventListener('pointermove',e=>{if(down)strip.scrollLeft=left+start-e.clientX});strip.addEventListener('pointerup',()=>down=false);strip.addEventListener('pointercancel',()=>down=false)});
 let layerFrame=0;
 function revealLayers(){layerFrame=0;document.querySelectorAll('.original-case.active .motion-layer').forEach(el=>el.classList.add('revealed'))}
