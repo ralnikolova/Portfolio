@@ -163,7 +163,6 @@
   pointer-events: none;
 }
 
-.flor-surface-nav { background: #f5e0e2; border-radius: 999px; }
 .flor-section-nav { display: contents; }
 .flor-surface-blush { background: #f5e0e2; }
 .flor-surface-white { background: #fff; }
@@ -488,7 +487,88 @@
   }
 }
 
-.flor-flow { display: contents; }
+.flor-flow,
+.flor-hero-content { display: contents; }
+
+@media (width > 1100px) and (hover: hover), (width > 1100px) and (pointer: fine), (width > 1366px) {
+  #case-flor #flor-y0 {
+    --hero-unit: calc(100cqw / 180);
+    --hero-top: calc(11 * var(--hero-unit));
+    --hero-height: calc(60 * var(--hero-unit));
+  }
+
+  #case-flor #flor-y0 > :is(figure, .flor-hero-content) {
+    top: var(--hero-top) !important;
+    height: var(--hero-height) !important;
+  }
+
+  #case-flor #flor-y0 > figure {
+    left: calc(15 * var(--hero-unit)) !important;
+    width: calc(86 * var(--hero-unit)) !important;
+  }
+
+  #case-flor .flor-hero-content {
+    position: absolute;
+    left: calc(106 * var(--hero-unit));
+    right: calc(15 * var(--hero-unit));
+    display: flex;
+    flex-direction: column;
+  }
+
+  #case-flor .flor-hero-content .flor-text {
+    position: static;
+    width: auto !important;
+    line-height: calc(3 * var(--hero-unit));
+  }
+
+  #case-flor #flor-y0 h1 { line-height: calc(12 * var(--hero-unit)); }
+
+  #case-flor #flor-y0 .flor-text-didot {
+    margin-top: var(--hero-unit);
+    line-height: calc(6 * var(--hero-unit));
+  }
+
+  #case-flor .flor-hero-copy > p {
+    margin-top: calc(3 * var(--hero-unit));
+  }
+
+  #case-flor .flor-hero-meta {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr) minmax(0, 2fr);
+    gap: calc(3 * var(--hero-unit));
+    margin-top: auto;
+  }
+
+  #case-flor .flor-hero-meta .flor-flow-card { display: grid; align-content: start; gap: var(--hero-unit); }
+  #case-flor .flor-hero-meta br { display: none; }
+
+  #case-flor #flor-y0 .flor-section-nav {
+    position: absolute;
+    top: calc(77 * var(--hero-unit));
+    left: calc(15 * var(--hero-unit));
+    right: calc(15 * var(--hero-unit));
+    height: calc(6 * var(--hero-unit));
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: calc(6 * var(--hero-unit));
+    border-radius: 999px;
+    background: #f5e0e2;
+  }
+
+  #case-flor #flor-y0 .flor-section-nav a {
+    position: static;
+    width: auto !important;
+    transform-origin: center;
+  }
+
+  #case-flor #flor-y0 .pdf-detail {
+    top: var(--hero-top) !important;
+    left: calc(15 * var(--hero-unit)) !important;
+    width: calc(86 * var(--hero-unit)) !important;
+    height: var(--hero-height) !important;
+  }
+}
 
 @media (max-width: 1100px), (max-width: 1366px) and (hover: none) and (pointer: coarse) {
   #case-flor .motion-section {
@@ -533,14 +613,18 @@
   #case-flor .flor-flow-card { align-content: start; gap: .3rem; }
 
   #case-flor #flor-y0 {
-    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
-    align-items: center;
+    grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
     padding-block-start: clamp(1.25rem, 3vw, 2.25rem);
   }
   #case-flor #flor-y0 > figure { grid-area: 1 / 1; }
   #case-flor .flor-hero-copy { grid-area: 1 / 2; }
-  #case-flor .flor-hero-copy .flor-flow-cards { gap: .8rem; }
-  #case-flor .flor-hero-copy .flor-flow-card > :last-child { font-size: .82rem; }
+  #case-flor .flor-hero-meta {
+    grid-column: 1 / -1;
+    grid-template-columns: 1fr 1fr 2fr;
+    gap: .85rem 1rem;
+  }
+  #case-flor .flor-hero-meta .flor-flow-card > :last-child { font-size: .875rem; }
+  #case-flor .flor-hero-meta br { display: none; }
 
   #case-flor .flor-section-nav {
     grid-column: 1 / -1;
@@ -651,6 +735,14 @@
 @media (max-width: 640px) {
   #case-flor .motion-section { padding-inline: 6%; }
 
+  #case-flor #flor-y0 > figure { order: 1; }
+  #case-flor #flor-y0 .flor-hero-meta {
+    order: 2;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  #case-flor .flor-hero-meta > :last-child { grid-column: 1 / -1; }
+  #case-flor #flor-y0 > .flor-section-nav { order: 3; }
+
   #case-flor :is(#flor-y0, #flor-y6100, #flor-y7000, #flor-y7940, #flor-y8750, #flor-y9440) {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -660,7 +752,6 @@
   }
 
   #case-flor :is(.flor-flow-cards, .flor-type-panel) { grid-template-columns: minmax(0, 1fr); }
-  #case-flor .flor-hero-copy .flor-flow-cards,
   #case-flor #flor-y790 .flor-flow-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   #case-flor .flor-footer-name + .flor-flow-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 
