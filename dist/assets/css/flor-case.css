@@ -133,6 +133,12 @@
 }
 
 @font-face {
+  font-family: "GFS Didot";
+  src: url("../fonts/gfs-didot-regular.woff2") format("woff2");
+  font-display: swap;
+}
+
+@font-face {
   font-family: Manrope;
   src: url("../fonts/manrope-regular.woff2") format("woff2");
   font-weight: 400;
@@ -164,7 +170,10 @@
 }
 
 #case-flor .flor-text-display { font-family: "Abril Fatface", Georgia, serif; }
-#case-flor .flor-text-didot { font-family: Didot, "Playfair Display", Georgia, serif; }
+#case-flor :is(.flor-text-didot, .flor-heading-light) {
+  font-family: Didot, "GFS Didot", Georgia, serif;
+}
+#case-flor .flor-heading-light { letter-spacing: -.02em; }
 #case-flor .flor-text-italic { font-family: "Playfair Display", Georgia, serif; font-style: italic; }
 
 #case-flor #flor-y0 .flor-text-didot {
