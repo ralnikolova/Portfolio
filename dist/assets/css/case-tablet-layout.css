@@ -32,10 +32,6 @@
     --ux-kicker-gap: var(--case-tablet-intro-gap);
   }
 
-  #case-ux .original-toolbar {
-    padding-inline: var(--case-tablet-inset);
-  }
-
   #case-ux .ux-hero-content {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);

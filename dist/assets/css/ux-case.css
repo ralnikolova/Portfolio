@@ -187,9 +187,11 @@
 #case-ux .ux-hero-description{grid-area:2/1/3/2;align-self:start;width:100%;max-width:475px;font-size:clamp(15px,1.25vw,18px)}
 #case-ux .ux-meta{grid-template-columns:1fr 1.12fr;gap:12px 18px}
 #case-ux .ux-meta>div:last-child{grid-column:1/-1}
+#case-ux .ux-hero-visual{display:contents}
 #case-ux .ux-hero-art{
+  --ux-hero-art-ratio:1007 / 625;
   grid-area:2/2/3/3;width:calc(100% + var(--ux-inset));max-width:900px;
-  position:relative;overflow:hidden;aspect-ratio:1007/625;
+  position:relative;overflow:hidden;aspect-ratio:var(--ux-hero-art-ratio);
   --art-scale:.65;isolation:isolate;
   -webkit-mask-image:linear-gradient(to right,transparent,#000 8%),linear-gradient(to bottom,transparent,#000 8%,#000 96%,transparent);
   -webkit-mask-composite:source-in;
@@ -213,6 +215,39 @@
  #case-ux .ux-hero h1{font-size:clamp(40px,10.7vw,65px)}
  #case-ux .ux-hero-art{width:calc(100% + 2 * var(--ux-inset));max-width:none;margin-inline:calc(-1 * var(--ux-inset));}
  #case-ux .ux-hero-description{font-size:16px;max-width:none;align-self:stretch}
+}
+
+@media (width > 1100px) and (not (any-pointer: coarse)), (width > 1376px) {
+  #case-ux .ux-hero-content {
+    min-block-size: calc(100svh - var(--portfolio-header-height));
+    grid-template-columns: minmax(0, .95fr) minmax(0, 1.4fr);
+    grid-template-rows: auto minmax(min-content, 1fr);
+    row-gap: clamp(16px, 3svh, 32px);
+    padding-block: clamp(24px, 4svh, 48px);
+  }
+
+  #case-ux .ux-hero h1 {
+    font-size: clamp(2.5rem, min(6.1111vw, 9svh), 5.5rem);
+  }
+
+  #case-ux .ux-hero-description {
+    align-self: center;
+  }
+
+  #case-ux .ux-hero-visual {
+    /* Fit the original laptop composition to the space left by the title. */
+    display: grid;
+    grid-area: 2 / 2;
+    align-self: stretch;
+    place-items: center end;
+    width: min(900px, calc(100% + var(--ux-inset)));
+    container-type: size;
+  }
+
+  #case-ux .ux-hero-art {
+    grid-area: auto;
+    width: min(100%, calc(100cqh * var(--ux-hero-art-ratio)));
+  }
 }
 
 /* Figma section intros: labels sit 16px above their content in sections 02–07;
