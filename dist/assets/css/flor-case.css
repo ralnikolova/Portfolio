@@ -888,7 +888,7 @@
     font: 400 .8125rem/1.45 Manrope, sans-serif;
   }
 
-  #case-flor .flor-component-cards { max-width: 597px; gap: 24px; }
+  #case-flor .flor-component-cards { gap: 24px; }
   #case-flor .flor-benefits { gap: 24px 16px; }
   #case-flor .flor-values { gap: 16px; }
 
@@ -962,7 +962,7 @@
   }
   #case-flor .flor-message-cta svg { width: 20px; }
 
-  @media (960px < width <= 1100px) {
+  @media (width > 960px) {
     #case-flor :is(.flor-component-content-copy, .flor-component-cards) { grid-column: 1 / 9; }
     #case-flor :is(.flor-component-form-copy, .flor-message) { grid-column: 9 / -1; }
     #case-flor .flor-message { padding-inline: 32px; }
