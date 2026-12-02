@@ -765,7 +765,10 @@
     --phone-gutter: 16px;
   }
 
-  #case-flor .motion-section { --flor-section-gutter: var(--phone-gutter); }
+  #case-flor .motion-section {
+    --flor-section-gutter: var(--phone-gutter);
+    --flor-section-half-gap: 48px;
+  }
   #case-flor .case-end-nav { padding-inline: var(--phone-gutter); }
   #case-flor .flor-text { font-size: max(1rem, var(--text-size)); }
   #case-flor .flor-hero-meta .flor-flow-card > :last-child { font-size: 1rem; }
