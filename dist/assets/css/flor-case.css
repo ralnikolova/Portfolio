@@ -105,6 +105,13 @@
   font-display: swap;
 }
 
+@font-face {
+  font-family: Manrope;
+  src: url("../fonts/manrope-regular.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
 #case-flor .motion-section {
   container-type: inline-size;
   background: #f9f4f2;
@@ -872,19 +879,40 @@
   }
 
   #case-flor :is(.flor-flow-cards, .flor-type-panel) { grid-template-columns: minmax(0, 1fr); }
-  #case-flor .flor-type-samples { align-items: start; }
-  #case-flor .flor-type-sample { gap: 0; }
+  #case-flor .flor-type-copy .flor-text-display {
+    font-size: min(1.08rem, 4.9cqw);
+    white-space: nowrap;
+  }
+
+  #case-flor .flor-type-copy .flor-text-display br { display: none; }
+
+  #case-flor .flor-type-samples {
+    container-type: inline-size;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    align-items: start;
+    gap: 0;
+  }
+
+  #case-flor .flor-type-sample {
+    grid-area: 1 / 1 / 2 / 7;
+    gap: 0;
+  }
+
+  #case-flor .flor-type-sample:last-child { grid-area: 2 / 7 / 3 / -1; }
+  #case-flor .flor-type-sample:last-child .flor-text { font-family: Manrope, sans-serif; }
 
   #case-flor .flor-type-sample > :first-child {
     grid-area: 1 / 1;
-    margin-top: 16px;
+    font-size: 39cqw;
+    line-height: .96;
+    margin-top: 8px;
   }
 
   #case-flor .flor-type-sample > :last-child {
     grid-area: 1 / 1;
     align-self: start;
     justify-self: end;
-    font-size: .75rem;
+    font-size: clamp(.625rem, 3.1cqw, .875rem);
     text-align: right !important;
   }
   #case-flor #flor-y790 .flor-flow-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
