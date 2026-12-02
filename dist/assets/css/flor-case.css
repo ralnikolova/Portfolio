@@ -743,7 +743,22 @@
 }
 
 @media (max-width: 640px) {
-  #case-flor .motion-section { padding-inline: 6%; }
+  #case-flor {
+    --phone-gutter: 16px;
+  }
+
+  #case-flor :is(.motion-section, .case-end-nav) { padding-inline: var(--phone-gutter); }
+  #case-flor .flor-text { font-size: max(1rem, var(--text-size)); }
+  #case-flor .flor-hero-meta .flor-flow-card > :last-child { font-size: 1rem; }
+
+  #case-flor .flor-section-nav { padding-inline: 8px; }
+  #case-flor #flor-y0 .flor-section-nav a {
+    display: grid;
+    place-items: center;
+    min-height: 48px;
+    padding: 8px;
+    font-size: .875rem;
+  }
 
   #case-flor #flor-y0 > figure { order: 1; }
   #case-flor #flor-y0 .flor-hero-meta {
@@ -773,6 +788,10 @@
   #case-flor .flor-values { grid-template-columns: minmax(0, 1fr); }
   #case-flor .flor-value h4 { min-height: 0; }
   #case-flor .flor-benefit { align-items: start; }
+  #case-flor .flor-benefit > div {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
   #case-flor .flor-component-nav-icons { margin-inline-start: auto; }
 
   #case-flor .flor-gifting {
