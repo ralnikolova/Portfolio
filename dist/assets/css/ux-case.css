@@ -222,16 +222,12 @@
     min-block-size: calc(100svh - var(--portfolio-header-height));
     grid-template-columns: minmax(0, .95fr) minmax(0, 1.4fr);
     grid-template-rows: auto minmax(min-content, 1fr);
-    row-gap: clamp(16px, 3svh, 32px);
+    row-gap: 24px;
     padding-block: clamp(24px, 4svh, 48px);
   }
 
   #case-ux .ux-hero h1 {
     font-size: clamp(2.5rem, min(6.1111vw, 9svh), 5.5rem);
-  }
-
-  #case-ux .ux-hero-description {
-    align-self: center;
   }
 
   #case-ux .ux-hero-visual {
