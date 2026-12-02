@@ -15,6 +15,7 @@
 }
 
 .flor-petal-palette {
+  --palette-photo-top: 10.21%;
   position: absolute;
   z-index: 1;
   margin: 0;
@@ -23,7 +24,7 @@
 
 #case-flor .flor-petal-palette > img {
   position: absolute;
-  top: 10.21%;
+  top: var(--palette-photo-top);
   height: 89.79%;
 }
 
@@ -256,10 +257,10 @@
   padding: 1cqw 1.2cqw;
 }
 
-.flor-benefit svg {
-  flex: 0 0 1.7cqw;
+.flor-benefit > img {
+  flex: none;
   width: 1.7cqw;
-  color: #ff76a0;
+  height: auto;
 }
 
 #case-flor :is(.flor-component-cards, .flor-message) :is(h4, p) {
@@ -334,7 +335,6 @@
 }
 
 .flor-message-cta svg { width: 1.45cqw; }
-.flor-component-icons { position: absolute; }
 
 .flor-component-copy,
 .flor-component-nav-demo,
@@ -534,6 +534,10 @@
 .flor-hero-content { display: contents; }
 
 @media (width > 1100px) and (hover: hover), (width > 1100px) and (pointer: fine), (width > 1366px) {
+  #case-flor .flor-palette-title {
+    top: calc(var(--palette-photo-top) - 1lh - 8px);
+  }
+
   #case-flor #flor-y0 {
     --hero-unit: calc(min(100vw, 1440px) / 180);
     --hero-top: calc(11 * var(--hero-unit));
@@ -629,7 +633,7 @@
     padding: clamp(2.2rem, 6vw, 4.25rem) var(--flor-section-gutter);
   }
 
-  #case-flor .motion-section > :is(.flor-surface, .flor-rule:not(.flor-section-rule), .pdf-overlay, .flor-component-icons) {
+  #case-flor .motion-section > :is(.flor-surface, .flor-rule:not(.flor-section-rule), .pdf-overlay) {
     display: none;
   }
 
@@ -781,7 +785,7 @@
   #case-flor .flor-component-cards { font-size: .8rem; gap: 1rem; }
   #case-flor :is(.flor-benefits, .flor-values) { gap: .6rem; }
   #case-flor :is(.flor-benefit, .flor-value) { border-radius: .65rem; padding: .65rem; }
-  #case-flor .flor-benefit svg { width: 1.1rem; flex-basis: 1.1rem; }
+  #case-flor .flor-benefit > img { width: 24px; }
   #case-flor .flor-value svg { width: 2.45rem; height: 2.45rem; padding: .55rem; margin-bottom: .65rem; }
   #case-flor .flor-component-cards h4 { font-size: .95rem; margin-bottom: .4rem; overflow-wrap: anywhere; }
   #case-flor .flor-message { aspect-ratio: auto; padding: 1rem; font-size: .9rem; border-radius: .65rem; }
@@ -889,8 +893,14 @@
   }
 
   #case-flor .flor-component-cards { gap: 24px; }
-  #case-flor .flor-benefits { gap: 24px 16px; }
-  #case-flor .flor-values { gap: 16px; }
+  #case-flor .flor-benefits {
+    grid-auto-rows: 1fr;
+    gap: 24px 16px;
+  }
+  #case-flor .flor-values {
+    grid-template-rows: auto auto 1fr;
+    gap: 16px;
+  }
 
   #case-flor .flor-benefit {
     min-height: 81px;
@@ -900,13 +910,13 @@
     box-shadow: 0 2px 2px #dccdc940, 0 4px 6px #dccdc940;
   }
 
-  #case-flor .flor-benefit svg {
-    flex: 0 0 24px;
-    width: 24px;
-    color: #fd81a6;
+  #case-flor .flor-benefit > div {
+    display: grid;
+    grid-template-rows: auto 1fr;
+    flex: 1;
+    align-self: stretch;
+    min-width: 0;
   }
-
-  #case-flor .flor-benefit > div { align-self: stretch; }
 
   #case-flor .flor-benefit h4 {
     margin-bottom: 8px;
@@ -917,8 +927,8 @@
 
   #case-flor .flor-value {
     display: grid;
-    align-content: start;
-    gap: 16px;
+    grid-row: span 3;
+    grid-template-rows: subgrid;
     min-height: 218px;
     padding: 24px 16px;
     border-radius: 12.87px;
@@ -935,7 +945,7 @@
 
   #case-flor .flor-value h4 {
     align-content: center;
-    min-height: 2lh;
+    min-height: 0;
     margin-bottom: 0;
     font-size: .875rem;
     line-height: 1.2;
@@ -1184,13 +1194,6 @@
   #case-flor :is(.flor-benefit, .flor-value) { border-radius: 8px; padding: 16px; }
   #case-flor .flor-benefits { grid-template-columns: minmax(0, 1fr); }
   #case-flor .flor-benefit { gap: 16px; }
-  #case-flor .flor-benefit svg {
-    width: 24px;
-    height: 24px;
-    flex-basis: 24px;
-    background: url("../projects/florissea/images/benefit-flower.svg") center / contain no-repeat;
-  }
-  #case-flor .flor-benefit svg use { display: none; }
   #case-flor .flor-component-cards h4 { font-size: 1rem; margin-bottom: 8px; }
 
   #case-flor .flor-values { grid-template-columns: minmax(0, 1fr); }
@@ -1200,7 +1203,14 @@
     min-height: 0;
     gap: 8px 16px;
   }
-  #case-flor .flor-value svg { grid-row: span 2; width: 40px; height: 40px; margin: 0; padding: 8px; }
+  #case-flor .flor-value svg {
+    grid-row: span 2;
+    align-self: center;
+    width: 40px;
+    height: 40px;
+    margin: 0;
+    padding: 8px;
+  }
   #case-flor .flor-value h4 { min-height: 0; margin-bottom: 0; text-align: left; }
 
   #case-flor .flor-message { padding: 24px; border-radius: 8px; }
