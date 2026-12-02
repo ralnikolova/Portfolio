@@ -188,7 +188,7 @@ html.studio-case .pdf-section,.pdf-section{scroll-margin-top:calc(var(--portfoli
 </style><link rel="stylesheet" href="assets/css/portfolio-header.css"><link rel="stylesheet" href="assets/css/ux-case.css?v=61">
 <link rel="stylesheet" href="assets/css/case-section-nav.css?v=1">
 <link rel="stylesheet" href="assets/css/flor-case.css?v=57">
-<link rel="stylesheet" href="assets/css/dogify-case.css?v=4">
+<link rel="stylesheet" href="assets/css/dogify-case.css?v=5">
 <link rel="stylesheet" href="assets/css/case-footer.css">
 <link rel="stylesheet" href="assets/css/case-tablet-layout.css?v=3">
 <link rel="stylesheet" href="assets/css/case-typography.css?v=2"></head><body><div class="progress" id="progress"></div><header id="portfolioHeader"><a href="studio.html#top" class="logo">RG.</a><div class="nav"><button id="workMenu" type="button" aria-expanded="false" aria-controls="quick">Work <svg class="work-chevron" aria-hidden="true" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m3 4.5 3 3 3-3"/></svg></button><a class="nav-about" href="index.html?from=studio#about">About</a><a class="contact-link" href="mailto:ralitsa.geroeva@gmail.com" aria-label="Contact by email">Contact<svg class="contact-arrow" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.333" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12 12 4M4 4h8v8"/></svg></a></div></header><nav class="quick" id="quick" aria-label="Project navigation"><a class="work-choice" href="index.html?from=studio#case-ux"><span class="work-number">01</span><span class="work-description"><strong>UXReport</strong><small>Dashboard redesign</small></span><span class="work-link-icon" aria-hidden="true">↗</span></a><a class="work-choice" href="index.html?from=studio#case-dog"><span class="work-number">02</span><span class="work-description"><strong>Dogify</strong><small>Mobile app</small></span><span class="work-link-icon" aria-hidden="true">↗</span></a><a class="work-choice" href="index.html?from=studio#case-flor"><span class="work-number">03</span><span class="work-description"><strong>Florissea</strong><small>E-commerce design</small></span><span class="work-link-icon" aria-hidden="true">↗</span></a></nav><div class="transition" id="curtain"></div>
@@ -406,92 +406,95 @@ html.studio-case .pdf-section,.pdf-section{scroll-margin-top:calc(var(--portfoli
       </div>
     </section>
 
-    <section class="dog-subsection" aria-label="User journey">
+    <section class="dog-subsection dog-journey-section" aria-label="User journey">
       <div class="dog-section-intro"><p class="dog-kicker">03 / RESEARCH SYNTHESIS <span aria-hidden="true">◆</span> USER JOURNEY</p><h2>From uncertainty to reassurance.</h2><p>A future-state journey illustrating how Dogify could address uncertainty, support informed decisions and build confidence throughout the booking experience.</p></div>
-      <div class="dog-journey-map">
-        <div class="dog-journey-key" aria-hidden="true">
-          <span>Actions</span><span>Thoughts</span><span>Experience</span><span>Friction</span><span>Design opportunities</span>
+      <p class="dog-journey-hint">Scroll sideways to see all six stages <span aria-hidden="true">→</span></p>
+      <div class="dog-journey-scroll" tabindex="0" role="region" aria-label="Dogify user journey map">
+        <div class="dog-journey-map">
+          <div class="dog-journey-key" aria-hidden="true">
+            <span>Actions</span><span>Thoughts</span><span>Experience</span><span>Friction</span><span>Design opportunities</span>
+          </div>
+          <ol class="dog-journey">
+            <li style="--experience:55%">
+              <figure>
+                <img src="assets/projects/dogify/images/dogify-journey-1.png" width="323" height="405" alt="" loading="lazy" decoding="async">
+                <figcaption><span>1</span>Recognising the need</figcaption>
+              </figure>
+              <dl>
+                  <div><dt>Actions</dt><dd>Realises his schedule leaves little time for every walk.</dd></div>
+                  <div><dt>Thoughts</dt><dd>“Who can I trust with my dog?”</dd></div>
+                  <div><dt>Experience</dt><dd>Concerned</dd></div>
+                  <div><dt>Friction</dt><dd>Unsure where to start.</dd></div>
+                  <div><dt>Design opportunities</dt><dd>Communicate trust and reliability from the first interaction.</dd></div>
+              </dl>
+            </li>
+            <li style="--experience:69%">
+              <figure>
+                <img src="assets/projects/dogify/images/dogify-journey-2.png" width="323" height="405" alt="" loading="lazy" decoding="async">
+                <figcaption><span>2</span>Researching available options</figcaption>
+              </figure>
+              <dl>
+                  <div><dt>Actions</dt><dd>Searches services, asks for recommendations and compares options.</dd></div>
+                  <div><dt>Thoughts</dt><dd>“Which service is genuinely reliable?”</dd></div>
+                  <div><dt>Experience</dt><dd>Overwhelmed</dd></div>
+                  <div><dt>Friction</dt><dd>Trust signals are scattered.</dd></div>
+                  <div><dt>Design opportunities</dt><dd>Make essential information easy to find and compare.</dd></div>
+              </dl>
+            </li>
+            <li style="--experience:38%">
+              <figure>
+                <img src="assets/projects/dogify/images/dogify-journey-3.png" width="323" height="405" alt="" loading="lazy" decoding="async">
+                <figcaption><span>3</span>Discovering Dogify</figcaption>
+              </figure>
+              <dl>
+                  <div><dt>Actions</dt><dd>Finds Dogify, explores its value and installs the app.</dd></div>
+                  <div><dt>Thoughts</dt><dd>“Is Dogify worth trying?”</dd></div>
+                  <div><dt>Experience</dt><dd>Cautious</dd></div>
+                  <div><dt>Friction</dt><dd>The app is unfamiliar; its value is unproven.</dd></div>
+                  <div><dt>Design opportunities</dt><dd>Let users browse before creating a dog profile.</dd></div>
+              </dl>
+            </li>
+            <li style="--experience:31%">
+              <figure>
+                <img src="assets/projects/dogify/images/dogify-journey-4.png" width="323" height="405" alt="" loading="lazy" decoding="async">
+                <figcaption><span>4</span>Exploring dog walkers</figcaption>
+              </figure>
+              <dl>
+                  <div><dt>Actions</dt><dd>Browses nearby walkers, uses filters and opens profiles.</dd></div>
+                  <div><dt>Thoughts</dt><dd>“Does this walker suit my dog’s needs?”</dd></div>
+                  <div><dt>Experience</dt><dd>Growing confidence</dd></div>
+                  <div><dt>Friction</dt><dd>Ratings do not tell the whole story.</dd></div>
+                  <div><dt>Design opportunities</dt><dd>Surface walker experience, ratings and reviews.</dd></div>
+              </dl>
+            </li>
+            <li style="--experience:20%">
+              <figure>
+                <img src="assets/projects/dogify/images/dogify-journey-5.png" width="323" height="405" alt="" loading="lazy" decoding="async">
+                <figcaption><span>5</span>Creating a dog profile</figcaption>
+              </figure>
+              <dl>
+                  <div><dt>Actions</dt><dd>Uploads a dog photo; reviews and edits the AI profile.</dd></div>
+                  <div><dt>Thoughts</dt><dd>“Is this information accurate?”</dd></div>
+                  <div><dt>Experience</dt><dd>More in control</dd></div>
+                  <div><dt>Friction</dt><dd>AI-generated details need review.</dd></div>
+                  <div><dt>Design opportunities</dt><dd>Make AI suggestions transparent and easy to review and edit.</dd></div>
+              </dl>
+            </li>
+            <li style="--experience:12%">
+              <figure>
+                <img src="assets/projects/dogify/images/dogify-journey-6.png" width="323" height="405" alt="" loading="lazy" decoding="async">
+                <figcaption><span>6</span>Booking a walk</figcaption>
+              </figure>
+              <dl>
+                  <div><dt>Actions</dt><dd>Selects a walker and confirms a one-hour booking.</dd></div>
+                  <div><dt>Thoughts</dt><dd>“Have I checked everything before booking?”</dd></div>
+                  <div><dt>Experience</dt><dd>Reassured</dd></div>
+                  <div><dt>Friction</dt><dd>Unclear booking details may cause hesitation.</dd></div>
+                  <div><dt>Design opportunities</dt><dd>Make pricing, duration and booking details clear before confirmation.</dd></div>
+              </dl>
+            </li>
+          </ol>
         </div>
-        <ol class="dog-journey">
-          <li style="--experience:55%">
-            <figure>
-              <img src="assets/projects/dogify/images/dogify-journey-1.png" width="323" height="405" alt="" loading="lazy" decoding="async">
-              <figcaption><span>1</span>Recognising the need</figcaption>
-            </figure>
-            <dl>
-                <div><dt>Actions</dt><dd>Realises his schedule leaves little time for every walk.</dd></div>
-                <div><dt>Thoughts</dt><dd>“Who can I trust with my dog?”</dd></div>
-                <div><dt>Experience</dt><dd>Concerned</dd></div>
-                <div><dt>Friction</dt><dd>Unsure where to start.</dd></div>
-                <div><dt>Design opportunities</dt><dd>Communicate trust and reliability from the first interaction.</dd></div>
-            </dl>
-          </li>
-          <li style="--experience:69%">
-            <figure>
-              <img src="assets/projects/dogify/images/dogify-journey-2.png" width="323" height="405" alt="" loading="lazy" decoding="async">
-              <figcaption><span>2</span>Researching available options</figcaption>
-            </figure>
-            <dl>
-                <div><dt>Actions</dt><dd>Searches services, asks for recommendations and compares options.</dd></div>
-                <div><dt>Thoughts</dt><dd>“Which service is genuinely reliable?”</dd></div>
-                <div><dt>Experience</dt><dd>Overwhelmed</dd></div>
-                <div><dt>Friction</dt><dd>Trust signals are scattered.</dd></div>
-                <div><dt>Design opportunities</dt><dd>Make essential information easy to find and compare.</dd></div>
-            </dl>
-          </li>
-          <li style="--experience:38%">
-            <figure>
-              <img src="assets/projects/dogify/images/dogify-journey-3.png" width="323" height="405" alt="" loading="lazy" decoding="async">
-              <figcaption><span>3</span>Discovering Dogify</figcaption>
-            </figure>
-            <dl>
-                <div><dt>Actions</dt><dd>Finds Dogify, explores its value and installs the app.</dd></div>
-                <div><dt>Thoughts</dt><dd>“Is Dogify worth trying?”</dd></div>
-                <div><dt>Experience</dt><dd>Cautious</dd></div>
-                <div><dt>Friction</dt><dd>The app is unfamiliar; its value is unproven.</dd></div>
-                <div><dt>Design opportunities</dt><dd>Let users browse before creating a dog profile.</dd></div>
-            </dl>
-          </li>
-          <li style="--experience:31%">
-            <figure>
-              <img src="assets/projects/dogify/images/dogify-journey-4.png" width="323" height="405" alt="" loading="lazy" decoding="async">
-              <figcaption><span>4</span>Exploring dog walkers</figcaption>
-            </figure>
-            <dl>
-                <div><dt>Actions</dt><dd>Browses nearby walkers, uses filters and opens profiles.</dd></div>
-                <div><dt>Thoughts</dt><dd>“Does this walker suit my dog’s needs?”</dd></div>
-                <div><dt>Experience</dt><dd>Growing confidence</dd></div>
-                <div><dt>Friction</dt><dd>Ratings do not tell the whole story.</dd></div>
-                <div><dt>Design opportunities</dt><dd>Surface walker experience, ratings and reviews.</dd></div>
-            </dl>
-          </li>
-          <li style="--experience:20%">
-            <figure>
-              <img src="assets/projects/dogify/images/dogify-journey-5.png" width="323" height="405" alt="" loading="lazy" decoding="async">
-              <figcaption><span>5</span>Creating a dog profile</figcaption>
-            </figure>
-            <dl>
-                <div><dt>Actions</dt><dd>Uploads a dog photo; reviews and edits the AI profile.</dd></div>
-                <div><dt>Thoughts</dt><dd>“Is this information accurate?”</dd></div>
-                <div><dt>Experience</dt><dd>More in control</dd></div>
-                <div><dt>Friction</dt><dd>AI-generated details need review.</dd></div>
-                <div><dt>Design opportunities</dt><dd>Make AI suggestions transparent and easy to review and edit.</dd></div>
-            </dl>
-          </li>
-          <li style="--experience:12%">
-            <figure>
-              <img src="assets/projects/dogify/images/dogify-journey-6.png" width="323" height="405" alt="" loading="lazy" decoding="async">
-              <figcaption><span>6</span>Booking a walk</figcaption>
-            </figure>
-            <dl>
-                <div><dt>Actions</dt><dd>Selects a walker and confirms a one-hour booking.</dd></div>
-                <div><dt>Thoughts</dt><dd>“Have I checked everything before booking?”</dd></div>
-                <div><dt>Experience</dt><dd>Reassured</dd></div>
-                <div><dt>Friction</dt><dd>Unclear booking details may cause hesitation.</dd></div>
-                <div><dt>Design opportunities</dt><dd>Make pricing, duration and booking details clear before confirmation.</dd></div>
-            </dl>
-          </li>
-        </ol>
       </div>
     </section>
   </section>

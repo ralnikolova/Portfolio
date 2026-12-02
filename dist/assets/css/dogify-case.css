@@ -464,6 +464,18 @@
   overflow-wrap: anywhere;
 }
 
+.dog-journey-section {
+  container: dog-journey / inline-size;
+}
+
+.dog-journey-hint {
+  display: none;
+}
+
+#case-dog .dog-journey-scroll:focus-visible {
+  outline-offset: -2px;
+}
+
 .dog-journey-map {
   display: grid;
   grid-template-columns: minmax(0, .85fr) minmax(0, 6fr);
@@ -608,6 +620,36 @@
   border-radius: 50%;
   background: var(--dog-orange);
   margin: 0 auto 4px;
+}
+
+@container dog-journey (width < 58rem) {
+  #case-dog .dog-journey-hint {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--dog-green);
+    font-size: .875rem;
+  }
+
+  .dog-journey-scroll {
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+    padding-bottom: 8px;
+    scrollbar-width: thin;
+    scrollbar-color: var(--dog-green) var(--dog-cream);
+  }
+
+  .dog-journey-map {
+    position: relative;
+    min-width: 58rem;
+  }
+
+  .dog-journey-key {
+    position: sticky;
+    inset-inline-start: 0;
+    z-index: 2;
+    background: var(--dog-cream);
+    box-shadow: 8px 0 var(--dog-cream);
+  }
 }
 
 .dog-canvas {
@@ -941,66 +983,6 @@
 
   .dog-persona-details ul {
     padding-left: 12px;
-  }
-
-  .dog-journey-map {
-    display: block;
-  }
-
-  .dog-journey-key {
-    display: none;
-  }
-
-  .dog-journey-map::before,
-  .dog-journey-map::after {
-    display: none;
-  }
-
-  .dog-journey {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    grid-template-rows: auto;
-    gap: 16px;
-  }
-
-  .dog-journey > li {
-    grid-row: auto;
-    display: block;
-    background: white;
-    padding: 8px;
-    border-radius: 16px;
-  }
-
-  .dog-journey dl {
-    display: block;
-  }
-
-  .dog-journey dl > div {
-    padding: 8px;
-    font-size: 14px;
-  }
-
-  .dog-journey dl > div:nth-child(3) {
-    min-height: 0;
-    padding: 8px;
-    text-align: left;
-    font-weight: inherit;
-  }
-
-  .dog-journey dl > div:nth-child(3) dd {
-    position: static;
-  }
-
-  .dog-journey dl > div:nth-child(3) dd::before {
-    display: none;
-  }
-
-  .dog-journey dt {
-    position: static;
-    clip-path: none;
-    width: auto;
-    height: auto;
-    color: var(--dog-green);
-    font-weight: 700;
   }
 
   .dog-style-guide {
@@ -1416,10 +1398,6 @@
 
   .dog-persona-details li + li {
     margin-top: 0;
-  }
-
-  .dog-journey {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .dog-canvas {
