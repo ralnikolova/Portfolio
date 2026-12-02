@@ -1,0 +1,98 @@
+.case-footer {
+  background: #e8dfd3;
+  color: #363636;
+  font: 400 1rem/1.36 Satoshi, Arial, sans-serif;
+}
+
+.case-footer-inner {
+  box-sizing: border-box;
+  max-width: 1440px;
+  margin-inline: auto;
+  padding: 88px min(8.33333vw, 120px) 80px;
+}
+
+.case-footer .case-footer-name {
+  display: grid;
+  gap: 32px;
+  margin: 0 0 32px;
+  font: 900 min(11.80556vw, 170px)/.8824 Satoshi, Arial, sans-serif;
+  letter-spacing: normal;
+}
+
+.case-footer-columns {
+  display: grid;
+  grid-template-columns: 32.5% 29% minmax(0, 1fr);
+  padding-block: 32px;
+  border-block: 1px solid #8f145626;
+}
+
+.case-footer-column {
+  display: grid;
+  justify-items: start;
+  align-content: start;
+  gap: 8px;
+  min-width: 0;
+  padding-inline-end: 8px;
+}
+
+.case-footer-column h3 {
+  margin: 0;
+  font-size: 1.125rem;
+  line-height: inherit;
+  letter-spacing: normal;
+}
+
+.case-footer p {
+  margin: 0;
+  color: inherit;
+}
+
+.case-footer a:hover {
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+
+.case-footer a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+.case-footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  margin-block-start: 24px;
+  font-size: .875rem;
+  font-weight: 500;
+}
+
+.case-footer-bottom a { flex-shrink: 0; }
+
+@media (max-width: 1100px), (max-width: 1366px) and (hover: none) and (pointer: coarse) {
+  .case-footer-inner { padding-block: 48px; }
+
+  .case-footer .case-footer-name {
+    gap: 8px;
+    margin-bottom: 24px;
+    font-size: clamp(2.6rem, 9.5vw, 7rem);
+    line-height: .96;
+  }
+
+  .case-footer-columns { padding-block: 24px; }
+}
+
+@media (max-width: 640px) {
+  .case-footer-inner { padding: 32px 16px; }
+
+  .case-footer-columns {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px 16px;
+    padding-block: 16px;
+  }
+
+  .case-footer-column { padding-inline-end: 0; }
+  .case-footer-column h3 { font-size: 1rem; }
+  .case-footer-column:last-child { grid-column: 1 / -1; }
+  .case-footer-bottom { margin-block-start: 16px; }
+}

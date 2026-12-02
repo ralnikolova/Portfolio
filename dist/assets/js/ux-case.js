@@ -4,12 +4,10 @@
   section.querySelectorAll('[data-ux-detail]').forEach(button => {
     button.addEventListener('click', () => {
       detailImage.src = button.dataset.uxDetail;
-      detailImage.alt = button.querySelector('img')?.alt || '';
+      detailImage.alt = button.querySelector('img')?.alt || button.querySelector('svg title')?.textContent || '';
       modalMode('detail', detailImage.alt);
     });
   });
-  const topButton = section.querySelector('[data-ux-top]');
-  topButton?.addEventListener('click', () => window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'}));
 })();
 (() => {
   const art = document.querySelector('#case-ux .ux-hero-art');
