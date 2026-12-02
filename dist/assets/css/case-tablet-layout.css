@@ -155,6 +155,30 @@
     padding-block-start: 32px;
   }
 
+  #case-dog .dog-hero-mockup {
+    /* Reserve space for the heading, project details, navigation and breathing room below it. */
+    --dog-hero-reserved-height: 624px;
+    --dog-hero-nav-extra-row: 0px;
+    --dog-hero-art-height: calc(100svh - var(--dog-hero-reserved-height) - var(--dog-hero-nav-extra-row));
+    width: min(90%, clamp(176px, calc(var(--dog-hero-art-height) * var(--dog-hero-mockup-ratio)), 656px));
+    margin-block-start: 32px;
+  }
+
+  @media (max-height: 880px) {
+    #case-dog .dog-hero {
+      padding-block-start: 24px;
+    }
+
+    #case-dog .dog-hero > p {
+      margin-block-start: 16px;
+    }
+
+    #case-dog .dog-hero-mockup {
+      --dog-hero-reserved-height: 600px;
+      margin-block-start: 24px;
+    }
+  }
+
   #case-dog .dog-project-meta {
     width: 100%;
   }
@@ -190,6 +214,10 @@
 }
 
 @media (min-width: 651px) and (max-width: 767px) {
+  #case-dog .dog-hero-mockup {
+    --dog-hero-nav-extra-row: var(--case-nav-item-height);
+  }
+
   #case-dog .dog-overview-cards {
     min-height: 26rem;
   }

@@ -79,11 +79,12 @@
 }
 
 #case-dog .dog-hero-mockup {
+  --dog-hero-mockup-ratio: 772 / 568;
   width: min(100%, 776px);
   margin: 56px auto 0;
   position: relative;
   isolation: isolate;
-  aspect-ratio: 772 / 568;
+  aspect-ratio: var(--dog-hero-mockup-ratio);
 }
 
 .dog-hero-mockup::before,
