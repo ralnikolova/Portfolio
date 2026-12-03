@@ -1231,10 +1231,11 @@ window.addEventListener('wheel',e=>{
 },{passive:false});
 let pageTouch=null;
 window.addEventListener('touchstart',e=>{
- pageTouch=e.touches.length===1&&!e.target.closest('#quick,.hero-photo')?e.touches[0]:null;
+ pageTouch=e.touches.length===1&&!e.target.closest('#quick')?e.touches[0]:null;
 },{passive:true});
 window.addEventListener('touchmove',e=>{
- if(pageTouch&&e.cancelable)e.preventDefault();
+ // The photo uses pointer events for its reveal and click for taps.
+ if(pageTouch&&e.cancelable&&!e.target.closest('.hero-photo'))e.preventDefault();
 },{passive:false});
 window.addEventListener('touchend',e=>{
  if(!pageTouch)return;
