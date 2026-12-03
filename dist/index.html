@@ -138,10 +138,10 @@ html.studio-case #case-flor.active #flor-y0 figure.motion-layer img{animation:fl
 #about .tool-item{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:12px;text-align:center;font-size:13px;line-height:1.35;color:var(--ink);min-width:0}
 #about .tool-icon{width:54px;height:54px;display:grid;place-items:center;flex:none}
 #about .tool-icon svg{width:auto;height:50px;max-width:54px;overflow:visible}
+#about .tool-icon img{width:100%;height:100%;object-fit:contain}
 #about .adobe-glyph{display:grid;place-items:center;width:54px;height:54px;font-family:Arial,Helvetica,sans-serif;font-weight:600;font-size:28px;letter-spacing:-1px;border-radius:10px;line-height:1}
 #about .adobe-glyph.ai{background:#330000;color:#ff9a00}
 #about .adobe-glyph.ps{background:#001e36;color:#31a8ff}
-#about .tool-monogram{background:#253b50;color:#fff;font-size:16px;letter-spacing:0}
 #about .adobe-glyph.ae{background:#00005b;color:#9999ff}
 #about .about-work-link{margin-top:28px}
 @media(max-width:1050px){#about .about-toolkit{grid-template-columns:1fr;gap:22px}}
@@ -1284,8 +1284,8 @@ html.studio-case .pdf-section,.pdf-section{scroll-margin-top:calc(var(--portfoli
 <li class="tool-item"><div class="tool-icon"><span class="adobe-glyph ps" aria-hidden="true">Ps</span></div><span>Photoshop</span></li>
 <li class="tool-item"><div class="tool-icon"><span class="adobe-glyph ai" aria-hidden="true">Ai</span></div><span>Illustrator</span></li>
 <li class="tool-item"><div class="tool-icon"><span class="adobe-glyph ae" aria-hidden="true">Ae</span></div><span>After Effects</span></li>
-<li class="tool-item"><div class="tool-icon"><span class="adobe-glyph tool-monogram" aria-hidden="true">GPT</span></div><span>ChatGPT</span></li>
-<li class="tool-item"><div class="tool-icon"><span class="adobe-glyph tool-monogram" aria-hidden="true">&gt;_</span></div><span>Codex</span></li>
+<li class="tool-item"><div class="tool-icon"><svg viewBox="0 0 54 54" aria-hidden="true"><rect width="54" height="54" rx="10" fill="#253b50"/><path fill="#fff" d="M24 13c1.8 8.6 3.4 10.2 12 12-8.6 1.8-10.2 3.4-12 12-1.8-8.6-3.4-10.2-12-12 8.6-1.8 10.2-3.4 12-12Zm14 17c.9 4.3 1.7 5.1 6 6-4.3.9-5.1 1.7-6 6-.9-4.3-1.7-5.1-6-6 4.3-.9 5.1-1.7 6-6Z"/></svg></div><span>AI tools</span></li>
+<li class="tool-item"><div class="tool-icon"><img src="assets/images/codex-icon.png" alt="" width="108" height="108"></div><span>Codex</span></li>
 </ul></section><a href="#work" class="cta about-work-link">View selected work</a></div></article>
 <dialog id="archive-modal"><div class="modal-head"><span id="modal-title">Case study visual</span><button id="close-archive" aria-label="Close original case study">Close ×</button></div><img id="archive-img" alt="Original case study detail"><div id="compare-modal" hidden><div class="live-compare"><img src="assets/projects/uxreport/cases/ux-compare-0.webp" alt="Original dashboard"><img class="compare-new" src="assets/projects/uxreport/cases/ux-compare-1.webp" alt="Redesigned dashboard"><i></i><input type="range" id="compare-slider" min="0" max="100" value="50" aria-label="Before / after comparison slider"></div><div class="compare-legend"><span>Before</span><span>After</span></div></div><div id="prototype-modal" hidden><div class="prototype-stage"><button id="proto-prev" aria-label="Previous screen">Previous</button><img id="proto-image" alt=""><button id="proto-next" aria-label="Next screen">Next</button></div><div class="prototype-caption" id="proto-caption" aria-live="polite"></div><div class="prototype-dots" id="proto-dots"></div></div></dialog><div id="custom-cursor" aria-hidden="true"></div><script>
 const home=document.querySelector('main'), cases=[...document.querySelectorAll('.case')], panels=[...document.querySelectorAll('.panel')], index=document.querySelector('#index'), curtain=document.querySelector('#curtain'), progress=document.querySelector('#progress'), work=document.querySelector('.work'), horizontal=document.querySelector('.horizontal'), track=document.querySelector('.horizontal-track');
