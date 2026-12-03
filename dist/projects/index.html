@@ -437,13 +437,13 @@ body.footer-view .shelf-content{transform:translate3d(0,calc(var(--footer-height
   body{
     --fit-top:104px; --fit-bottom:24px;
     --fit-heading:clamp(32px,8.7vw,54px); --fit-role:clamp(21px,5vw,26px);
-    --fit-greeting-gap:8px; --fit-photo-gap:24px; --fit-person-gap:8px;
-    --fit-photo-space:calc(100svh - var(--fit-top) - var(--fit-bottom) - 2.04 * var(--fit-heading) - 1.1 * var(--fit-role) - var(--fit-greeting-gap) - var(--fit-photo-gap) - var(--fit-person-gap));
+    --fit-name-gap:8px; --fit-photo-gap:24px; --fit-person-gap:8px;
+    --fit-photo-space:calc(100svh - var(--fit-top) - var(--fit-bottom) - 2.04 * var(--fit-heading) - 1.1 * var(--fit-role) - var(--fit-name-gap) - var(--fit-photo-gap) - var(--fit-person-gap));
   }
   .scene.intro{padding:var(--fit-top) 0 var(--fit-bottom)}
-  .hero-new{grid-template-areas:"greeting" "person" "photo";gap:0}
+  .hero-new{gap:0}
   .hero-greeting,.hero-person h1{font-size:var(--fit-heading)}
-  .hero-person{margin-block-start:var(--fit-greeting-gap);gap:var(--fit-person-gap)}
+  .hero-person{margin-block-start:var(--fit-name-gap);gap:var(--fit-person-gap)}
   .hero-person p{font-size:var(--fit-role)}
   .hero-photo-slot{margin-block-start:var(--fit-photo-gap)}
 }
@@ -1163,13 +1163,13 @@ body .quick,body.intro-view .quick,body:has(.library.active) .quick,body:has(.sh
 <section class="scene intro active" id="top" aria-label="Meet Ralitsa">
 <div class="hero-new">
   <p class="hero-greeting hero-line"><span class="hero-rise">Hey, I’m</span></p>
-  <div class="hero-person"><h1 class="hero-line"><span class="hero-rise">Ralitsa Geroeva</span></h1><p class="hero-line"><span class="hero-rise">UX/UI Designer</span></p></div>
   <div class="hero-photo-slot">
   <button class="hero-photo" type="button" aria-label="Reveal more about Ralitsa" aria-pressed="false" aria-describedby="hero-facts">
     <img src="../assets/images/hero-portrait-navy.png" alt="Ralitsa wearing a light blue blazer and a white top on a navy blue background" width="2048" height="922">
     <span class="hero-reveal" aria-hidden="true"><span>Drawn to psychology.</span><span>Creative by nature.</span><span>Guided by empathy.</span></span>
   </button>
   </div>
+  <div class="hero-person"><h1 class="hero-line"><span class="hero-rise">Ralitsa Geroeva</span></h1><p class="hero-line"><span class="hero-rise">UX/UI Designer</span></p></div>
   <span class="sr-only" id="hero-facts">Drawn to psychology. Creative by nature. Guided by empathy.</span>
 </div>
 </section>
