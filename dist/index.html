@@ -769,7 +769,7 @@ html.studio-case .pdf-section,.pdf-section{scroll-margin-top:calc(var(--portfoli
 
   <section class="dog-container dog-section dog-prototype" id="dog-prototype">
     <div class="dog-section-intro"><p class="dog-kicker">08 / INTERACTIVE PROTOTYPE</p><h2>From concept to experience.</h2><p>Explore Dogify through an interactive prototype and discover how the design comes together, from finding a dog walker to completing a booking.</p></div>
-    <button class="dog-prototype-button" type="button" aria-haspopup="dialog">Explore the prototype <span aria-hidden="true">↗</span></button>
+    <a class="dog-prototype-button" href="https://www.figma.com/proto/jwEuduSlDSeIEOzQPBk8ru/Dogify-Case-study?node-id=18709-1901&amp;viewport=220%2C-6334%2C0.41&amp;t=lyStRMiZWBsPwlQi-1&amp;scaling=scale-down&amp;content-scaling=fixed&amp;starting-point-node-id=18545%3A3800&amp;show-proto-sidebar=1&amp;page-id=4%3A3711" target="_blank" rel="noopener">Open prototype in Figma <span aria-hidden="true">↗</span></a>
   </section>
 </article>
 <article class="case original-case ux-case-native" id="case-ux">
@@ -1310,7 +1310,6 @@ function openDogPrototype(index = 0) {
   updateProto(index);
   modalMode('prototype', 'Dogify · Interface preview');
 }
-document.querySelector('.dog-prototype-button').addEventListener('click', () => openDogPrototype());
 const dogLineup = document.querySelector('.dog-screen-lineup');
 const dogLineupRepeat = dogLineup.querySelector('.dog-lineup-track').cloneNode(true);
 dogLineupRepeat.classList.add('dog-lineup-repeat');
