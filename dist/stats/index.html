@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="bg">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Посещения на портфолиото</title>
+  <style>
+    body { font: 1rem/1.6 system-ui, sans-serif; color: #24241f; background: #f7f5ef; margin: 0; }
+    main { max-width: 35rem; margin: 10vh auto; padding: 1.5rem; }
+    h1 { line-height: 1.2; }
+    a { color: #0b604b; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Посещения на портфолиото</h1>
+    <p id="status" role="status">Броячът още не е свързан с публичното портфолио.</p>
+    <p><a id="dashboard" hidden>Отвори таблото</a></p>
+    <p><a href="../?analytics=exclude">Изключи моите посещения в този браузър</a></p>
+  </main>
+  <script>
+    async function findDashboard() {
+      try {
+        const response = await fetch('../', { cache: 'no-cache' });
+        if (!response.ok) throw new Error();
+        const page = new DOMParser().parseFromString(await response.text(), 'text/html');
+        const endpoint = page.querySelector('meta[name="portfolio-analytics"]')?.content;
+        if (!endpoint) return;
+        const dashboard = document.querySelector('#dashboard');
+        dashboard.href = new URL('./stats/', new URL(endpoint, response.url));
+        dashboard.hidden = false;
+        document.querySelector('#status').hidden = true;
+      } catch {
+        document.querySelector('#status').textContent = 'Настройката на брояча не може да се зареди.';
+      }
+    }
+
+    findDashboard();
+  </script>
+</body>
+</html>

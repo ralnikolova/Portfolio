@@ -1,7 +1,6 @@
 (() => {
   const local = ['127.0.0.1', 'localhost'].includes(location.hostname) && location.port === '8787';
   const endpoint = document.querySelector('meta[name="portfolio-analytics"]')?.content || (local ? '/events' : '');
-  if (!endpoint) return;
 
   const hash = location.hash;
   const params = new URLSearchParams(location.search);
@@ -18,6 +17,8 @@
     // When storage is unavailable, the owner's exclusion cannot be checked.
     return;
   }
+
+  if (!endpoint) return;
 
   const navigation = performance.getEntriesByType('navigation')[0];
   if (['reload', 'back_forward'].includes(navigation?.type)) return;
