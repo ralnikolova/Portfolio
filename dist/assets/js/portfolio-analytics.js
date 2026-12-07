@@ -1,6 +1,7 @@
 (() => {
   const local = ['127.0.0.1', 'localhost'].includes(location.hostname) && location.port === '8787';
   const endpoint = document.querySelector('meta[name="portfolio-analytics"]')?.content || (local ? '/events' : '');
+  const goatCounter = !endpoint && location.origin === 'https://ralitsageroeva.com';
 
   const hash = location.hash;
   const params = new URLSearchParams(location.search);
@@ -18,7 +19,7 @@
     return;
   }
 
-  if (!endpoint) return;
+  if (!endpoint && !goatCounter) return;
 
   const navigation = performance.getEntriesByType('navigation')[0];
   if (['reload', 'back_forward'].includes(navigation?.type)) return;
@@ -27,6 +28,16 @@
   function recordOpening() {
     if (document.hidden) return;
     document.removeEventListener('visibilitychange', recordOpening);
+    if (goatCounter) {
+      const script = document.createElement('script');
+      script.async = true;
+      script.src = 'https://gc.zgo.at/count.js';
+      script.dataset.goatcounter = 'https://ralitsageroeva.goatcounter.com/count';
+      script.dataset.goatcounterSettings = JSON.stringify({ path: '/', title: 'Portfolio', no_events: true });
+      document.head.append(script);
+      return;
+    }
+
     fetch(endpoint, { method: 'POST', keepalive: true, credentials: 'omit', referrerPolicy: 'no-referrer' })
       .catch(() => {});
   }

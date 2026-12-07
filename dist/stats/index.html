@@ -15,28 +15,8 @@
 <body>
   <main>
     <h1>Посещения на портфолиото</h1>
-    <p id="status" role="status">Броячът още не е свързан с публичното портфолио.</p>
-    <p><a id="dashboard" hidden>Отвори таблото</a></p>
+    <p><a href="https://ralitsageroeva.goatcounter.com/">Отвори таблото в GoatCounter</a></p>
     <p><a href="../?analytics=exclude">Изключи моите посещения в този браузър</a></p>
   </main>
-  <script>
-    async function findDashboard() {
-      try {
-        const response = await fetch('../', { cache: 'no-cache' });
-        if (!response.ok) throw new Error();
-        const page = new DOMParser().parseFromString(await response.text(), 'text/html');
-        const endpoint = page.querySelector('meta[name="portfolio-analytics"]')?.content;
-        if (!endpoint) return;
-        const dashboard = document.querySelector('#dashboard');
-        dashboard.href = new URL('./stats/', new URL(endpoint, response.url));
-        dashboard.hidden = false;
-        document.querySelector('#status').hidden = true;
-      } catch {
-        document.querySelector('#status').textContent = 'Настройката на брояча не може да се зареди.';
-      }
-    }
-
-    findDashboard();
-  </script>
 </body>
 </html>
