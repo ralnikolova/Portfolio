@@ -7,14 +7,21 @@
   <title>Посещения на портфолиото</title>
   <style>
     body { font: 1rem/1.6 system-ui, sans-serif; color: #24241f; background: #f7f5ef; margin: 0; }
-    main { max-width: 35rem; margin: 10vh auto; padding: 1.5rem; }
+    main { max-width: 46rem; margin: 5vh auto; padding: 1.5rem; }
     h1 { line-height: 1.2; }
     a { color: #0b604b; }
     form { display: grid; gap: .75rem; justify-items: start; }
-    input, button { font: inherit; }
+    input, button, select { font: inherit; }
     input[type="password"] { width: min(100%, 24rem); box-sizing: border-box; padding: .5rem; }
     button { cursor: pointer; }
     output { font-size: 2rem; font-weight: 700; }
+    details { border-top: 1px solid #d9d5ca; padding: .65rem 0; }
+    summary { cursor: pointer; font-weight: 600; }
+    table { width: 100%; border-collapse: collapse; margin: .5rem 0; }
+    th, td { padding: .25rem .4rem; overflow-wrap: anywhere; }
+    th { text-align: left; }
+    th:last-child, td:last-child { text-align: right; }
+    tbody tr:nth-child(odd) { background: #eeece4; }
   </style>
 </head>
 <body>
@@ -28,14 +35,25 @@
     </form>
     <p id="status" role="status"></p>
     <section id="report" hidden>
-      <h2>Посещения днес</h2>
-      <p><output id="total" aria-label="Брой посещения днес"></output></p>
+      <label for="period">Период</label>
+      <select id="period">
+        <option value="1">Днес</option>
+        <option value="7">Последните 7 дни</option>
+        <option value="30">Последните 30 дни</option>
+      </select>
       <button id="refresh" type="button">Опресни</button>
       <button id="logout" type="button">Забрави ключа</button>
+      <h2>Посещения</h2>
+      <p><output id="total" aria-label="Брой посещения за избрания период"></output></p>
+      <h2>По дата и час</h2>
+      <p>Часовете са според часовата зона в GoatCounter. Всеки ред показва общия брой за съответния час.</p>
+      <div id="timeline"></div>
+      <h2>Разбивки</h2>
+      <div id="breakdowns"></div>
     </section>
     <p><a href="https://ralitsageroeva.goatcounter.com/">Отвори таблото в GoatCounter</a></p>
     <p><a href="../?analytics=exclude">Изключи моите посещения в този браузър</a></p>
   </main>
-  <script src="stats.js" defer></script>
+  <script src="stats.js?v=2" defer></script>
 </body>
 </html>
