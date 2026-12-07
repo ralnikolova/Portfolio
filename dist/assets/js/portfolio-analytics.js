@@ -21,9 +21,11 @@
 
   if (!endpoint && !goatCounter) return;
 
-  const navigation = performance.getEntriesByType('navigation')[0];
-  if (['reload', 'back_forward'].includes(navigation?.type)) return;
-  if (document.referrer && new URL(document.referrer).origin === location.origin) return;
+  if (!goatCounter) {
+    const navigation = performance.getEntriesByType('navigation')[0];
+    if (['reload', 'back_forward'].includes(navigation?.type)) return;
+    if (document.referrer && new URL(document.referrer).origin === location.origin) return;
+  }
 
   function recordOpening() {
     if (document.hidden) return;
