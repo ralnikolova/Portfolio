@@ -10,13 +10,32 @@
     main { max-width: 35rem; margin: 10vh auto; padding: 1.5rem; }
     h1 { line-height: 1.2; }
     a { color: #0b604b; }
+    form { display: grid; gap: .75rem; justify-items: start; }
+    input, button { font: inherit; }
+    input[type="password"] { width: min(100%, 24rem); box-sizing: border-box; padding: .5rem; }
+    button { cursor: pointer; }
+    output { font-size: 2rem; font-weight: 700; }
   </style>
 </head>
 <body>
   <main>
     <h1>Посещения на портфолиото</h1>
+    <form id="unlock" method="post">
+      <label for="key">API ключ с право „Read statistics“</label>
+      <input id="key" type="password" autocomplete="off" required>
+      <label><input id="remember" type="checkbox"> Запомни ключа в този браузър</label>
+      <button>Покажи посещенията</button>
+    </form>
+    <p id="status" role="status"></p>
+    <section id="report" hidden>
+      <h2>Посещения днес</h2>
+      <p><output id="total" aria-label="Брой посещения днес"></output></p>
+      <button id="refresh" type="button">Опресни</button>
+      <button id="logout" type="button">Забрави ключа</button>
+    </section>
     <p><a href="https://ralitsageroeva.goatcounter.com/">Отвори таблото в GoatCounter</a></p>
     <p><a href="../?analytics=exclude">Изключи моите посещения в този браузър</a></p>
   </main>
+  <script src="stats.js" defer></script>
 </body>
 </html>
